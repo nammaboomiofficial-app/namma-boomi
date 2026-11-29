@@ -20,11 +20,12 @@ const DISTRICT_CODES = {
 const ALLOWED_ADMIN_EMAILS = ['nammaboomi.official@gmail.com'];
 
 export default function ModerateAds() {
-  // அட்மின் Magic Link உள்நுழைவு மாநிலங்கள்
+  // அட்மின் Email + Password உள்நுழைவு மாநிலங்கள்
   const [adminUser, setAdminUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [adminEmail, setAdminEmail] = useState('nammaboomi.official@gmail.com');
-  const [linkSent, setLinkSent] = useState(false);
+  const [adminPassword, setAdminPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authMessage, setAuthMessage] = useState('');
 
@@ -50,7 +51,7 @@ export default function ModerateAds() {
   const [deletingPartnerId, setDeletingPartnerId] = useState(null);
   const [partnerMsg, setPartnerMsg] = useState('');
 
-  // அட்மின் அமர்வு (Session) மற்றும் Magic Link திரும்புதலைக் கண்காணித்தல்
+  // அட்மின் அமர்வைச் (Session) சரிபார்த்தல்
   useEffect(() => {
     const checkSession = async () => {
       try {
@@ -72,7 +73,6 @@ export default function ModerateAds() {
       const email = session?.user?.email?.toLowerCase();
       if (email && ALLOWED_ADMIN_EMAILS.includes(email)) {
         setAdminUser(session.user);
-        setLinkSent(false);
         setAuthMessage('');
       } else {
         setAdminUser(null);
@@ -91,8 +91,8 @@ export default function ModerateAds() {
     }
   }, [adminUser]);
 
-  // மின்னஞ்சலுக்கு Magic Link அனுப்புதல்
-  const handleSendMagicLink = async (e) => {
+  // Email + Password மூலம் நேரடி உள்நுழைவு
+  const handleAdminLogin = async (e) => {
     e.preventDefault();
     setAuthMessage('');
     const cleanEmail = adminEmail.trim().toLowerCase();
@@ -102,26 +102,23 @@ export default function ModerateAds() {
       return;
     }
 
+    if (!adminPassword) {
+      setAuthMessage('❌ கடவுச்சொல்லை (Password) உள்ளிடவும்!');
+      return;
+    }
+
     setAuthLoading(true);
     try {
-      const redirectTarget =
-        typeof window !== 'undefined'
-          ? `${window.location.origin}/moderate-ads`
-          : 'https://www.nammaboomi360.com/moderate-ads';
-
-      const { error } = await supabase.auth.signInWithOtp({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
-        options: {
-          shouldCreateUser: true,
-          emailRedirectTo: redirectTarget,
-        },
+        password: adminPassword,
       });
 
       if (error) {
-        setAuthMessage('❌ லிங்க் அனுப்புவதில் பிழை: ' + error.message);
-      } else {
-        setLinkSent(true);
-        setAuthMessage(`✅ ${cleanEmail} முகவரிக்கு உள்நுழைவு லிங்க் (Sign-in Link) அனுப்பப்பட்டுள்ளது!`);
+        setAuthMessage('❌ உள்நுழைவு தோல்வி: மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது (' + error.message + ')');
+      } else if (data?.user) {
+        setAdminUser(data.user);
+        setAuthMessage('');
       }
     } catch (err) {
       setAuthMessage('❌ சர்வர் பிழை: ' + err.message);
@@ -134,7 +131,7 @@ export default function ModerateAds() {
   const handleAdminLogout = async () => {
     await supabase.auth.signOut();
     setAdminUser(null);
-    setLinkSent(false);
+    setAdminPassword('');
     setAuthMessage('');
   };
 
@@ -337,7 +334,7 @@ export default function ModerateAds() {
     );
   }
 
-  // 2. அட்மின் Magic Link உள்நுழைவுப் பூட்டுத் திரை
+  // 2. அட்மின் Email + Password உள்நுழைவுப் பூட்டுத் திரை
   if (!adminUser) {
     return (
       <div className="min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4 font-sans">
@@ -352,61 +349,62 @@ export default function ModerateAds() {
               நம்ம பூமி 360° — நிர்வாகி உள்நுழைவு
             </h1>
             <p className="text-xs text-slate-400 mt-1">
-              பாதுகாப்புக்காக உங்கள் அட்மின் மின்னஞ்சலுக்கு வரும் ஒரு க்ளிக் லிங்க் (Magic Link) மூலம் உள்நுழையவும்
+              அட்மின் மின்னஞ்சல் மற்றும் கடவுச்சொல் மூலம் உள்ளே செல்லவும்
             </p>
           </div>
 
-          {!linkSent ? (
-            <form onSubmit={handleSendMagicLink} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  அட்மின் மின்னஞ்சல் முகவரி (Admin Email)
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={adminEmail}
-                  onChange={(e) => setAdminEmail(e.target.value)}
-                  placeholder="nammaboomi.official@gmail.com"
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-400"
-                />
-              </div>
-
-              {authMessage && (
-                <div className="p-3 rounded-xl text-xs font-semibold bg-slate-950 border border-amber-500/40 text-amber-300">
-                  {authMessage}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={authLoading}
-                className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg"
-              >
-                {authLoading ? 'லிங்க் அனுப்பப்படுகிறது...' : '📩 மின்னஞ்சலுக்கு உள்நுழைவு லிங்க் அனுப்பு'}
-              </button>
-            </form>
-          ) : (
-            <div className="space-y-4 text-center">
-              <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 space-y-2">
-                <span className="text-3xl block">📬</span>
-                <p className="text-xs font-bold text-emerald-300">
-                  {authMessage}
-                </p>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  இப்போது உங்கள் <strong>Gmail</strong> கணக்கைத் திறந்து, Supabase அனுப்பியுள்ள மின்னஞ்சலில் உள்ள <strong>"Sign In"</strong> லிங்கை க்ளிக் செய்யுங்கள் — நேரடியாக அட்மின் பக்கம் திறந்துவிடும்!
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => { setLinkSent(false); setAuthMessage(''); }}
-                className="w-full text-xs text-slate-400 hover:text-slate-200 underline pt-1"
-              >
-                ← மீண்டும் லிங்க் அனுப்பு / மின்னஞ்சல் மாற்று
-              </button>
+          <form onSubmit={handleAdminLogin} className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                அட்மின் மின்னஞ்சல் முகவரி (Admin Email)
+              </label>
+              <input
+                type="email"
+                required
+                value={adminEmail}
+                onChange={(e) => setAdminEmail(e.target.value)}
+                placeholder="nammaboomi.official@gmail.com"
+                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-400"
+              />
             </div>
-          )}
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                கடவுச்சொல் (Admin Password)
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={adminPassword}
+                  onChange={(e) => setAdminPassword(e.target.value)}
+                  placeholder="உங்கள் கடவுச்சொல்லை உள்ளிடவும்"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 pr-16 text-sm text-white outline-none focus:border-emerald-400"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 hover:text-emerald-400"
+                >
+                  {showPassword ? 'மறை' : 'காண்பி'}
+                </button>
+              </div>
+            </div>
+
+            {authMessage && (
+              <div className="p-3 rounded-xl text-xs font-semibold bg-slate-950 border border-red-500/40 text-red-300">
+                {authMessage}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={authLoading}
+              className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg"
+            >
+              {authLoading ? 'சரிபார்க்கப்படுகிறது...' : '🔓 நிர்வாகி மையத்திற்குள் நுழை'}
+            </button>
+          </form>
         </div>
       </div>
     );
