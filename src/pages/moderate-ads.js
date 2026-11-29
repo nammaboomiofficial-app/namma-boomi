@@ -16,7 +16,19 @@ const DISTRICT_CODES = {
   'பெரம்பலூர்': 'PBL', 'திருப்பத்தூர்': 'TPT',
 };
 
+// அனுமதிக்கப்பட்ட அட்மின் மின்னஞ்சல் முகவரிகள்
+const ALLOWED_ADMIN_EMAILS = ['nammaboomiofficial@gmail.com'];
+
 export default function ModerateAds() {
+  // அட்மின் OTP உள்நுழைவு மாநிலங்கள்
+  const [adminUser, setAdminUser] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [adminEmail, setAdminEmail] = useState('nammaboomiofficial@gmail.com');
+  const [otpCode, setOtpCode] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authMessage, setAuthMessage] = useState('');
+
   const [activeAdminTab, setActiveAdminTab] = useState('ads');
 
   // விளம்பர ஆய்வு மாநிலங்கள்
@@ -36,7 +48,104 @@ export default function ModerateAds() {
   const [pPassword, setPPassword] = useState('nb360@2026');
   const [pPlan, setPPlan] = useState('Founding Taluk Partner (₹2,999)');
   const [creatingPartner, setCreatingPartner] = useState(false);
+  const [deletingPartnerId, setDeletingPartnerId] = useState(null);
   const [partnerMsg, setPartnerMsg] = useState('');
+
+  // ஏற்கனவே அட்மின் உள்நுழைந்துள்ளாரா எனச் சரிபார்த்தல்
+  useEffect(() => {
+    const checkSession = async () => {
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const email = session?.user?.email?.toLowerCase();
+        if (email && ALLOWED_ADMIN_EMAILS.includes(email)) {
+          setAdminUser(session.user);
+        }
+      } catch (err) {
+        console.error('Auth check error:', err);
+      } finally {
+        setCheckingAuth(false);
+      }
+    };
+    checkSession();
+  }, []);
+
+  // அட்மின் உள்நுழைந்தவுடன் தரவுகளைப் பெறுதல்
+  useEffect(() => {
+    if (adminUser) {
+      fetchPendingAds();
+      fetchPartners();
+    }
+  }, [adminUser]);
+
+  // மின்னஞ்சலுக்கு OTP அனுப்புதல்
+  const handleSendOtp = async (e) => {
+    e.preventDefault();
+    setAuthMessage('');
+    const cleanEmail = adminEmail.trim().toLowerCase();
+
+    if (!ALLOWED_ADMIN_EMAILS.includes(cleanEmail)) {
+      setAuthMessage('❌ இந்த மின்னஞ்சலுக்கு அட்மின் அனுமதி இல்லை!');
+      return;
+    }
+
+    setAuthLoading(true);
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: cleanEmail,
+        options: {
+          shouldCreateUser: true,
+        },
+      });
+
+      if (error) {
+        setAuthMessage('❌ OTP அனுப்புவதில் பிழை: ' + error.message);
+      } else {
+        setOtpSent(true);
+        setAuthMessage(`✅ ${cleanEmail} முகவரிக்கு 6-இலக்க OTP அனுப்பப்பட்டுள்ளது!`);
+      }
+    } catch (err) {
+      setAuthMessage('❌ சர்வர் பிழை: ' + err.message);
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  // OTP குறியீட்டைச் சரிபார்த்தல்
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setAuthMessage('');
+    setAuthLoading(true);
+    const cleanEmail = adminEmail.trim().toLowerCase();
+
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({
+        email: cleanEmail,
+        token: otpCode.trim(),
+        type: 'email',
+      });
+
+      if (error) {
+        setAuthMessage('❌ தவறான அல்லது காலாவதியான OTP: ' + error.message);
+      } else if (data?.user) {
+        setAdminUser(data.user);
+        setOtpCode('');
+        setOtpSent(false);
+      }
+    } catch (err) {
+      setAuthMessage('❌ சரிபார்ப்புப் பிழை: ' + err.message);
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  // அட்மின் வெளியேறுதல் (Logout)
+  const handleAdminLogout = async () => {
+    await supabase.auth.signOut();
+    setAdminUser(null);
+    setOtpSent(false);
+    setOtpCode('');
+    setAuthMessage('');
+  };
 
   const fetchPendingAds = async () => {
     setLoading(true);
@@ -75,11 +184,6 @@ export default function ModerateAds() {
     }
   };
 
-  useEffect(() => {
-    fetchPendingAds();
-    fetchPartners();
-  }, []);
-
   // மாவட்டத்தை மாற்றும்போது முதல் தாலுகா & அதன் ஆங்கிலக் குறியீட்டை எடுத்தல்
   const handleDistrictChange = (newDist) => {
     setPDistrict(newDist);
@@ -107,7 +211,7 @@ export default function ModerateAds() {
     }
   };
 
-  // அடுத்த தொடர் எண் கொண்ட தனித்துவ Partner ID உருவாக்கம் (NB360-CGL-TKK-002)
+  // அடுத்த தொடர் எண் கொண்ட தனித்துவ Partner ID உருவாக்கம் (NB360-CGL-TKK-001)
   const getNextPartnerCode = () => {
     const dCode = DISTRICT_CODES[pDistrict] || 'TN';
     const tCode = (pTalukCode || 'TLK').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) || 'TLK';
@@ -155,6 +259,34 @@ export default function ModerateAds() {
     }
   };
 
+  // பார்ட்னரை நீக்கும் வசதி (Delete Partner)
+  const handleDeletePartner = async (pt) => {
+    const confirmDelete = window.confirm(
+      `பார்ட்னர் ${pt.partner_name} (${pt.partner_code}) கணக்கை நிரந்தரமாக நீக்க வேண்டுமா?`
+    );
+    if (!confirmDelete) return;
+
+    setDeletingPartnerId(pt.id);
+    setPartnerMsg('');
+    try {
+      const { error } = await supabase
+        .from('taluk_partners')
+        .delete()
+        .eq('id', pt.id);
+
+      if (error) {
+        setPartnerMsg('❌ நீக்குவதில் பிழை: ' + error.message);
+      } else {
+        setPartnerMsg(`🗑️ பார்ட்னர் ${pt.partner_code} வெற்றிகரமாக நீக்கப்பட்டார்.`);
+        fetchPartners();
+      }
+    } catch (err) {
+      setPartnerMsg('❌ சர்வர் பிழை: ' + err.message);
+    } finally {
+      setDeletingPartnerId(null);
+    }
+  };
+
   const handleAction = async (ad, action) => {
     const ad_id = ad.id;
 
@@ -188,10 +320,10 @@ export default function ModerateAds() {
           const targetPhone = rawPhone.startsWith('91') ? rawPhone : `91${rawPhone}`;
           const textMsg = encodeURIComponent(
             `வணக்கம் ${ad.contact_person || ad.business_name}!\n\n` +
-            `நம்ம பூமி 360 தளத்தில் நீங்கள் சமர்ப்பித்த விளம்பரம்: *${ad.ad_title}*\n\n` +
+            `நம்ம பூமி 360° தளத்தில் நீங்கள் சமர்ப்பித்த விளம்பரம்: *${ad.ad_title}*\n\n` +
             `உங்கள் UPI கட்டணம் ₹99 சரிபார்க்கப்பட்டு, உங்கள் விளம்பரம் அடுத்த 30 நாட்களுக்கு *★ Featured* முன்னுரிமையுடன் வெற்றிகரமாக நேரலையாக்கப்பட்டுள்ளது!\n\n` +
-            `விளம்பரத்தைக் காண: https://nammaboomiofficial-app.vercel.app\n\n` +
-            `நன்றி!\nநம்ம பூமி 360 குழு`
+            `விளம்பரத்தைக் காண: https://www.nammaboomi360.com\n\n` +
+            `நன்றி!\nநம்ம பூமி 360° குழு`
           );
           window.open(`https://api.whatsapp.com/send?phone=${targetPhone}&text=${textMsg}`, '_blank');
         }
@@ -205,6 +337,110 @@ export default function ModerateAds() {
     }
   };
 
+  // 1. ஆரம்பச் சரிபார்ப்புத் திரை
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-slate-900 text-slate-300 flex items-center justify-center p-4">
+        <p className="text-sm animate-pulse">பாதுகாப்புச் சரிபார்க்கப்படுகிறது...</p>
+      </div>
+    );
+  }
+
+  // 2. அட்மின் Email OTP உள்நுழைவுப் பூட்டுத் திரை
+  if (!adminUser) {
+    return (
+      <div className="min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4 font-sans">
+        <Head>
+          <title>நிர்வாகி உள்நுழைவு (OTP) | நம்ம பூமி 360°</title>
+        </Head>
+
+        <div className="w-full max-w-md bg-slate-800 border border-slate-700 rounded-2xl p-6 md:p-8 shadow-2xl space-y-5">
+          <div className="text-center">
+            <span className="text-4xl block mb-2">🔐</span>
+            <h1 className="text-xl font-bold text-emerald-400">
+              நம்ம பூமி 360° — நிர்வாகி உள்நுழைவு
+            </h1>
+            <p className="text-xs text-slate-400 mt-1">
+              பாதுகாப்புக்காக உங்கள் அட்மின் மின்னஞ்சலுக்கு வரும் OTP மூலம் உள்நுழையவும்
+            </p>
+          </div>
+
+          {!otpSent ? (
+            <form onSubmit={handleSendOtp} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  அட்மின் மின்னஞ்சல் முகவரி (Admin Email)
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={adminEmail}
+                  onChange={(e) => setAdminEmail(e.target.value)}
+                  placeholder="nammaboomiofficial@gmail.com"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-400"
+                />
+              </div>
+
+              {authMessage && (
+                <div className="p-3 rounded-xl text-xs font-semibold bg-slate-950 border border-amber-500/40 text-amber-300">
+                  {authMessage}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg"
+              >
+                {authLoading ? 'OTP அனுப்பப்படுகிறது...' : '📩 மின்னஞ்சலுக்கு OTP அனுப்பு'}
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleVerifyOtp} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  மின்னஞ்சலில் வந்த 6-இலக்க OTP குறியீடு
+                </label>
+                <input
+                  type="text"
+                  required
+                  maxLength={8}
+                  value={otpCode}
+                  onChange={(e) => setOtpCode(e.target.value)}
+                  placeholder="123456"
+                  className="w-full bg-slate-950 border border-emerald-500/50 rounded-xl px-3.5 py-3 text-center text-lg font-mono tracking-widest text-emerald-300 outline-none focus:border-emerald-400"
+                />
+              </div>
+
+              {authMessage && (
+                <div className="p-3 rounded-xl text-xs font-semibold bg-slate-950 border border-emerald-500/40 text-emerald-300">
+                  {authMessage}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow-lg"
+              >
+                {authLoading ? 'சரிபார்க்கப்படுகிறது...' : '✓ OTP சரிபார்த்து உள்ளே செல்'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => { setOtpSent(false); setOtpCode(''); setAuthMessage(''); }}
+                className="w-full text-xs text-slate-400 hover:text-slate-200 underline pt-1"
+              >
+                ← மீண்டும் OTP அனுப்பு / மின்னஞ்சல் மாற்று
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // 3. உள்நுழைந்த பிறகான நிர்வாகி கட்டுப்பாட்டு மையம்
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 p-4 md:p-8 font-sans">
       <Head>
@@ -218,15 +454,23 @@ export default function ModerateAds() {
               🛡️ நம்ம பூமி 360° — நிர்வாகி கட்டுப்பாட்டு மையம்
             </h1>
             <p className="text-xs text-slate-400 mt-1">
-              விளம்பர ஆய்வு மற்றும் தாலுகா பார்ட்னர் கணக்குகள் உருவாக்கம்
+              உள்நுழைந்துள்ளவர்: <strong className="text-emerald-300">{adminUser.email}</strong>
             </p>
           </div>
-          <button
-            onClick={() => { fetchPendingAds(); fetchPartners(); }}
-            className="self-start sm:self-center text-xs bg-slate-800 border border-slate-600 hover:border-emerald-500 px-3 py-1.5 rounded-lg text-slate-200 transition"
-          >
-            🔄 புதுப்பி (Refresh)
-          </button>
+          <div className="flex items-center gap-2 self-start sm:self-center">
+            <button
+              onClick={() => { fetchPendingAds(); fetchPartners(); }}
+              className="text-xs bg-slate-800 border border-slate-600 hover:border-emerald-500 px-3 py-1.5 rounded-lg text-slate-200 transition"
+            >
+              🔄 புதுப்பி
+            </button>
+            <button
+              onClick={handleAdminLogout}
+              className="text-xs bg-red-600/20 border border-red-500/40 hover:bg-red-600 hover:text-white px-3 py-1.5 rounded-lg text-red-300 transition"
+            >
+              🚪 வெளியேறு
+            </button>
+          </div>
         </div>
 
         {/* நிர்வாகி தாவல்கள் */}
@@ -525,7 +769,7 @@ export default function ModerateAds() {
                     `நம்ம பூமி 360° தாலுகா பார்ட்னர் குடும்பத்திற்கு உங்களை அன்புடன் வரவேற்கிறோம்!\n\n` +
                     `📍 ஒதுக்கப்பட்ட தாலுகா: *${pt.taluk}* (${pt.district} மாவட்டம்)\n` +
                     `🪪 Partner ID: *${pt.partner_code}*\n` +
-                    `🔗 போர்டல் முகவரி: https://nammaboomiofficial-app.vercel.app/partner-portal\n` +
+                    `🔗 போர்டல் முகவரி: https://www.nammaboomi360.com/partner-portal\n` +
                     `👤 Username: *${pt.username}*\n` +
                     `🔑 Password: *${pt.password}*\n\n` +
                     `இப்போதே உள்நுழைந்து உங்கள் தாலுகா விளம்பரங்களைப் பதிவிடத் தொடங்குங்கள்!`
@@ -553,14 +797,24 @@ export default function ModerateAds() {
                         </p>
                       </div>
 
-                      <a
-                        href={`https://api.whatsapp.com/send?phone=${targetPhone}&text=${waText}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="self-start sm:self-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition whitespace-nowrap"
-                      >
-                        📲 WhatsApp-ல் விவரம் அனுப்பு
-                      </a>
+                      <div className="flex items-center gap-2 self-start sm:self-center">
+                        <a
+                          href={`https://api.whatsapp.com/send?phone=${targetPhone}&text=${waText}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition whitespace-nowrap"
+                        >
+                          📲 WhatsApp-ல் அனுப்பு
+                        </a>
+                        <button
+                          type="button"
+                          disabled={deletingPartnerId === pt.id}
+                          onClick={() => handleDeletePartner(pt)}
+                          className="bg-red-600/80 hover:bg-red-600 disabled:opacity-50 text-white text-xs font-bold px-3 py-2 rounded-lg transition whitespace-nowrap"
+                        >
+                          {deletingPartnerId === pt.id ? '...' : '🗑️ நீக்கு'}
+                        </button>
+                      </div>
                     </div>
                   );
                 })
