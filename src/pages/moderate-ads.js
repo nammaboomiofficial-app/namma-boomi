@@ -17,13 +17,13 @@ const DISTRICT_CODES = {
 };
 
 // அனுமதிக்கப்பட்ட அட்மின் மின்னஞ்சல் முகவரிகள்
-const ALLOWED_ADMIN_EMAILS = ['nammaboomiofficial@gmail.com'];
+const ALLOWED_ADMIN_EMAILS = ['nammaboomi.official@gmail.com'];
 
 export default function ModerateAds() {
   // அட்மின் Magic Link உள்நுழைவு மாநிலங்கள்
   const [adminUser, setAdminUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
-  const [adminEmail, setAdminEmail] = useState('nammaboomiofficial@gmail.com');
+  const [adminEmail, setAdminEmail] = useState('nammaboomi.official@gmail.com');
   const [linkSent, setLinkSent] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authMessage, setAuthMessage] = useState('');
@@ -367,7 +367,7 @@ export default function ModerateAds() {
                   required
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
-                  placeholder="nammaboomiofficial@gmail.com"
+                  placeholder="nammaboomi.official@gmail.com"
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-emerald-400"
                 />
               </div>
