@@ -20,12 +20,11 @@ const DISTRICT_CODES = {
 const ALLOWED_ADMIN_EMAILS = ['nammaboomiofficial@gmail.com'];
 
 export default function ModerateAds() {
-  // அட்மின் OTP உள்நுழைவு மாநிலங்கள்
+  // அட்மின் Magic Link உள்நுழைவு மாநிலங்கள்
   const [adminUser, setAdminUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [adminEmail, setAdminEmail] = useState('nammaboomiofficial@gmail.com');
-  const [otpCode, setOtpCode] = useState('');
-  const [otpSent, setOtpSent] = useState(false);
+  const [linkSent, setLinkSent] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authMessage, setAuthMessage] = useState('');
 
@@ -51,7 +50,7 @@ export default function ModerateAds() {
   const [deletingPartnerId, setDeletingPartnerId] = useState(null);
   const [partnerMsg, setPartnerMsg] = useState('');
 
-  // ஏற்கனவே அட்மின் உள்நுழைந்துள்ளாரா எனச் சரிபார்த்தல்
+  // அட்மின் அமர்வு (Session) மற்றும் Magic Link திரும்புதலைக் கண்காணித்தல்
   useEffect(() => {
     const checkSession = async () => {
       try {
@@ -66,7 +65,22 @@ export default function ModerateAds() {
         setCheckingAuth(false);
       }
     };
+
     checkSession();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      const email = session?.user?.email?.toLowerCase();
+      if (email && ALLOWED_ADMIN_EMAILS.includes(email)) {
+        setAdminUser(session.user);
+        setLinkSent(false);
+        setAuthMessage('');
+      } else {
+        setAdminUser(null);
+      }
+      setCheckingAuth(false);
+    });
+
+    return () => subscription?.unsubscribe();
   }, []);
 
   // அட்மின் உள்நுழைந்தவுடன் தரவுகளைப் பெறுதல்
@@ -77,8 +91,8 @@ export default function ModerateAds() {
     }
   }, [adminUser]);
 
-  // மின்னஞ்சலுக்கு OTP அனுப்புதல்
-  const handleSendOtp = async (e) => {
+  // மின்னஞ்சலுக்கு Magic Link அனுப்புதல்
+  const handleSendMagicLink = async (e) => {
     e.preventDefault();
     setAuthMessage('');
     const cleanEmail = adminEmail.trim().toLowerCase();
@@ -90,49 +104,27 @@ export default function ModerateAds() {
 
     setAuthLoading(true);
     try {
+      const redirectTarget =
+        typeof window !== 'undefined'
+          ? `${window.location.origin}/moderate-ads`
+          : 'https://www.nammaboomi360.com/moderate-ads';
+
       const { error } = await supabase.auth.signInWithOtp({
         email: cleanEmail,
         options: {
           shouldCreateUser: true,
+          emailRedirectTo: redirectTarget,
         },
       });
 
       if (error) {
-        setAuthMessage('❌ OTP அனுப்புவதில் பிழை: ' + error.message);
+        setAuthMessage('❌ லிங்க் அனுப்புவதில் பிழை: ' + error.message);
       } else {
-        setOtpSent(true);
-        setAuthMessage(`✅ ${cleanEmail} முகவரிக்கு 6-இலக்க OTP அனுப்பப்பட்டுள்ளது!`);
+        setLinkSent(true);
+        setAuthMessage(`✅ ${cleanEmail} முகவரிக்கு உள்நுழைவு லிங்க் (Sign-in Link) அனுப்பப்பட்டுள்ளது!`);
       }
     } catch (err) {
       setAuthMessage('❌ சர்வர் பிழை: ' + err.message);
-    } finally {
-      setAuthLoading(false);
-    }
-  };
-
-  // OTP குறியீட்டைச் சரிபார்த்தல்
-  const handleVerifyOtp = async (e) => {
-    e.preventDefault();
-    setAuthMessage('');
-    setAuthLoading(true);
-    const cleanEmail = adminEmail.trim().toLowerCase();
-
-    try {
-      const { data, error } = await supabase.auth.verifyOtp({
-        email: cleanEmail,
-        token: otpCode.trim(),
-        type: 'email',
-      });
-
-      if (error) {
-        setAuthMessage('❌ தவறான அல்லது காலாவதியான OTP: ' + error.message);
-      } else if (data?.user) {
-        setAdminUser(data.user);
-        setOtpCode('');
-        setOtpSent(false);
-      }
-    } catch (err) {
-      setAuthMessage('❌ சரிபார்ப்புப் பிழை: ' + err.message);
     } finally {
       setAuthLoading(false);
     }
@@ -142,8 +134,7 @@ export default function ModerateAds() {
   const handleAdminLogout = async () => {
     await supabase.auth.signOut();
     setAdminUser(null);
-    setOtpSent(false);
-    setOtpCode('');
+    setLinkSent(false);
     setAuthMessage('');
   };
 
@@ -346,12 +337,12 @@ export default function ModerateAds() {
     );
   }
 
-  // 2. அட்மின் Email OTP உள்நுழைவுப் பூட்டுத் திரை
+  // 2. அட்மின் Magic Link உள்நுழைவுப் பூட்டுத் திரை
   if (!adminUser) {
     return (
       <div className="min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4 font-sans">
         <Head>
-          <title>நிர்வாகி உள்நுழைவு (OTP) | நம்ம பூமி 360°</title>
+          <title>நிர்வாகி உள்நுழைவு | நம்ம பூமி 360°</title>
         </Head>
 
         <div className="w-full max-w-md bg-slate-800 border border-slate-700 rounded-2xl p-6 md:p-8 shadow-2xl space-y-5">
@@ -361,12 +352,12 @@ export default function ModerateAds() {
               நம்ம பூமி 360° — நிர்வாகி உள்நுழைவு
             </h1>
             <p className="text-xs text-slate-400 mt-1">
-              பாதுகாப்புக்காக உங்கள் அட்மின் மின்னஞ்சலுக்கு வரும் OTP மூலம் உள்நுழையவும்
+              பாதுகாப்புக்காக உங்கள் அட்மின் மின்னஞ்சலுக்கு வரும் ஒரு க்ளிக் லிங்க் (Magic Link) மூலம் உள்நுழையவும்
             </p>
           </div>
 
-          {!otpSent ? (
-            <form onSubmit={handleSendOtp} className="space-y-4">
+          {!linkSent ? (
+            <form onSubmit={handleSendMagicLink} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                   அட்மின் மின்னஞ்சல் முகவரி (Admin Email)
@@ -392,48 +383,29 @@ export default function ModerateAds() {
                 disabled={authLoading}
                 className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg"
               >
-                {authLoading ? 'OTP அனுப்பப்படுகிறது...' : '📩 மின்னஞ்சலுக்கு OTP அனுப்பு'}
+                {authLoading ? 'லிங்க் அனுப்பப்படுகிறது...' : '📩 மின்னஞ்சலுக்கு உள்நுழைவு லிங்க் அனுப்பு'}
               </button>
             </form>
           ) : (
-            <form onSubmit={handleVerifyOtp} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  மின்னஞ்சலில் வந்த 6-இலக்க OTP குறியீடு
-                </label>
-                <input
-                  type="text"
-                  required
-                  maxLength={8}
-                  value={otpCode}
-                  onChange={(e) => setOtpCode(e.target.value)}
-                  placeholder="123456"
-                  className="w-full bg-slate-950 border border-emerald-500/50 rounded-xl px-3.5 py-3 text-center text-lg font-mono tracking-widest text-emerald-300 outline-none focus:border-emerald-400"
-                />
-              </div>
-
-              {authMessage && (
-                <div className="p-3 rounded-xl text-xs font-semibold bg-slate-950 border border-emerald-500/40 text-emerald-300">
+            <div className="space-y-4 text-center">
+              <div className="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 space-y-2">
+                <span className="text-3xl block">📬</span>
+                <p className="text-xs font-bold text-emerald-300">
                   {authMessage}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={authLoading}
-                className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow-lg"
-              >
-                {authLoading ? 'சரிபார்க்கப்படுகிறது...' : '✓ OTP சரிபார்த்து உள்ளே செல்'}
-              </button>
+                </p>
+                <p className="text-[11px] text-slate-300 leading-relaxed">
+                  இப்போது உங்கள் <strong>Gmail</strong> கணக்கைத் திறந்து, Supabase அனுப்பியுள்ள மின்னஞ்சலில் உள்ள <strong>"Sign In"</strong> லிங்கை க்ளிக் செய்யுங்கள் — நேரடியாக அட்மின் பக்கம் திறந்துவிடும்!
+                </p>
+              </div>
 
               <button
                 type="button"
-                onClick={() => { setOtpSent(false); setOtpCode(''); setAuthMessage(''); }}
+                onClick={() => { setLinkSent(false); setAuthMessage(''); }}
                 className="w-full text-xs text-slate-400 hover:text-slate-200 underline pt-1"
               >
-                ← மீண்டும் OTP அனுப்பு / மின்னஞ்சல் மாற்று
+                ← மீண்டும் லிங்க் அனுப்பு / மின்னஞ்சல் மாற்று
               </button>
-            </form>
+            </div>
           )}
         </div>
       </div>
