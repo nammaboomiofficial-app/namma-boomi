@@ -19,6 +19,12 @@ const DISTRICT_CODES = {
 // அனுமதிக்கப்பட்ட அட்மின் மின்னஞ்சல் முகவரிகள்
 const ALLOWED_ADMIN_EMAILS = ['nammaboomi.official@gmail.com'];
 
+// ஒவ்வொரு பார்ட்னருக்கும் தனித்துவமான பாஸ்வேர்டு உருவாக்கும் ஃபங்ஷன்
+const generatePartnerPassword = () => {
+  const randomNum = Math.floor(1000 + Math.random() * 9000);
+  return `NB360#${randomNum}`;
+};
+
 export default function ModerateAds() {
   // அட்மின் Email + Password உள்நுழைவு மாநிலங்கள்
   const [adminUser, setAdminUser] = useState(null);
@@ -45,7 +51,7 @@ export default function ModerateAds() {
   const [pTaluk, setPTaluk] = useState('திருக்கழுக்குன்றம்');
   const [pTalukCode, setPTalukCode] = useState('TKK');
   const [pUsername, setPUsername] = useState('');
-  const [pPassword, setPPassword] = useState('nb360@2026');
+  const [pPassword, setPPassword] = useState(() => generatePartnerPassword());
   const [pPlan, setPPlan] = useState('Founding Taluk Partner (₹2,999)');
   const [creatingPartner, setCreatingPartner] = useState(false);
   const [deletingPartnerId, setDeletingPartnerId] = useState(null);
@@ -238,6 +244,7 @@ export default function ModerateAds() {
         setPName('');
         setPPhone('');
         setPUsername('');
+        setPPassword(generatePartnerPassword());
         fetchPartners();
       }
     } catch (err) {
@@ -698,15 +705,25 @@ export default function ModerateAds() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    கடவுச்சொல் (Password) *
+                    கடவுச்சொல் (தானாக உருவான ரகசியப் பாஸ்வேர்டு) *
                   </label>
-                  <input
-                    type="text"
-                    required
-                    value={pPassword}
-                    onChange={(e) => setPPassword(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-400"
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      required
+                      value={pPassword}
+                      onChange={(e) => setPPassword(e.target.value)}
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-emerald-300 outline-none focus:border-amber-400"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setPPassword(generatePartnerPassword())}
+                      title="புதிய பாஸ்வேர்டு உருவாக்கு"
+                      className="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-2 rounded-xl text-slate-200 transition shrink-0"
+                    >
+                      🔄 மாற்று
+                    </button>
+                  </div>
                 </div>
               </div>
 

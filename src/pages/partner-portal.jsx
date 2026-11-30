@@ -17,8 +17,10 @@ const MODULE_OPTIONS = [
 
 export default function PartnerPortal() {
   const [partner, setPartner] = useState(null);
+  const [checkingSession, setCheckingSession] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
 
@@ -37,17 +39,48 @@ export default function PartnerPortal() {
   const [myAds, setMyAds] = useState([]);
   const [loadingAds, setLoadingAds] = useState(false);
 
+  // பக்கம் திறக்கும்போதே சேமிக்கப்பட்ட அமர்வை (Session) Supabase-ல் நேரடியாகச் சரிபார்த்தல்
   useEffect(() => {
-    const saved = localStorage.getItem('nb360_partner_session');
-    if (saved) {
+    const verifySavedSession = async () => {
+      const saved = localStorage.getItem('nb360_partner_session');
+      if (!saved) {
+        setCheckingSession(false);
+        return;
+      }
+
       try {
         const parsed = JSON.parse(saved);
-        setPartner(parsed);
-        fetchMyAds(parsed);
+        if (!parsed?.id || !parsed?.partner_code) {
+          localStorage.removeItem('nb360_partner_session');
+          setCheckingSession(false);
+          return;
+        }
+
+        const { data, error } = await supabase
+          .from('taluk_partners')
+          .select('id, partner_code, partner_name, phone, district, taluk, taluk_en, username, plan_type, status')
+          .eq('id', parsed.id)
+          .eq('partner_code', parsed.partner_code)
+          .eq('status', 'active')
+          .single();
+
+        if (error || !data) {
+          localStorage.removeItem('nb360_partner_session');
+          setPartner(null);
+        } else {
+          setPartner(data);
+          localStorage.setItem('nb360_partner_session', JSON.stringify(data));
+          fetchMyAds(data);
+        }
       } catch (e) {
         localStorage.removeItem('nb360_partner_session');
+        setPartner(null);
+      } finally {
+        setCheckingSession(false);
       }
-    }
+    };
+
+    verifySavedSession();
   }, []);
 
   const fetchMyAds = async (partnerObj) => {
@@ -73,20 +106,29 @@ export default function PartnerPortal() {
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoginError('');
+    const cleanUsername = username.trim().toLowerCase();
+    const cleanPassword = password.trim();
+
+    if (!cleanUsername || !cleanPassword) {
+      setLoginError('பயனர்பெயர் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.');
+      return;
+    }
+
     setLoggingIn(true);
     try {
       const { data, error } = await supabase
         .from('taluk_partners')
-        .select('*')
-        .eq('username', username.trim())
-        .eq('password', password.trim())
+        .select('id, partner_code, partner_name, phone, district, taluk, taluk_en, username, plan_type, status')
+        .eq('username', cleanUsername)
+        .eq('password', cleanPassword)
         .eq('status', 'active')
         .single();
 
       if (error || !data) {
-        setLoginError('பிழை: ' + (error?.message || 'தவறான பயனர்பெயர் அல்லது கடவுச்சொல்'));
+        setLoginError('தவறான பயனர்பெயர் அல்லது கடவுச்சொல் (அல்லது கணக்கு செயலிழக்கப்பட்டுள்ளது).');
       } else {
         setPartner(data);
+        // பாஸ்வேர்டு இல்லாமல் பாதுகாப்பான விவரங்களை மட்டும் சேமித்தல்
         localStorage.setItem('nb360_partner_session', JSON.stringify(data));
         fetchMyAds(data);
       }
@@ -102,6 +144,7 @@ export default function PartnerPortal() {
     setPartner(null);
     setUsername('');
     setPassword('');
+    setMyAds([]);
   };
 
   const handleAdSubmit = async (e) => {
@@ -139,6 +182,9 @@ export default function PartnerPortal() {
         setBusinessName('');
         setAdTitle('');
         setAdDescription('');
+        setContactPerson('');
+        setPhoneNumber('');
+        setWhatsappNumber('');
         setPriceOrSalary('');
         fetchMyAds(partner);
       }
@@ -148,6 +194,14 @@ export default function PartnerPortal() {
       setSubmitting(false);
     }
   };
+
+  if (checkingSession) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-300 flex items-center justify-center p-4">
+        <p className="text-sm animate-pulse">பார்ட்னர் கணக்கு சரிபார்க்கப்படுகிறது...</p>
+      </div>
+    );
+  }
 
   if (!partner) {
     return (
@@ -186,14 +240,23 @@ export default function PartnerPortal() {
               <label className="block text-xs font-semibold text-slate-300 mb-1">
                 கடவுச்சொல் (Password)
               </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 pr-16 text-sm text-white outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-400 hover:text-emerald-400"
+                >
+                  {showPassword ? 'மறை' : 'காண்பி'}
+                </button>
+              </div>
             </div>
 
             {loginError && (
@@ -363,7 +426,20 @@ export default function PartnerPortal() {
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  தொடர்பு நபர் பெயர் (விருப்பம்)
+                </label>
+                <input
+                  type="text"
+                  value={contactPerson}
+                  onChange={(e) => setContactPerson(e.target.value)}
+                  placeholder={`இயல்புநிலை: ${partner.partner_name}`}
+                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-emerald-500"
+                />
+              </div>
+
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
                   விலை / சம்பளம் (விருப்பம்)
@@ -376,7 +452,9 @@ export default function PartnerPortal() {
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-emerald-500"
                 />
               </div>
+            </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
                   தொடர்பு எண் (Phone) *
