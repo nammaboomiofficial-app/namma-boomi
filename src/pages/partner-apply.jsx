@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { Sparkles, CheckCircle2, MapPin, Briefcase, Phone, User, ArrowLeft } from 'lucide-react';
+import { Sparkles, CheckCircle2, MapPin, Briefcase, Phone, User, ArrowLeft, ShieldCheck } from 'lucide-react';
 
 const TN_DISTRICTS_TALUKS = {
   Ariyalur: ['Ariyalur', 'Sendurai', 'Udayarpalayam', 'Andimadam'],
@@ -45,6 +45,7 @@ const TN_DISTRICTS_TALUKS = {
 };
 
 const DISTRICT_LIST = Object.keys(TN_DISTRICTS_TALUKS).sort();
+const LEGAL_TERMS_VERSION = 'v1.0-2026';
 
 export default function PartnerApplyPage() {
   const [form, setForm] = useState({
@@ -55,6 +56,7 @@ export default function PartnerApplyPage() {
     occupation: '',
     notes: '',
   });
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -72,17 +74,26 @@ export default function PartnerApplyPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!termsAccepted) {
+      setErrorMsg('விண்ணப்பத்தைச் சமர்ப்பிக்க சட்டப்பூர்வ விதிமுறைகள் மற்றும் நிபந்தனைகளை ஏற்றுக்கொள்ளவும்.');
+      return;
+    }
+
     setSubmitting(true);
     setErrorMsg('');
 
     try {
+      const nowIso = new Date().toISOString();
       const res = await fetch('/api/submit-partner', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
           offerType: 'Founding Taluk Partner (75% First Month Offer)',
-          submittedAt: new Date().toISOString(),
+          submittedAt: nowIso,
+          termsAccepted: true,
+          termsAcceptedAt: nowIso,
+          termsVersion: LEGAL_TERMS_VERSION,
         }),
       });
       const data = await res.json();
@@ -156,12 +167,13 @@ export default function PartnerApplyPage() {
                 <span className="text-emerald-400 font-semibold">
                   {form.district} – {form.taluk}
                 </span>{' '}
-                தாலுகா பார்ட்னர் விண்ணப்பம் பெறப்பட்டது. 1-on-1 பரிசீலனைக்குப் பிறகு விரைவில் தொடர்பு கொள்வோம்.
+                தாலுகா பார்ட்னர் விண்ணப்பம் மற்றும் சட்ட விதிமுறை ஒப்புதல் ({LEGAL_TERMS_VERSION}) பெறப்பட்டது. 1-on-1 பரிசீலனைக்குப் பிறகு விரைவில் தொடர்பு கொள்வோம்.
               </p>
               <button
                 type="button"
                 onClick={() => {
                   setSubmitted(false);
+                  setTermsAccepted(false);
                   setForm({
                     name: '',
                     whatsapp: '',
@@ -278,14 +290,67 @@ export default function PartnerApplyPage() {
                 />
               </div>
 
+              {/* சட்டப்பூர்வ விதிமுறைகள் & நிபந்தனைகள் பெட்டி */}
+              <div className="bg-slate-950 border border-amber-500/30 rounded-xl p-4 space-y-2.5">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-amber-300">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    நம்ம பூமி 360° — தாலுகா பார்ட்னர் சட்ட விதிமுறைகள் ({LEGAL_TERMS_VERSION})
+                  </span>
+                </div>
+
+                <div className="h-44 overflow-y-auto pr-2 space-y-2.5 text-[11px] text-slate-300 leading-relaxed">
+                  <p>
+                    <strong className="text-white">1. சுயாதீன வணிகப் பிரதிநிதி (Indian Contract Act, 1872):</strong> தாலுகா பார்ட்னர் நம்ம பூமி 360° நிறுவனத்தின் சுயாதீன வணிகப் பிரதிநிதி (Independent Channel Partner) மட்டுமே. இது வேலைவாய்ப்பு அல்லது கூட்டுப் பங்குதாரர் ஒப்பந்தம் அல்ல.
+                  </p>
+                  <p>
+                    <strong className="text-white">2. தாலுகா வரம்பு (Territory Lock):</strong> ஒதுக்கப்பட்ட குறிப்பிட்ட மாவட்டம் மற்றும் தாலுகா எல்லையிற்குள் மட்டுமே விளம்பரங்களைச் சேகரிக்கவும் பதிவிடவும் அனுமதி உண்டு.
+                  </p>
+                  <p>
+                    <strong className="text-white">3. விளம்பர உள்ளடக்கம் & சட்டப் பொறுப்பு (IT Act 2000 Sec 79):</strong> பார்ட்னர் பதிவிடும் அனைத்து நிலம், சொத்து மற்றும் வணிக விளம்பரங்களின் உண்மைத்தன்மை மற்றும் ஆவணச் சரிபார்ப்புக்குப் பார்ட்னரே முழுப் பொறுப்பாவார். போலி ஆவணங்கள், ஆக்கிரமிப்பு/புறம்போக்கு நிலங்கள் மற்றும் மோசடித் திட்டங்கள் முற்றிலும் தடைசெய்யப்பட்டுள்ளன.
+                  </p>
+                  <p>
+                    <strong className="text-white">4. இழப்பீட்டுப் பாதுகாப்பு (Indemnity Clause):</strong> பார்ட்னர் பதிவிட்ட தவறான விளம்பரம் அல்லது சட்ட விதிமீறல் காரணமாக நிறுவனத்திற்கு ஏற்படும் அனைத்துச் சட்டச் செலவுகளையும் இழப்பீடுகளையும் பார்ட்னரே முழுமையாக ஏற்க வேண்டும்.
+                  </p>
+                  <p>
+                    <strong className="text-white">5. கட்டணம் & வருவாய் விதிமுறைகள்:</strong> பார்ட்னர் இணைப்புக் கட்டணம் (Onboarding Fee) திரும்பப் பெற முடியாதது (Strictly Non-Refundable). நிறுவனத்தின் அதிகாரப்பூர்வக் கட்டணப் பட்டியலின்படி மட்டுமே வசூலிக்க வேண்டும்.
+                  </p>
+                  <p>
+                    <strong className="text-white">6. தரவுப் பாதுகாப்பு (DPDP Act 2023):</strong> வாடிக்கையாளர்களின் தனிப்பட்ட விவரங்களை மூன்றாம் நபர்களுக்கு விற்கவோ தவறாகப் பயன்படுத்தவோ கூடாது. போர்டல் Login விவரங்களை ரகசியமாகப் பாதுகாக்க வேண்டும்.
+                  </p>
+                  <p>
+                    <strong className="text-white">7. அறிவுசார் சொத்துரிமை (IP Rights):</strong> நம்ம பூமி 360° லோகோ, மென்பொருள் மற்றும் ID Card ஆகியவை நிறுவனத்தின் தனிப்பட்ட சொத்துக்களாகும்.
+                  </p>
+                  <p>
+                    <strong className="text-white">8. கணக்கு ரத்து செய்யும் அதிகாரம் (Termination):</strong> விதிமுறை மீறல் அல்லது புகார்கள் நிரூபிக்கப்பட்டால் முன்னறிவிப்பின்றி பார்ட்னர் கணக்கை ரத்து செய்யும் முழு அதிகாரம் நிர்வாகத்திற்கு உண்டு.
+                  </p>
+                  <p>
+                    <strong className="text-white">9. சட்ட வரம்பு (Jurisdiction):</strong> இந்த ஒப்பந்தம் இந்தியச் சட்டங்களுக்கு உட்பட்டது; அனைத்துச் சட்ட நடவடிக்கைகளும் தமிழ்நாடு, காஞ்சிபுரம் / செங்கல்பட்டு மாவட்ட நீதிமன்றங்களின் அதிகார வரம்பிற்கு மட்டுமே உட்பட்டதாகும்.
+                  </p>
+                </div>
+
+                <label className="flex items-start gap-2.5 pt-2 border-t border-slate-800 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={termsAccepted}
+                    onChange={(e) => setTermsAccepted(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer shrink-0"
+                  />
+                  <span className="text-[11px] font-semibold text-emerald-300 leading-snug">
+                    மேற்கண்ட 9 சட்டப்பூர்வ விதிமுறைகள் மற்றும் நிபந்தனைகளை முழுமையாகப் படித்துப் புரிந்துகொண்டு, IT Act 2000 (பிரிவு 10A) படி டிஜிட்டல் முறையில் ஏற்றுக்கொள்கிறேன். *
+                  </span>
+                </label>
+              </div>
+
               {errorMsg && <p className="text-xs text-red-400 font-semibold">{errorMsg}</p>}
 
               <button
                 type="submit"
-                disabled={submitting}
-                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3 rounded-xl transition cursor-pointer disabled:opacity-60"
+                disabled={submitting || !termsAccepted}
+                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm py-3 rounded-xl transition cursor-pointer disabled:opacity-50"
               >
-                {submitting ? 'சமர்ப்பிக்கப்படுகிறது...' : 'Founding Partner விண்ணப்பத்தை அனுப்பு'}
+                {submitting ? 'சமர்ப்பிக்கப்படுகிறது...' : '✓ விதிமுறைகளை ஏற்று Founding Partner விண்ணப்பத்தை அனுப்பு'}
               </button>
             </form>
           )}

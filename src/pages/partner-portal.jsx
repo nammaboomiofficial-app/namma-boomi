@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { supabase } from '../lib/supabase';
 
+const LEGAL_TERMS_VERSION = 'v1.0-2026';
+
 const MODULE_OPTIONS = [
   { key: 'realestate', label: '🏡 நிலம் & சொத்துப் பரிவர்த்தனை (Real Estate)' },
   { key: 'building', label: '🏗️ கட்டுமானம் & பொருட்கள் (Construction)' },
@@ -23,6 +25,11 @@ export default function PartnerPortal() {
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
+
+  // முதல் முறை உள்நுழைவு சட்ட ஒப்பந்த மாநிலங்கள்
+  const [agreeChecked, setAgreeChecked] = useState(false);
+  const [acceptingTerms, setAcceptingTerms] = useState(false);
+  const [termsError, setTermsError] = useState('');
 
   const [activeTab, setActiveTab] = useState('post');
   const [moduleKey, setModuleKey] = useState('realestate');
@@ -58,7 +65,7 @@ export default function PartnerPortal() {
 
         const { data, error } = await supabase
           .from('taluk_partners')
-          .select('id, partner_code, partner_name, phone, district, taluk, taluk_en, username, plan_type, status')
+          .select('id, partner_code, partner_name, phone, district, taluk, taluk_en, username, plan_type, status, terms_accepted, terms_accepted_at, terms_version')
           .eq('id', parsed.id)
           .eq('partner_code', parsed.partner_code)
           .eq('status', 'active')
@@ -70,7 +77,9 @@ export default function PartnerPortal() {
         } else {
           setPartner(data);
           localStorage.setItem('nb360_partner_session', JSON.stringify(data));
-          fetchMyAds(data);
+          if (data.terms_accepted) {
+            fetchMyAds(data);
+          }
         }
       } catch (e) {
         localStorage.removeItem('nb360_partner_session');
@@ -118,7 +127,7 @@ export default function PartnerPortal() {
     try {
       const { data, error } = await supabase
         .from('taluk_partners')
-        .select('id, partner_code, partner_name, phone, district, taluk, taluk_en, username, plan_type, status')
+        .select('id, partner_code, partner_name, phone, district, taluk, taluk_en, username, plan_type, status, terms_accepted, terms_accepted_at, terms_version')
         .eq('username', cleanUsername)
         .eq('password', cleanPassword)
         .eq('status', 'active')
@@ -128,9 +137,10 @@ export default function PartnerPortal() {
         setLoginError('தவறான பயனர்பெயர் அல்லது கடவுச்சொல் (அல்லது கணக்கு செயலிழக்கப்பட்டுள்ளது).');
       } else {
         setPartner(data);
-        // பாஸ்வேர்டு இல்லாமல் பாதுகாப்பான விவரங்களை மட்டும் சேமித்தல்
         localStorage.setItem('nb360_partner_session', JSON.stringify(data));
-        fetchMyAds(data);
+        if (data.terms_accepted) {
+          fetchMyAds(data);
+        }
       }
     } catch (err) {
       setLoginError('இணைப்புப் பிழை. மீண்டும் முயற்சிக்கவும்.');
@@ -139,11 +149,51 @@ export default function PartnerPortal() {
     }
   };
 
+  // முதல் முறை உள்நுழையும்போது சட்ட ஒப்பந்தத்தை டிஜிட்டல் முறையில் ஏற்றுக்கொள்ளுதல்
+  const handleAcceptTerms = async (e) => {
+    e.preventDefault();
+    if (!agreeChecked || !partner) return;
+
+    setAcceptingTerms(true);
+    setTermsError('');
+    const acceptedTimestamp = new Date().toISOString();
+
+    try {
+      const { error } = await supabase
+        .from('taluk_partners')
+        .update({
+          terms_accepted: true,
+          terms_accepted_at: acceptedTimestamp,
+          terms_version: LEGAL_TERMS_VERSION,
+        })
+        .eq('id', partner.id);
+
+      if (error) {
+        setTermsError('❌ ஒப்புதலைப் பதிவு செய்வதில் பிழை: ' + error.message);
+      } else {
+        const updatedPartner = {
+          ...partner,
+          terms_accepted: true,
+          terms_accepted_at: acceptedTimestamp,
+          terms_version: LEGAL_TERMS_VERSION,
+        };
+        setPartner(updatedPartner);
+        localStorage.setItem('nb360_partner_session', JSON.stringify(updatedPartner));
+        fetchMyAds(updatedPartner);
+      }
+    } catch (err) {
+      setTermsError('❌ சர்வர் பிழை: ' + err.message);
+    } finally {
+      setAcceptingTerms(false);
+    }
+  };
+
   const handleLogout = () => {
     localStorage.removeItem('nb360_partner_session');
     setPartner(null);
     setUsername('');
     setPassword('');
+    setAgreeChecked(false);
     setMyAds([]);
   };
 
@@ -221,13 +271,15 @@ export default function PartnerPortal() {
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleLogin} autoComplete="off" className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
                 பயனர்பெயர் (Username)
               </label>
               <input
                 type="text"
+                name="nb_partner_user"
+                autoComplete="off"
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -243,6 +295,8 @@ export default function PartnerPortal() {
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
+                  name="nb_partner_pass"
+                  autoComplete="new-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -290,6 +344,98 @@ export default function PartnerPortal() {
     );
   }
 
+  // முதல் முறை உள்நுழையும் பார்ட்னருக்கான கட்டாய சட்ட ஒப்பந்தத் திரை
+  if (!partner.terms_accepted) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+        <Head>
+          <title>தாலுகா பார்ட்னர் சட்ட ஒப்பந்தம் | நம்ம பூமி 360°</title>
+        </Head>
+
+        <div className="w-full max-w-2xl bg-slate-900 border border-amber-500/40 rounded-2xl p-5 md:p-8 shadow-2xl space-y-5">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <span className="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
+                DIGITAL LEGAL AGREEMENT ({LEGAL_TERMS_VERSION})
+              </span>
+              <h1 className="text-lg md:text-xl font-bold text-white">
+                தாலுகா பார்ட்னர் சட்டப்பூர்வ ஒப்பந்தம் & விதிமுறைகள்
+              </h1>
+              <p className="text-xs text-slate-400 mt-1">
+                பார்ட்னர்: <strong className="text-emerald-400">{partner.partner_name}</strong> ({partner.partner_code}) • {partner.district} — {partner.taluk}
+              </p>
+            </div>
+            <button
+              onClick={handleLogout}
+              className="text-xs bg-slate-800 hover:bg-red-950/60 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg"
+            >
+              வெளியேறு
+            </button>
+          </div>
+
+          <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 h-72 overflow-y-auto space-y-3 text-xs text-slate-300 leading-relaxed">
+            <p>
+              <strong className="text-amber-300">1. ஒப்பந்தத்தின் தன்மை (Indian Contract Act, 1872):</strong> தாலுகா பார்ட்னர் என்பவர் நம்ம பூமி 360° நிறுவனத்தின் சுயாதீன வணிகப் பிரதிநிதி (Independent Business Associate) மட்டுமே ஆவார். இது வேலைவாய்ப்பு அல்லது கூட்டுப் பங்குதாரர் ஒப்பந்தம் அல்ல. நிறுவனத்தின் பெயரில் கடன் வாங்கவோ ஒப்பந்தங்களில் கையெழுத்திடவோ பார்ட்னருக்கு அதிகாரம் இல்லை.
+            </p>
+            <p>
+              <strong className="text-amber-300">2. ஒதுக்கப்பட்ட தாலுகா வரம்பு (Territory Restriction):</strong> பார்ட்னருக்கு ஒதுக்கப்பட்ட <strong>{partner.district} மாவட்டம் — {partner.taluk} தாலுகா</strong> எல்லையிற்குள் மட்டுமே விளம்பரங்களைச் சேகரிக்கவும் பதிவிடவும் அனுமதி உண்டு.
+            </p>
+            <p>
+              <strong className="text-amber-300">3. விளம்பர உள்ளடக்கம் & சட்டப் பொறுப்பு (IT Act 2000 Sec 79):</strong> பார்ட்னர் பதிவிடும் அனைத்து நிலம், சொத்து, வணிகம் மற்றும் வேலைவாய்ப்பு விளம்பரங்களின் உண்மைத்தன்மை மற்றும் ஆவணச் சரிபார்ப்புக்குப் பார்ட்னரே முழுப் பொறுப்பாவார். போலி ஆவணங்கள், ஆக்கிரமிப்பு/புறம்போக்கு நிலங்கள் மற்றும் மோசடித் திட்டங்களைப் பதிவிடுவது முற்றிலும் தடைசெய்யப்பட்டுள்ளது.
+            </p>
+            <p>
+              <strong className="text-amber-300">4. இழப்பீட்டுப் பாதுகாப்பு (Indemnity Clause):</strong> பார்ட்னர் பதிவிட்ட தவறான விளம்பரம் அல்லது சட்ட விதிமீறல் காரணமாக நிறுவனத்திற்கு எதிராக எந்தவொரு வழக்கோ, புகாரோ அல்லது நிதி இழப்போ ஏற்பட்டால், அனைத்துச் சட்டச் செலவுகளையும் இழப்பீடுகளையும் பார்ட்னரே முழுமையாக ஏற்க வேண்டும்.
+            </p>
+            <p>
+              <strong className="text-amber-300">5. பதிவுக் கட்டணம் & வருவாய் விதிமுறைகள்:</strong> தாலுகா பார்ட்னர் இணைப்புக் கட்டணம் திரும்பப் பெற முடியாதது (Strictly Non-Refundable). நிறுவனத்தின் அதிகாரப்பூர்வக் கட்டணப் பட்டியலின்படி மட்டுமே கட்டணம் வசூலிக்க வேண்டும்.
+            </p>
+            <p>
+              <strong className="text-amber-300">6. தரவுப் பாதுகாப்பு (DPDP Act 2023):</strong> வாடிக்கையாளர்களின் பெயர், மொபைல் எண் மற்றும் சொத்து விவரங்களைத் தவறாகப் பயன்படுத்தவோ மூன்றாம் நபர்களுக்கு விற்கவோ கூடாது. போர்டல் Login விவரங்களை ரகசியமாகப் பாதுகாக்க வேண்டும்.
+            </p>
+            <p>
+              <strong className="text-amber-300">7. அறிவுசார் சொத்துரிமை (Intellectual Property):</strong> நம்ம பூமி 360° பெயர், லோகோ, மென்பொருள் மற்றும் ID Card ஆகியவை நிறுவனத்தின் தனிப்பட்ட அறிவுசார் சொத்துக்களாகும்.
+            </p>
+            <p>
+              <strong className="text-amber-300">8. ஒப்பந்த ரத்து செய்யும் அதிகாரம் (Termination):</strong> விதிமுறைகளை மீறினாலோ அல்லது மோசடிப் புகார்கள் வந்தாலோ முன்னறிவிப்பின்றி பார்ட்னர் கணக்கை நிரந்தரமாக ரத்து செய்யும் முழு அதிகாரம் நிர்வாகத்திற்கு உண்டு.
+            </p>
+            <p>
+              <strong className="text-amber-300">9. சட்ட வரம்பு (Governing Law & Jurisdiction):</strong> இந்த ஒப்பந்தம் இந்தியச் சட்டங்களுக்கு உட்பட்டது. இது தொடர்பான அனைத்துச் சட்ட நடவடிக்கைகளும் தமிழ்நாடு, காஞ்சிபுரம் / செங்கல்பட்டு மாவட்ட நீதிமன்றங்களின் அதிகார வரம்பிற்கு மட்டுமே உட்பட்டதாகும்.
+            </p>
+          </div>
+
+          <form onSubmit={handleAcceptTerms} className="space-y-4">
+            <label className="flex items-start gap-3 bg-slate-950/80 border border-emerald-500/30 rounded-xl p-3.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                required
+                checked={agreeChecked}
+                onChange={(e) => setAgreeChecked(e.target.checked)}
+                className="mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer shrink-0"
+              />
+              <span className="text-xs text-slate-200 leading-relaxed">
+                நான் <strong className="text-white">{partner.partner_name}</strong> ({partner.partner_code}), மேற்கண்ட 9 சட்ட விதிமுறைகளையும் முழுமையாகப் படித்துப் புரிந்துகொண்டு, இந்திய தகவல் தொழில்நுட்பச் சட்டம் 2000 (பிரிவு 10A) படி டிஜிட்டல் முறையில் கையொப்பமிட்டு ஏற்றுக்கொள்கிறேன்.
+              </span>
+            </label>
+
+            {termsError && (
+              <div className="bg-red-950/50 border border-red-500/40 text-red-300 text-xs p-3 rounded-xl">
+                {termsError}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={!agreeChecked || acceptingTerms}
+              className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg"
+            >
+              {acceptingTerms ? 'டிஜிட்டல் ஒப்புதல் பதிவாகிறது...' : '✍️ விதிமுறைகளை ஏற்றுப் போர்டலுக்குள் நுழைக (Accept & Continue)'}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8">
       <Head>
@@ -305,6 +451,9 @@ export default function PartnerPortal() {
               </span>
               <span className="text-xs font-mono text-amber-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-700">
                 ID: {partner.partner_code}
+              </span>
+              <span className="text-[10px] text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
+                ⚖️ Legal Terms Accepted ({partner.terms_version || LEGAL_TERMS_VERSION})
               </span>
             </div>
             <h1 className="text-lg md:text-xl font-bold text-white mt-1.5">
