@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-leads
+Disallow: /moderate-ads
+Disallow: /api/
+
+Sitemap: https://nammaboomi360.com/sitemap.xml
