@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, X, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
+import { Download, X, CheckCircle2, ShieldCheck, Sparkles, Gift } from 'lucide-react';
 
 // மேல்/நடுப் பகுதியில் வைக்கக்கூடிய தனி பேனர் காம்போனென்ட்
 export function AppInstallBanner() {
@@ -73,6 +73,7 @@ export function AppInstallBanner() {
 export default function PwaInstallTracker() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showWelcomeLead, setShowWelcomeLead] = useState(false);
+  const [showVipReminder, setShowVipReminder] = useState(false);
   const [installCount, setInstallCount] = useState(128);
   const [leadData, setLeadData] = useState({ name: '', district: '', whatsapp: '', consent: true });
   const [submitted, setSubmitted] = useState(false);
@@ -80,6 +81,16 @@ export default function PwaInstallTracker() {
   useEffect(() => {
     const savedCount = localStorage.getItem('nb360_install_count');
     if (savedCount) setInstallCount(Number(savedCount));
+
+    // ஆப் இன்ஸ்டால் செய்துவிட்டு இன்னும் VIP பதிவு செய்யாதவர்களுக்கு ரிமைண்டர் காட்டுதல்
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isInstalledFlag = localStorage.getItem('nb360_installed') === 'true';
+    const isVipRegistered = localStorage.getItem('nb360_vip_registered') === 'true';
+
+    if ((isStandalone || isInstalledFlag) && !isVipRegistered) {
+      setShowVipReminder(true);
+    }
 
     const handleBeforeInstall = (e) => {
       e.preventDefault();
@@ -91,6 +102,7 @@ export default function PwaInstallTracker() {
       const newCount = installCount + 1;
       setInstallCount(newCount);
       localStorage.setItem('nb360_install_count', String(newCount));
+      localStorage.setItem('nb360_installed', 'true');
 
       const startDate = new Date();
       const endDate = new Date();
@@ -98,6 +110,9 @@ export default function PwaInstallTracker() {
       localStorage.setItem('nb360_trial_end', endDate.toISOString());
 
       setShowWelcomeLead(true);
+      if (localStorage.getItem('nb360_vip_registered') !== 'true') {
+        setShowVipReminder(true);
+      }
 
       try {
         await fetch('/api/track-install', {
@@ -156,6 +171,8 @@ export default function PwaInstallTracker() {
       });
     } catch (err) {}
 
+    localStorage.setItem('nb360_vip_registered', 'true');
+    setShowVipReminder(false);
     setSubmitted(true);
     setTimeout(() => {
       setShowWelcomeLead(false);
@@ -165,6 +182,19 @@ export default function PwaInstallTracker() {
 
   return (
     <>
+      {/* ஆப் இன்ஸ்டால் செய்து நம்பர் கொடுக்காதவர்களுக்கு இடது கீழ் மூலையில் தோன்றும் ஸ்மார்ட் ரிமைண்டர் */}
+      {showVipReminder && !showWelcomeLead && (
+        <div className="fixed bottom-4 left-4 z-40">
+          <button
+            onClick={() => setShowWelcomeLead(true)}
+            className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-2.5 rounded-full shadow-2xl border border-amber-200 flex items-center gap-1.5 animate-bounce cursor-pointer"
+          >
+            <Gift className="w-4 h-4 text-emerald-950 shrink-0" />
+            <span>30-நாள் VIP சலுகை பெறுக</span>
+          </button>
+        </div>
+      )}
+
       {/* ஆப் இன்ஸ்டால் செய்தவுடன் தோன்றும் DPDP சட்டப்பூர்வ VIP வரவேற்புப் படிவம் */}
       {showWelcomeLead && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
