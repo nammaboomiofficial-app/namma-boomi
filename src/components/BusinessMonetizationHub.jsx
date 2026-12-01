@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Crown, Megaphone, Handshake, MapPin, TrendingUp, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
-
+import { getWhatsAppUrl } from '../config';
 export default function BusinessMonetizationHub() {
   const [selectedPlan, setSelectedPlan] = useState('pro');
   const [applicantName, setApplicantName] = useState('');
@@ -14,6 +14,7 @@ export default function BusinessMonetizationHub() {
       badge: 'LOCAL ADS',
       title: '📢 மாவட்ட விளம்பர பேனர்',
       price: '₹499 / மாதம்',
+      subPrice: 'முதல் நாளிலிருந்தே உடனடி விளம்பரம்',
       desc: 'ரியல் எஸ்டேட் மனைப் பிரிவுகள் & உள்ளூர் கடைகளை உங்கள் மாவட்டப் பயனர்கள் முன் முதலில் காட்டுங்கள்.',
       features: [
         'முகப்புப் பக்க Top Featured Banner இடம்',
@@ -25,28 +26,30 @@ export default function BusinessMonetizationHub() {
     {
       id: 'pro',
       icon: <Crown className="w-6 h-6 text-emerald-400" />,
-      badge: 'MOST POPULAR',
+      badge: '30 DAYS FREE TRIAL',
       title: '💳 நம்ம பூமி Pro மெம்பர்ஷிப்',
-      price: '₹999 / வருடம்',
-      desc: 'ஏஜென்ட்கள் & சிறு வணிகர்களுக்கான முழுமையான டிஜிட்டல் பிசினஸ் பேக்கேஜ் (மாதம் வெறும் ₹83).',
+      price: '₹0 (முதல் 30 நாட்கள் இலவசம்)',
+      subPrice: '30 நாட்களுக்குப் பிறகு ₹999 / வருடம் (மாதம் ₹83)',
+      desc: 'ஏஜென்ட்கள் & சிறு வணிகர்களுக்கான முழுமையான டிஜிட்டல் பிசினஸ் பேக்கேஜ் — பணம் தேவையில்லை, உடனே தொடங்குங்கள்!',
       features: [
+        'முதல் 30 நாட்கள் அனைத்து Pro சேவைகளும் முற்றிலும் இலவசம்',
         'வாட்டர்மார்க் இல்லாத HD போஸ்டர் & Visiting Card',
-        'வரம்பற்ற GST இன்வாய்ஸ் & கொட்டேஷன் PDF',
-        'நிலம் வாங்க/விற்க விரும்பும் நேரடி Customer Leads'
+        'வரம்பற்ற GST இன்வாய்ஸ், கொட்டேஷன் & Customer Leads'
       ],
-      cta: 'Pro சந்தாவில் இணைக'
+      cta: '30 நாள் இலவச சலுகையில் இணைக'
     },
     {
       id: 'franchise',
       icon: <MapPin className="w-6 h-6 text-sky-400" />,
-      badge: 'TALUK PARTNER',
+      badge: 'UP TO 75% COMMISSION',
       title: '🏢 Founding தாலுகா பார்ட்னர் உரிமம்',
       price: '₹2,999 / வாழ்நாள்',
-      desc: 'உங்கள் தாலுகாவின் அதிகாரப்பூர்வ "நம்ம பூமி 360°" பிரதிநிதியாகி முதல் மாதம் 75% & தொடர் 50% வருமானப் பங்கு பெறுங்கள்.',
+      subPrice: '40% → 55% → 75% வரை வருமானப் பங்கு',
+      desc: 'உங்கள் தாலுகாவின் அதிகாரப்பூர்வ பிரதிநிதியாகி "30 நாள் Free" சலுகை மூலம் எளிதாக வாடிக்கையாளர்களை இணைத்து 75% வரை கமிஷன் பெறுங்கள்.',
       features: [
         'ஒரு தாலுகாவுக்கு ஒருவர் மட்டுமே Exclusive உரிமம் & ID',
-        'உங்கள் தாலுகா விளம்பர வருமானத்தில் 50%–75% பங்கு',
-        'ரியல் எஸ்டேட் & கடன் லீட்களில் 1%–2% நேரடி கமிஷன்'
+        'கமிஷன் அடுக்குகள்: 40% (1-25) • 55% (26-75) • 75% (76+ பயனர்கள்)',
+        'மாவட்ட பேனர் விளம்பரங்களில் முதல் நாளிலிருந்தே 75% வரை பங்கு'
       ],
       cta: 'தாலுகா பார்ட்னராக விண்ணப்பிக்க'
     }
@@ -56,7 +59,7 @@ export default function BusinessMonetizationHub() {
     e.preventDefault();
     const activePlan = plans.find((p) => p.id === selectedPlan);
     const msg = `🚀 *நம்ம பூமி 360° பிசினஸ் & பார்ட்னர் விண்ணப்பம்*\n\n📌 *தேர்ந்தெடுத்த திட்டம்:* ${activePlan.title} (${activePlan.price})\n👤 *பெயர்:* ${applicantName || 'குறிப்பிடவில்லை'}\n📞 *தொலைபேசி:* ${applicantPhone || 'குறிப்பிடவில்லை'}\n📍 *மாவட்டம்:* ${applicantDistrict}\n\nவணக்கம் பார்ட்னர்! நான் இந்தத் திட்டத்தில் இணைய விரும்புகிறேன். மேல் விவரங்கள் அனுப்பவும்.`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    window.open(getWhatsAppUrl(msg), '_blank');
   };
 
   return (
@@ -64,13 +67,13 @@ export default function BusinessMonetizationHub() {
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-8">
         <span className="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold px-3 py-1 rounded-full">
-          <Sparkles className="w-3.5 h-3.5" /> NAMMA BOOMI 360° PARTNER & BUSINESS HUB
+          <Sparkles className="w-3.5 h-3.5" /> அறிமுகச் சலுகை: முதல் 30 நாட்கள் அனைத்து சேவைகளும் இலவசம்!
         </span>
         <h2 className="text-2xl md:text-3xl font-extrabold mt-3 bg-gradient-to-r from-white via-emerald-200 to-amber-300 bg-clip-text text-transparent">
           உங்கள் தொழிலை 38 மாவட்டங்களுக்கும் கொண்டு செல்லுங்கள்
         </h2>
         <p className="text-slate-300 text-xs md:text-sm mt-2">
-          விளம்பரம், Pro வணிகக் கருவிகள், ரியல் எஸ்டேட் ரெஃபரல் மற்றும் தாலுகா பார்ட்னர் உரிமம் மூலம் நிலையான வருமானம் ஈட்டுங்கள்.
+          முதல் 30 நாட்கள் கட்டணமின்றிப் பயன்படுத்துங்கள் — விளம்பரம், Pro வணிகக் கருவிகள் மற்றும் தாலுகா பார்ட்னர் (75% வரை கமிஷன்) மூலம் நிலையான வருமானம் ஈட்டுங்கள்.
         </p>
       </div>
 
@@ -102,7 +105,8 @@ export default function BusinessMonetizationHub() {
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-white">{plan.title}</h3>
-                <p className="text-2xl font-extrabold text-amber-300 mt-1">{plan.price}</p>
+                <p className="text-xl font-extrabold text-amber-300 mt-1">{plan.price}</p>
+                <p className="text-[11px] font-semibold text-emerald-300 mt-0.5">{plan.subPrice}</p>
                 <p className="text-xs text-slate-300 mt-2 leading-relaxed">{plan.desc}</p>
 
                 <ul className="mt-4 space-y-2 border-t border-white/10 pt-3">
@@ -188,7 +192,7 @@ export default function BusinessMonetizationHub() {
       {/* Bottom Trust & Commission Strip */}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
         <span className="flex items-center gap-1">
-          <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> ரியல் எஸ்டேட் & கடன் லீட்களுக்கு 1%–2% நேரடி ரெஃபரல் கமிஷன்
+          <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> தாலுகா பார்ட்னர்களுக்கு 40% முதல் 75% வரை கமிஷன் பங்கு
         </span>
         <span>•</span>
         <span>பத்திரப்பதிவு & லீகல் ஆடிட் சேவை (₹499)</span>
