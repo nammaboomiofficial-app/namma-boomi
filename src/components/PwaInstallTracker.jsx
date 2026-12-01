@@ -3,7 +3,7 @@ import { Download, X, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
 
 export default function PwaInstallTracker() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const [showBanner, setShowBanner] = useState(false);
+  const [showBanner, setShowBanner] = useState(true); // மேல் பகுதியில் எப்போதும் தெளிவாகத் தெரிய
   const [showWelcomeLead, setShowWelcomeLead] = useState(false);
   const [installCount, setInstallCount] = useState(128);
   const [leadData, setLeadData] = useState({ name: '', district: '', whatsapp: '', consent: true });
@@ -14,12 +14,17 @@ export default function PwaInstallTracker() {
     const savedCount = localStorage.getItem('nb360_install_count');
     if (savedCount) setInstallCount(Number(savedCount));
 
+    // பயனர் இந்த அமர்வில் (Session) Top Bar-ஐ மூடியிருந்தால் மட்டும் மறைத்தல்
+    const dismissed = sessionStorage.getItem('nb360_banner_dismissed');
+    if (dismissed) setShowBanner(false);
+
     // 2. PWA Install Prompt-ஐப் பிடித்தல்
     const handleBeforeInstall = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      const dismissed = sessionStorage.getItem('nb360_banner_dismissed');
-      if (!dismissed) setShowBanner(true);
+      if (!sessionStorage.getItem('nb360_banner_dismissed')) {
+        setShowBanner(true);
+      }
     };
 
     // 3. பயனர் உண்மையிலேயே ஆப்பை Install செய்தவுடன் நடக்கும் நிகழ்வு
@@ -109,35 +114,37 @@ export default function PwaInstallTracker() {
 
   return (
     <>
-      {/* 1. மிதக்கும் இன்ஸ்டால் பேனர் */}
+      {/* 1. மேல் பகுதியில் உள்ள Top Announcement Bar (கீழே உள்ள பட்டன்களை மறைக்காது) */}
       {showBanner && (
-        <div className="fixed bottom-20 left-3 right-3 sm:left-auto sm:right-6 sm:w-96 z-40 bg-slate-900/95 border border-amber-500/40 text-white p-3.5 rounded-2xl shadow-2xl flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center shrink-0 font-bold text-lg">
-              📱
+        <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border-b border-amber-500/40 text-white px-3 py-2 shadow-lg">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 overflow-hidden">
+              <span className="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded shrink-0">
+                FREE 30 DAYS
+              </span>
+              <p className="text-xs sm:text-sm font-medium text-amber-200 truncate">
+                📱 <strong className="text-white">நம்ம பூமி 360° App</strong> — பணம் தேவையில்லை • 2 நொடியில் இன்ஸ்டால் • மெமரி கம்மி!
+              </p>
             </div>
-            <div>
-              <p className="text-xs font-bold text-amber-300">நம்ம பூமி 360° App (30 நாள் Free)</p>
-              <p className="text-[11px] text-slate-300">பணம் தேவையில்லை • 2 நொடியில் இன்ஸ்டால் • மெமரி கம்மி!</p>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={handleInstallClick}
+                className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] sm:text-xs px-3 py-1 rounded-full shadow transition flex items-center gap-1"
+              >
+                <Download className="w-3.5 h-3.5" /> Free Install
+              </button>
+              <button
+                onClick={() => {
+                  setShowBanner(false);
+                  sessionStorage.setItem('nb360_banner_dismissed', '1');
+                }}
+                className="text-slate-400 hover:text-white p-1"
+                aria-label="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              onClick={handleInstallClick}
-              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg transition"
-            >
-              Free Install
-            </button>
-            <button
-              onClick={() => {
-                setShowBanner(false);
-                sessionStorage.setItem('nb360_banner_dismissed', '1');
-              }}
-              className="text-slate-400 hover:text-white p-1"
-              aria-label="Close"
-            >
-              <X className="w-4 h-4" />
-            </button>
           </div>
         </div>
       )}
@@ -196,7 +203,6 @@ export default function PwaInstallTracker() {
                   className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
                 />
 
-                {/* DPDP Act 2023 சட்டப்பூர்வ சம்மத டிக் பாக்ஸ் */}
                 <label className="flex items-start gap-2 text-[11px] text-slate-300 cursor-pointer pt-1">
                   <input
                     type="checkbox"

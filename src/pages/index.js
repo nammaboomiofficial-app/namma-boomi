@@ -679,7 +679,7 @@ window.open(url, '_blank');
                   ))}
                 </div>
               </div>
-              <DailyLiveTicker setCurrentModule={setCurrentModule} />
+              {/* <DailyLiveTicker setCurrentModule={setCurrentModule} /> */}
            <HeroOrbitBanner
   onSelectModule={(modName) => {
     const moduleMap = {
