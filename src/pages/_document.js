@@ -9,6 +9,11 @@ export default function Document() {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="google-site-verification" content="EbZ4BUnBGDldyaUNZiyF7KMUFI9wBO1okLcjBX7Ymic" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6311263224139957"
+          crossOrigin="anonymous"
+        ></script>
       </Head>
       <body className="antialiased">
         <Main />
