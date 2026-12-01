@@ -9,7 +9,7 @@ export default function AdminDashboard() {
   const [error, setError] = useState('');
   const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
 
-  // உங்கள் அட்மின் ரகசிய PIN (தேவைப்பட்டால் மாற்றிக் கொள்ளலாம்)
+  // உங்கள் அட்மின் ரகசிய PIN
   const ADMIN_PIN = '3600'; 
 
   const handleLogin = (e) => {
@@ -41,9 +41,14 @@ export default function AdminDashboard() {
             <p className="text-xs text-slate-100">லீட்ஸ் & விளம்பர மேலாண்மை தளம்</p>
           </div>
         </div>
-        <Link href="/" className="text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded-lg transition-colors">
-          ← முகப்புப் பக்கம்
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link href="/admin-leads" className="text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg transition-colors">
+            👥 VIP பயனர்கள் & பார்ட்னர்கள் →
+          </Link>
+          <Link href="/" className="text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+            ← முகப்புப் பக்கம்
+          </Link>
+        </div>
       </header>
 
       {/* Content */}
@@ -88,6 +93,12 @@ export default function AdminDashboard() {
                 <span className="text-sm font-semibold text-emerald-400">கூகுள் ஷீட் நேரலை இணைப்பு இயங்குகிறது</span>
               </div>
               <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/admin-leads"
+                  className="text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 shadow-md"
+                >
+                  <span>📱 App VIP பயனர்கள் (30 நாள் Free)</span>
+                </Link>
                 <button
                   onClick={() => setIsBulkModalOpen(true)}
                   className="text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 shadow-md"

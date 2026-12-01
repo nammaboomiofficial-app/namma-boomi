@@ -10,6 +10,7 @@ import {
   Lock,
   Briefcase,
   AlertTriangle,
+  CalendarClock,
 } from 'lucide-react';
 
 export default function AdminLeadsDashboard() {
@@ -71,6 +72,51 @@ export default function AdminLeadsDashboard() {
     }
   };
 
+  const formatShortDate = (iso) => {
+    if (!iso) return '-';
+    try {
+      return new Date(iso).toLocaleDateString('ta-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
+    } catch {
+      return iso;
+    }
+  };
+
+  // 30-நாள் சலுகை நிலையைக் கணக்கிடுதல்
+  const getTrialStatus = (user) => {
+    let endDateObj = null;
+    if (user.trial_end_date) {
+      endDateObj = new Date(user.trial_end_date);
+    } else if (user.timestamp) {
+      endDateObj = new Date(user.timestamp);
+      endDateObj.setDate(endDateObj.getDate() + 30);
+    }
+
+    if (!endDateObj || isNaN(endDateObj.getTime())) {
+      return { label: '30 நாள் Free', endText: '-', isActive: true };
+    }
+
+    const now = new Date();
+    const diffMs = endDateObj - now;
+    const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+
+    if (daysLeft > 0) {
+      return {
+        label: `${daysLeft} நாட்கள் மீதம்`,
+        endText: formatShortDate(endDateObj.toISOString()),
+        isActive: true,
+      };
+    }
+    return {
+      label: 'சலுகை முடிந்தது',
+      endText: formatShortDate(endDateObj.toISOString()),
+      isActive: false,
+    };
+  };
+
   const q = searchQuery.toLowerCase().trim();
 
   const filteredPartners = partnerApplications.filter(
@@ -107,10 +153,13 @@ export default function AdminLeadsDashboard() {
       csvRows = [headers, ...rows];
       fileName = `NammaBoomi360_TalukPartners_${dateStr}.csv`;
     } else {
-      const headers = ['Name,District,WhatsApp,Registered Time'];
-      const rows = filteredUsers.map(
-        (u) => `"${u.name || ''}","${u.district || ''}","${u.whatsapp || ''}","${formatDate(u.timestamp)}"`
-      );
+      const headers = ['Name,District,WhatsApp,Registered Time,Trial End Date,Status'];
+      const rows = filteredUsers.map((u) => {
+        const trial = getTrialStatus(u);
+        return `"${u.name || ''}","${u.district || ''}","${u.whatsapp || ''}","${formatDate(
+          u.timestamp
+        )}","${trial.endText}","${trial.label}"`;
+      });
       csvRows = [headers, ...rows];
       fileName = `NammaBoomi360_VIPUsers_${dateStr}.csv`;
     }
@@ -349,6 +398,7 @@ export default function AdminLeadsDashboard() {
                       <th className="py-3 px-2">பெயர்</th>
                       <th className="py-3 px-2">மாவட்டம்</th>
                       <th className="py-3 px-2">WhatsApp எண்</th>
+                      <th className="py-3 px-2">30-நாள் சலுகை நிலை</th>
                       <th className="py-3 px-2">பதிவு நேரம்</th>
                       <th className="py-3 px-2">தொடர்பு</th>
                     </tr>
@@ -356,7 +406,7 @@ export default function AdminLeadsDashboard() {
                   <tbody className="divide-y divide-slate-800/70">
                     {filteredUsers.length === 0 ? (
                       <tr>
-                        <td colSpan="6" className="py-8 text-center text-slate-400">
+                        <td colSpan="7" className="py-8 text-center text-slate-400">
                           இதுவரை VIP பயனர் பதிவுகள் இல்லை.
                         </td>
                       </tr>
@@ -364,22 +414,36 @@ export default function AdminLeadsDashboard() {
                       filteredUsers.map((user, idx) => {
                         const cleanPhone = (user.whatsapp || '').replace(/\D/g, '');
                         const waNumber = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+                        const trial = getTrialStatus(user);
+                        const waWelcome = `வணக்கம் ${user.name || ''}, நம்ம பூமி 360° ஆப் இன்ஸ்டால் செய்ததற்கு நன்றி! உங்கள் 30-நாள் இலவச VIP சலுகை (${trial.endText} வரை) செயல்பாட்டில் உள்ளது.`;
                         return (
                           <tr key={user.id || idx} className="hover:bg-slate-800/40">
                             <td className="py-3 px-2 text-slate-400">{idx + 1}</td>
                             <td className="py-3 px-2 font-bold text-white">{user.name || '-'}</td>
-                            <td className="py-3 px-2 text-emerald-300">{user.district || '-'}</td>
+                            <td className="py-3 px-2 text-emerald-300 font-semibold">{user.district || '-'}</td>
                             <td className="py-3 px-2 font-mono text-amber-300">{user.whatsapp || '-'}</td>
+                            <td className="py-3 px-2">
+                              <span
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                                  trial.isActive
+                                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                    : 'bg-red-500/20 text-red-300 border border-red-500/30'
+                                }`}
+                              >
+                                <CalendarClock className="w-3 h-3" /> {trial.label}
+                              </span>
+                              <span className="block text-[10px] text-slate-400 mt-0.5">
+                                முடிவு: {trial.endText}
+                              </span>
+                            </td>
                             <td className="py-3 px-2 text-slate-400">{formatDate(user.timestamp)}</td>
                             <td className="py-3 px-2">
                               {waNumber && (
                                 <a
-                                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent(
-                                    `வணக்கம் ${user.name || ''}, நம்ம பூமி 360° ஆப் இன்ஸ்டால் செய்ததற்கு நன்றி!`
-                                  )}`}
+                                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent(waWelcome)}`}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg font-bold"
+                                  className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg font-bold whitespace-nowrap"
                                 >
                                   <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
                                 </a>
