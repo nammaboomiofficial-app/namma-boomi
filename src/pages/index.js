@@ -32,7 +32,7 @@ import WholesaleModule from '../components/WholesaleModule';
 import InstantInvoiceStudio from '../components/InstantInvoiceStudio';
 import DailyLiveTicker from '../components/DailyLiveTicker';
 import BusinessMonetizationHub from '../components/BusinessMonetizationHub';
-import PwaInstallTracker from '../components/PwaInstallTracker';
+import PwaInstallTracker, { AppInstallBanner } from '../components/PwaInstallTracker';
 import SpiritualModule from '../components/SpiritualModule';
 import AstrologyModule from '../components/AstrologyModule';
 import TourismModule from '../components/TourismModule';
@@ -2690,8 +2690,11 @@ window.open(getWhatsAppUrl(msg), '_blank');
       </div>
       {/* 360° Pro Studios & Official Govt Portals Directory */}
       {currentModule === 'home' && (
-        <SuperAppHubGrid onSelectModule={(mod) => setCurrentModule(mod)} />
-      )}
+  <>
+    <SuperAppHubGrid onSelectModule={(mod) => setCurrentModule(mod)} />
+    <AppInstallBanner />
+  </>
+)}
       {/* ₹499 லீகல் ஆடிட் முன்பதிவு பிரிவு */}
 {(currentModule === 'land' || currentModule === 'patta') && <LegalAuditPromo />}
 <div className="fixed bottom-20 md:bottom-6 right-4 z-40">

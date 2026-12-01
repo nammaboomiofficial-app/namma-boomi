@@ -1,24 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Download, X, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
 
-export default function PwaInstallTracker() {
+// மேல்/நடுப் பகுதியில் வைக்கக்கூடிய தனி பேனர் காம்போனென்ட்
+export function AppInstallBanner() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const [showBanner, setShowBanner] = useState(true); // மேல் பகுதியில் எப்போதும் தெளிவாகத் தெரிய
-  const [showWelcomeLead, setShowWelcomeLead] = useState(false);
-  const [installCount, setInstallCount] = useState(128);
-  const [leadData, setLeadData] = useState({ name: '', district: '', whatsapp: '', consent: true });
-  const [submitted, setSubmitted] = useState(false);
+  const [showBanner, setShowBanner] = useState(true);
 
   useEffect(() => {
-    // 1. ஏற்கனவே இன்ஸ்டால் எண்ணிக்கை இருந்தால் எடுத்தல்
-    const savedCount = localStorage.getItem('nb360_install_count');
-    if (savedCount) setInstallCount(Number(savedCount));
-
-    // பயனர் இந்த அமர்வில் (Session) Top Bar-ஐ மூடியிருந்தால் மட்டும் மறைத்தல்
     const dismissed = sessionStorage.getItem('nb360_banner_dismissed');
     if (dismissed) setShowBanner(false);
 
-    // 2. PWA Install Prompt-ஐப் பிடித்தல்
     const handleBeforeInstall = (e) => {
       e.preventDefault();
       setDeferredPrompt(e);
@@ -27,24 +18,87 @@ export default function PwaInstallTracker() {
       }
     };
 
-    // 3. பயனர் உண்மையிலேயே ஆப்பை Install செய்தவுடன் நடக்கும் நிகழ்வு
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') setShowBanner(false);
+      setDeferredPrompt(null);
+    } else {
+      alert('உங்கள் பிரவுசர் மெனுவில் (⋮) "Add to Home Screen" அல்லது "Install App" என்பதை அழுத்தி 2 நொடியில் இலவசமாக இன்ஸ்டால் செய்யவும்.');
+    }
+  };
+
+  if (!showBanner) return null;
+
+  return (
+    <div className="w-full max-w-6xl mx-auto my-4 px-3">
+      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border border-amber-500/40 text-white px-4 py-3 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 text-center sm:text-left">
+          <span className="bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded shrink-0">
+            FREE 30 DAYS
+          </span>
+          <p className="text-xs sm:text-sm font-medium text-amber-200">
+            📱 <strong className="text-white">நம்ம பூமி 360° App</strong> — பணம் தேவையில்லை • 2 நொடியில் இன்ஸ்டால் • மெமரி கம்மி!
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={handleInstallClick}
+            className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-1.5 rounded-full shadow transition flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" /> Free Install
+          </button>
+          <button
+            onClick={() => {
+              setShowBanner(false);
+              sessionStorage.setItem('nb360_banner_dismissed', '1');
+            }}
+            className="text-slate-400 hover:text-white p-1"
+            aria-label="Close"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function PwaInstallTracker() {
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [showWelcomeLead, setShowWelcomeLead] = useState(false);
+  const [installCount, setInstallCount] = useState(128);
+  const [leadData, setLeadData] = useState({ name: '', district: '', whatsapp: '', consent: true });
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const savedCount = localStorage.getItem('nb360_install_count');
+    if (savedCount) setInstallCount(Number(savedCount));
+
+    const handleBeforeInstall = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+
     const handleAppInstalled = async () => {
-      setShowBanner(false);
       setDeferredPrompt(null);
       const newCount = installCount + 1;
       setInstallCount(newCount);
       localStorage.setItem('nb360_install_count', String(newCount));
 
-      // 30-நாள் இலவச சலுகை தேதியைப் பதிவு செய்தல்
       const startDate = new Date();
       const endDate = new Date();
       endDate.setDate(startDate.getDate() + 30);
       localStorage.setItem('nb360_trial_end', endDate.toISOString());
 
-      // சட்டப்பூர்வ சம்மதப் பதிவுப் படிவத்தைக் காட்டுதல்
       setShowWelcomeLead(true);
 
-      // Firebase / API வழியாக இன்ஸ்டால் எண்ணிக்கையைப் பதிவு செய்தல்
       try {
         await fetch('/api/track-install', {
           method: 'POST',
@@ -72,10 +126,7 @@ export default function PwaInstallTracker() {
   const handleInstallClick = async () => {
     if (deferredPrompt) {
       deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        setShowBanner(false);
-      }
+      await deferredPrompt.userChoice;
       setDeferredPrompt(null);
     } else {
       alert('உங்கள் பிரவுசர் மெனுவில் (⋮) "Add to Home Screen" அல்லது "Install App" என்பதை அழுத்தி 2 நொடியில் இலவசமாக இன்ஸ்டால் செய்யவும்.');
@@ -114,42 +165,7 @@ export default function PwaInstallTracker() {
 
   return (
     <>
-      {/* 1. மேல் பகுதியில் உள்ள Top Announcement Bar (கீழே உள்ள பட்டன்களை மறைக்காது) */}
-      {showBanner && (
-        <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border-b border-amber-500/40 text-white px-3 py-2 shadow-lg">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 overflow-hidden">
-              <span className="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded shrink-0">
-                FREE 30 DAYS
-              </span>
-              <p className="text-xs sm:text-sm font-medium text-amber-200 truncate">
-                📱 <strong className="text-white">நம்ம பூமி 360° App</strong> — பணம் தேவையில்லை • 2 நொடியில் இன்ஸ்டால் • மெமரி கம்மி!
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={handleInstallClick}
-                className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] sm:text-xs px-3 py-1 rounded-full shadow transition flex items-center gap-1"
-              >
-                <Download className="w-3.5 h-3.5" /> Free Install
-              </button>
-              <button
-                onClick={() => {
-                  setShowBanner(false);
-                  sessionStorage.setItem('nb360_banner_dismissed', '1');
-                }}
-                className="text-slate-400 hover:text-white p-1"
-                aria-label="Close"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 2. ஆப் இன்ஸ்டால் செய்தவுடன் தோன்றும் DPDP சட்டப்பூர்வ VIP வரவேற்புப் படிவம் */}
+      {/* ஆப் இன்ஸ்டால் செய்தவுடன் தோன்றும் DPDP சட்டப்பூர்வ VIP வரவேற்புப் படிவம் */}
       {showWelcomeLead && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-emerald-500/40 rounded-2xl max-w-md w-full p-5 text-white shadow-2xl relative">
@@ -237,7 +253,7 @@ export default function PwaInstallTracker() {
         </div>
       )}
 
-      {/* 3. கீழே உள்ள நிரந்தர PWA இன்ஸ்டால் & 30-நாள் இலவச சலுகை கார்டு */}
+      {/* கீழே உள்ள நிரந்தர PWA இன்ஸ்டால் & 30-நாள் இலவச சலுகை கார்டு */}
       <div className="w-full max-w-5xl mx-auto my-6 px-3">
         <div className="bg-gradient-to-r from-emerald-950 to-slate-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-2 text-center sm:text-left">
