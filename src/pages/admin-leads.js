@@ -22,7 +22,7 @@ export default function AdminLeadsDashboard() {
   const [vipUsers, setVipUsers] = useState([]);
   const [installLogs, setInstallLogs] = useState([]);
   const [partnerApplications, setPartnerApplications] = useState([]);
-  const [activeTab, setActiveTab] = useState('partners'); // 'partners' | 'vip'
+  const [activeTab, setActiveTab] = useState('partners'); // 'partners' | 'vip' | 'installs'
   const [searchQuery, setSearchQuery] = useState('');
 
   const fetchLeads = async (pwd) => {
@@ -85,7 +85,6 @@ export default function AdminLeadsDashboard() {
     }
   };
 
-  // 30-நாள் சலுகை நிலையைக் கணக்கிடுதல்
   const getTrialStatus = (user) => {
     let endDateObj = null;
     if (user.trial_end_date) {
@@ -135,6 +134,13 @@ export default function AdminLeadsDashboard() {
       (u.whatsapp || '').includes(q)
   );
 
+  const filteredInstalls = installLogs.filter(
+    (log) =>
+      (log.event || '').toLowerCase().includes(q) ||
+      (log.platform || log.device || '').toLowerCase().includes(q) ||
+      formatDate(log.timestamp).toLowerCase().includes(q)
+  );
+
   const exportCSV = () => {
     const dateStr = new Date().toISOString().slice(0, 10);
     let csvRows = [];
@@ -152,7 +158,7 @@ export default function AdminLeadsDashboard() {
       );
       csvRows = [headers, ...rows];
       fileName = `NammaBoomi360_TalukPartners_${dateStr}.csv`;
-    } else {
+    } else if (activeTab === 'vip') {
       const headers = ['Name,District,WhatsApp,Registered Time,Trial End Date,Status'];
       const rows = filteredUsers.map((u) => {
         const trial = getTrialStatus(u);
@@ -162,6 +168,16 @@ export default function AdminLeadsDashboard() {
       });
       csvRows = [headers, ...rows];
       fileName = `NammaBoomi360_VIPUsers_${dateStr}.csv`;
+    } else {
+      const headers = ['S.No,Event,Platform/Device,Install Count,Installed Time'];
+      const rows = filteredInstalls.map(
+        (log, i) =>
+          `"${i + 1}","${log.event || 'app_installed'}","${
+            log.platform || log.device || 'Web/PWA'
+          }","${log.installCount || 1}","${formatDate(log.timestamp)}"`
+      );
+      csvRows = [headers, ...rows];
+      fileName = `NammaBoomi360_AppInstalls_${dateStr}.csv`;
     }
 
     const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + csvRows.join('\n');
@@ -241,7 +257,7 @@ export default function AdminLeadsDashboard() {
             </div>
           )}
 
-          {/* 3 Summary Cards */}
+          {/* 3 Clickable Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div
               onClick={() => setActiveTab('partners')}
@@ -269,9 +285,14 @@ export default function AdminLeadsDashboard() {
               <p className="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-2">{vipUsers.length}</p>
             </div>
 
-            <div className="bg-gradient-to-br from-emerald-950 to-slate-900 border border-emerald-500/30 p-4 rounded-2xl">
+            <div
+              onClick={() => setActiveTab('installs')}
+              className={`cursor-pointer bg-gradient-to-br from-emerald-950 to-slate-900 border p-4 rounded-2xl transition ${
+                activeTab === 'installs' ? 'border-emerald-400 ring-1 ring-emerald-400/50' : 'border-emerald-500/30'
+              }`}
+            >
               <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold">
-                <Smartphone className="w-4 h-4" /> மொத்த ஆப் இன்ஸ்டால்கள்
+                <Smartphone className="w-4 h-4" /> மொத்த ஆப் இன்ஸ்டால்கள் (பார்க்க கிளிக் செய்க)
               </div>
               <p className="text-2xl sm:text-3xl font-extrabold text-white mt-2">{installLogs.length}</p>
             </div>
@@ -280,7 +301,7 @@ export default function AdminLeadsDashboard() {
           {/* Navigation Tabs & Search */}
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => {
                     setActiveTab('partners');
@@ -307,6 +328,19 @@ export default function AdminLeadsDashboard() {
                 >
                   VIP பயனர்கள் ({vipUsers.length})
                 </button>
+                <button
+                  onClick={() => {
+                    setActiveTab('installs');
+                    setSearchQuery('');
+                  }}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                    activeTab === 'installs'
+                      ? 'bg-sky-500 text-slate-950'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  }`}
+                >
+                  ஆப் இன்ஸ்டால் பதிவுகள் ({installLogs.length})
+                </button>
               </div>
 
               <input
@@ -314,7 +348,9 @@ export default function AdminLeadsDashboard() {
                 placeholder={
                   activeTab === 'partners'
                     ? 'பெயர், மாவட்டம், தாலுகா அல்லது தொழில் தேடவும்...'
-                    : 'பெயர், மாவட்டம் அல்லது மொபைல் எண் தேடவும்...'
+                    : activeTab === 'vip'
+                    ? 'பெயர், மாவட்டம் அல்லது மொபைல் எண் தேடவும்...'
+                    : 'தேதி அல்லது சாதனம் தேடவும்...'
                 }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -389,7 +425,7 @@ export default function AdminLeadsDashboard() {
                   </tbody>
                 </table>
               </div>
-            ) : (
+            ) : activeTab === 'vip' ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
@@ -452,6 +488,47 @@ export default function AdminLeadsDashboard() {
                           </tr>
                         );
                       })
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="py-3 px-2">#</th>
+                      <th className="py-3 px-2">நிகழ்வு (Event)</th>
+                      <th className="py-3 px-2">சாதனம் / தளம்</th>
+                      <th className="py-3 px-2">நிலை</th>
+                      <th className="py-3 px-2">இன்ஸ்டால் செய்த நேரம்</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/70">
+                    {filteredInstalls.length === 0 ? (
+                      <tr>
+                        <td colSpan="5" className="py-8 text-center text-slate-400">
+                          இதுவரை ஆப் இன்ஸ்டால் பதிவுகள் இல்லை.
+                        </td>
+                      </tr>
+                    ) : (
+                      filteredInstalls.map((log, idx) => (
+                        <tr key={log.id || idx} className="hover:bg-slate-800/40">
+                          <td className="py-3 px-2 text-slate-400">{idx + 1}</td>
+                          <td className="py-3 px-2 font-bold text-emerald-300">
+                            📱 ஆப் இன்ஸ்டால் செய்யப்பட்டது ({log.event || 'app_installed'})
+                          </td>
+                          <td className="py-3 px-2 text-slate-200">
+                            {log.platform || log.device || 'PWA Mobile / Desktop App'}
+                          </td>
+                          <td className="py-3 px-2">
+                            <span className="bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded-full text-[11px] font-bold">
+                              வெற்றிகரமாக இன்ஸ்டால் ஆனது
+                            </span>
+                          </td>
+                          <td className="py-3 px-2 text-slate-400">{formatDate(log.timestamp)}</td>
+                        </tr>
+                      ))
                     )}
                   </tbody>
                 </table>
