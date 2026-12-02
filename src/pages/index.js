@@ -320,6 +320,7 @@ window.open(url, '_blank');
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-24">
+      <AppInstallBanner />
       {/* 1. பிரதான ஹெடர் & பிராண்டிங் */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -2692,7 +2693,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
       {currentModule === 'home' && (
   <>
     <SuperAppHubGrid onSelectModule={(mod) => setCurrentModule(mod)} />
-    <AppInstallBanner />
+    
   </>
 )}
       {/* ₹499 லீகல் ஆடிட் முன்பதிவு பிரிவு */}

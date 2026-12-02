@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Download, X, CheckCircle2, ShieldCheck, Sparkles, Gift } from 'lucide-react';
 
 // மேல்/நடுப் பகுதியில் வைக்கக்கூடிய தனி பேனர் காம்போனென்ட்
+// வெப்சைட்டின் மிக மேல் பகுதியில் (Header-க்கு மேலே) ஒட்டியவாறு வரும் Top Announcement Bar
 export function AppInstallBanner() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showBanner, setShowBanner] = useState(true);
@@ -36,39 +37,40 @@ export function AppInstallBanner() {
   if (!showBanner) return null;
 
   return (
-    <div className="w-full max-w-6xl mx-auto my-4 px-3">
-      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border border-amber-500/40 text-white px-4 py-3 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 text-center sm:text-left">
-          <span className="bg-amber-500 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded shrink-0">
+    <div className="w-full bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border-b border-amber-500/40 text-white px-3 py-2 shadow-md relative z-50">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-left overflow-hidden">
+          <span className="bg-amber-500 text-slate-950 text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded shrink-0">
             FREE 30 DAYS
           </span>
-          <p className="text-xs sm:text-sm font-medium text-amber-200">
-            📱 <strong className="text-white">நம்ம பூமி 360° App</strong> — பணம் தேவையில்லை • 2 நொடியில் இன்ஸ்டால் • மெமரி கம்மி!
+          <p className="text-[11px] sm:text-xs font-medium text-amber-200 truncate">
+            📱 <strong className="text-white">நம்ம பூமி 360° App</strong> — 30 நாட்கள் இலவசம் • 2 நொடியில் இன்ஸ்டால்!
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             onClick={handleInstallClick}
-            className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-1.5 rounded-full shadow transition flex items-center gap-1.5"
+            className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] px-3 py-1 rounded-full shadow transition flex items-center gap-1 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" /> Free Install
+            <Download className="w-3 h-3" /> Install
           </button>
           <button
             onClick={() => {
               setShowBanner(false);
               sessionStorage.setItem('nb360_banner_dismissed', '1');
             }}
-            className="text-slate-400 hover:text-white p-1"
+            className="text-slate-400 hover:text-white p-1 cursor-pointer"
             aria-label="Close"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
     </div>
   );
 }
+      
 
 export default function PwaInstallTracker() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
