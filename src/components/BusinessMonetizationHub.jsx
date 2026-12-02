@@ -1,27 +1,53 @@
-import React, { useState } from 'react';
-import { Crown, Megaphone, Handshake, MapPin, TrendingUp, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import {
+  Crown, Megaphone, Handshake, MapPin, TrendingUp,
+  CheckCircle2, ArrowRight, Sparkles, Mic, MicOff, Volume2, Send, Camera
+} from 'lucide-react';
 import { getWhatsAppUrl } from '../config';
+import { supabase } from '../lib/supabase';
+
+// தனிப்பட்ட Ad ID உருவாக்கும் ஃபங்ஷன் (NB360-AD-XXXXXX)
+const generateUniqueAdId = () => {
+  const randomCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+  return `NB360-AD-${randomCode}`;
+};
+
 export default function BusinessMonetizationHub() {
-  const [selectedPlan, setSelectedPlan] = useState('pro');
+  const [selectedPlan, setSelectedPlan] = useState('ads');
   const [applicantName, setApplicantName] = useState('');
   const [applicantPhone, setApplicantPhone] = useState('');
   const [applicantDistrict, setApplicantDistrict] = useState('காஞ்சிபுரம்');
+
+  // Zero-Typing Voice Ad Studio மாநிலங்கள்
+  const [showVoiceStudio, setShowVoiceStudio] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceTranscript, setVoiceTranscript] = useState('');
+  const [shopName, setShopName] = useState('');
+  const [offerText, setOfferText] = useState('');
+  const [adPhone, setAdPhone] = useState('');
+  const [adDistrict, setAdDistrict] = useState('செங்கல்பட்டு');
+  const [adTaluk, setAdTaluk] = useState('');
+  const [partnerCode, setPartnerCode] = useState('');
+  const [adTier, setAdTier] = useState('basic');
+  const [submittingAd, setSubmittingAd] = useState(false);
+  const [adSuccessInfo, setAdSuccessInfo] = useState(null);
+  const recognitionRef = useRef(null);
 
   const plans = [
     {
       id: 'ads',
       icon: <Megaphone className="w-6 h-6 text-amber-400" />,
-      badge: 'LOCAL ADS',
+      badge: 'VOICE AD STUDIO',
       title: '📢 மாவட்ட விளம்பர பேனர்',
-      price: '₹499 / மாதம்',
-      subPrice: 'முதல் நாளிலிருந்தே உடனடி விளம்பரம்',
-      desc: 'ரியல் எஸ்டேட் மனைப் பிரிவுகள் & உள்ளூர் கடைகளை உங்கள் மாவட்டப் பயனர்கள் முன் முதலில் காட்டுங்கள்.',
+      price: '₹99 / ₹499 / மாதம்',
+      subPrice: 'டைப் செய்ய வேண்டாம் — தமிழில் பேசினாலே விளம்பரம் ரெடி!',
+      desc: 'உங்கள் கடை அல்லது நில விற்பனையைத் தமிழில் பேசியே AI குரல் & பேனராக மாற்றி உங்கள் மாவட்ட மக்களிடம் கொண்டு சேருங்கள்.',
       features: [
-        'முகப்புப் பக்க Top Featured Banner இடம்',
-        'நேரடி WhatsApp & Call பட்டன் இணைப்பு',
-        '38 மாவட்ட வாரியான இலக்கு விளம்பரம்'
+        'பூஜ்ஜியத் தட்டச்சு: தமிழில் பேசினாலே AI விளம்பர வசனம் தயார்',
+        'தனிப்பட்ட Ad ID & நேரடி WhatsApp / Call பட்டன் இணைப்பு',
+        '38 மாவட்ட வாரியான இலக்கு விளம்பரம் (அட்மின் ஒப்புதலுடன்)'
       ],
-      cta: 'விளம்பரம் பதிவு செய்க'
+      cta: '🎙️ பேசியே விளம்பரம் உருவாக்கு'
     },
     {
       id: 'pro',
@@ -41,19 +67,131 @@ export default function BusinessMonetizationHub() {
     {
       id: 'franchise',
       icon: <MapPin className="w-6 h-6 text-sky-400" />,
-      badge: 'UP TO 75% COMMISSION',
+      badge: '75% MONTH 1 • 50% RECURRING',
       title: '🏢 Founding தாலுகா பார்ட்னர் உரிமம்',
       price: '₹2,999 / வாழ்நாள்',
-      subPrice: '40% → 55% → 75% வரை வருமானப் பங்கு',
-      desc: 'உங்கள் தாலுகாவின் அதிகாரப்பூர்வ பிரதிநிதியாகி "30 நாள் Free" சலுகை மூலம் எளிதாக வாடிக்கையாளர்களை இணைத்து 75% வரை கமிஷன் பெறுங்கள்.',
+      subPrice: 'முதல் மாதம் 75% கமிஷன் • 2-ம் மாதம் முதல் 50% நிரந்தரப் பங்கு',
+      desc: 'உங்கள் தாலுகாவின் அதிகாரப்பூர்வ பிரதிநிதியாகி உள்ளூர் கடைகளை இணைத்து முதல் மாதம் 75% மற்றும் தொடர்ந்து 50% வருமானம் பெறுங்கள்.',
       features: [
-        'ஒரு தாலுகாவுக்கு ஒருவர் மட்டுமே Exclusive உரிமம் & ID',
-        'கமிஷன் அடுக்குகள்: 40% (1-25) • 55% (26-75) • 75% (76+ பயனர்கள்)',
-        'மாவட்ட பேனர் விளம்பரங்களில் முதல் நாளிலிருந்தே 75% வரை பங்கு'
+        'ஒரு தாலுகாவுக்கு ஒருவர் மட்டுமே Exclusive உரிமம் & Partner ID',
+        'முதல் மாதம் 75% கமிஷன் • 2-வது மாதம் முதல் 50% தொடர் வருமானம்',
+        'Zero-Typing Voice Studio மூலம் 1 நிமிடத்தில் கடைகளை இணைக்கலாம்'
       ],
       cta: 'தாலுகா பார்ட்னராக விண்ணப்பிக்க'
     }
   ];
+
+  // தமிழ் குரல் பதிவு (Web Speech API - ta-IN)
+  const toggleVoiceRecording = () => {
+    if (typeof window === 'undefined') return;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      alert('உங்கள் பிரவுசரில் குரல் பதிவு வசதி இல்லை. Google Chrome பயன்படுத்தவும்.');
+      return;
+    }
+
+    if (isListening) {
+      recognitionRef.current?.stop();
+      setIsListening(false);
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'ta-IN';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => setIsListening(true);
+    recognition.onend = () => setIsListening(false);
+    recognition.onerror = () => setIsListening(false);
+
+    recognition.onresult = (event) => {
+      let fullText = '';
+      for (let i = 0; i < event.results.length; i++) {
+        fullText += event.results[i][0].transcript;
+      }
+      setVoiceTranscript(fullText);
+      setOfferText(fullText);
+      if (!shopName && fullText.length > 4) {
+        const firstPhrase = fullText.split(/[.,|]/)[0].slice(0, 35);
+        setShopName(firstPhrase);
+      }
+    };
+
+    recognitionRef.current = recognition;
+    recognition.start();
+  };
+
+  // பேசிய விளம்பரத்தைக் கேட்க (Tamil Voice Preview)
+  const handlePreviewVoice = () => {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    const textToSpeak = offerText || voiceTranscript;
+    if (!textToSpeak) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(
+      `வணக்கம்! ${shopName || 'சிறப்பு அறிவிப்பு'}. ${textToSpeak}. உடனே தொடர்பு கொள்ளுங்கள்!`
+    );
+    utterance.lang = 'ta-IN';
+    utterance.rate = 0.95;
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // விளம்பரத்தை Supabase (moderate-ads.js) ஆய்வுக்கு அனுப்புதல்
+  const handleSubmitVoiceAd = async (e) => {
+    e.preventDefault();
+    if (!offerText.trim() || !adPhone.trim()) {
+      alert('தயவுசெய்து விளம்பர விவரத்தைப் பேசவும் மற்றும் தொலைபேசி எண்ணை உள்ளிடவும்.');
+      return;
+    }
+
+    setSubmittingAd(true);
+    const newAdId = generateUniqueAdId();
+    const cleanPartnerCode = partnerCode.trim().toUpperCase();
+
+    try {
+      const { error } = await supabase.from('module_advertisements').insert([
+        {
+          module_key: 'voice_studio',
+          district: adDistrict,
+          taluk: adTaluk.trim() || null,
+          business_name: shopName.trim() || 'உள்ளூர் வணிகம்',
+          contact_person: shopName.trim() || 'உரிமையாளர்',
+          phone_number: adPhone.trim(),
+          whatsapp_number: adPhone.trim(),
+          ad_title: `🎙️ ${shopName.trim() || 'சிறப்பு விளம்பரம்'} (${newAdId})`,
+          ad_description: offerText.trim(),
+          ad_tier: adTier,
+          status: 'pending',
+          extra_details: {
+            ad_id: newAdId,
+            submitted_by_partner: cleanPartnerCode || null,
+            commission_month1: '75%',
+            commission_recurring: '50%',
+            source: 'zero_typing_voice_studio'
+          }
+        }
+      ]);
+
+      if (error) {
+        alert('விளம்பரம் சேமிப்பதில் பிழை: ' + error.message);
+      } else {
+        setAdSuccessInfo({
+          adId: newAdId,
+          partnerId: cleanPartnerCode || 'நேரடி வாடிக்கையாளர்',
+          title: shopName.trim() || 'சிறப்பு விளம்பரம்'
+        });
+        setVoiceTranscript('');
+        setOfferText('');
+        setShopName('');
+      }
+    } catch (err) {
+      alert('சர்வர் பிழை: ' + err.message);
+    } finally {
+      setSubmittingAd(false);
+    }
+  };
 
   const handleApplyWhatsApp = (e) => {
     e.preventDefault();
@@ -73,7 +211,7 @@ export default function BusinessMonetizationHub() {
           உங்கள் தொழிலை 38 மாவட்டங்களுக்கும் கொண்டு செல்லுங்கள்
         </h2>
         <p className="text-slate-300 text-xs md:text-sm mt-2">
-          முதல் 30 நாட்கள் கட்டணமின்றிப் பயன்படுத்துங்கள் — விளம்பரம், Pro வணிகக் கருவிகள் மற்றும் தாலுகா பார்ட்னர் (75% வரை கமிஷன்) மூலம் நிலையான வருமானம் ஈட்டுங்கள்.
+          டைப் செய்யாமல் தமிழில் பேசியே விளம்பரம் உருவாக்குங்கள் — தாலுகா பார்ட்னர்களுக்கு முதல் மாதம் 75% மற்றும் 2-ம் மாதம் முதல் 50% கமிஷன்!
         </p>
       </div>
 
@@ -87,6 +225,9 @@ export default function BusinessMonetizationHub() {
               onClick={() => {
                 if (plan.id === 'franchise') {
                   window.location.href = '/partner-apply';
+                } else if (plan.id === 'ads') {
+                  setSelectedPlan('ads');
+                  setShowVoiceStudio(true);
                 } else {
                   setSelectedPlan(plan.id);
                 }
@@ -125,6 +266,9 @@ export default function BusinessMonetizationHub() {
                   e.stopPropagation();
                   if (plan.id === 'franchise') {
                     window.location.href = '/partner-apply';
+                  } else if (plan.id === 'ads') {
+                    setSelectedPlan('ads');
+                    setShowVoiceStudio((prev) => !prev);
                   } else {
                     setSelectedPlan(plan.id);
                   }
@@ -143,6 +287,174 @@ export default function BusinessMonetizationHub() {
           );
         })}
       </div>
+
+      {/* Zero-Typing Voice Ad Studio (திறக்கும் பகுதி) */}
+      {showVoiceStudio && (
+        <div className="mb-8 bg-slate-900/95 border-2 border-amber-400/70 rounded-2xl p-5 md:p-6 shadow-2xl space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-3">
+            <div>
+              <h3 className="text-lg font-extrabold text-amber-300 flex items-center gap-2">
+                🎙️ நம்ம பூமி Zero-Typing Voice Ad Studio
+              </h3>
+              <p className="text-xs text-slate-300">
+                டைப் செய்யத் தேவையில்லை! கீழே உள்ள மைக் பட்டனை அழுத்தி உங்கள் கடை பெயர், ஊர் & சலுகையைத் தமிழில் பேசுங்கள்.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowVoiceStudio(false)}
+              className="text-xs text-slate-400 hover:text-white self-start sm:self-center"
+            >
+              ✕ மூடு
+            </button>
+          </div>
+
+          {/* பெரிய குரல் பதிவு பட்டன் */}
+          <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-emerald-700/40 rounded-2xl p-5 text-center space-y-3">
+            <button
+              type="button"
+              onClick={toggleVoiceRecording}
+              className={`w-20 h-20 rounded-full flex items-center justify-center shadow-xl transition transform active:scale-95 ${
+                isListening
+                  ? 'bg-red-600 animate-pulse ring-4 ring-red-400/40'
+                  : 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 hover:scale-105'
+              }`}
+            >
+              {isListening ? <MicOff className="w-9 h-9 text-white" /> : <Mic className="w-9 h-9" />}
+            </button>
+            <p className="text-sm font-bold text-white">
+              {isListening ? '🔴 பேசுங்கள்... உங்கள் குரல் பதிவாகிறது (நிறுத்த அழுத்தவும்)' : '🎙️ பேசத் தொடங்க மைக் பட்டனை அழுத்தவும்'}
+            </p>
+            <p className="text-[11px] text-slate-400">
+              உதாரணம்: "வணக்கம், எங்க சரவணா மளிகை ஸ்டோர் கூடுவாஞ்சேரியில் இருக்கு. தீபாவளி சலுகையாக அனைத்து மளிகைப் பொருட்களுக்கும் 10% தள்ளுபடி!"
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmitVoiceAd} className="space-y-4">
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-xs font-bold text-amber-300">
+                  உருவான விளம்பர வசனம் (பேசியது தானாக இங்கே வரும் — தேவைப்பட்டால் திருத்தலாம்) *
+                </label>
+                {offerText && (
+                  <button
+                    type="button"
+                    onClick={handlePreviewVoice}
+                    className="inline-flex items-center gap-1 text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" /> குரலில் கேட்டுப் பார்
+                  </button>
+                )}
+              </div>
+              <textarea
+                rows={3}
+                required
+                value={offerText}
+                onChange={(e) => setOfferText(e.target.value)}
+                placeholder="மைக் அழுத்திப் பேசினால் உங்கள் விளம்பரம் இங்கே தமிழில் வரும்..."
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+              <div>
+                <label className="block text-[11px] font-bold text-emerald-300 mb-1">கடை / தொழில் பெயர் *</label>
+                <input
+                  type="text"
+                  required
+                  value={shopName}
+                  onChange={(e) => setShopName(e.target.value)}
+                  placeholder="எ.கா: சரவணா ஸ்டோர்ஸ்"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-emerald-300 mb-1">தொலைபேசி / WhatsApp *</label>
+                <input
+                  type="tel"
+                  required
+                  value={adPhone}
+                  onChange={(e) => setAdPhone(e.target.value)}
+                  placeholder="10 இலக்க எண்"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-emerald-300 mb-1">மாவட்டம் *</label>
+                <input
+                  type="text"
+                  required
+                  value={adDistrict}
+                  onChange={(e) => setAdDistrict(e.target.value)}
+                  placeholder="செங்கல்பட்டு / சென்னை..."
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-amber-300 mb-1">
+                  தாலுகா பார்ட்னர் ID (இருந்தால்)
+                </label>
+                <input
+                  type="text"
+                  value={partnerCode}
+                  onChange={(e) => setPartnerCode(e.target.value.toUpperCase())}
+                  placeholder="எ.கா: NB360-CGL-TKK-001"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-amber-500/40 text-amber-300 font-mono text-xs uppercase outline-none focus:border-amber-400"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+              <div className="flex items-center gap-3 text-xs">
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="adTier"
+                    checked={adTier === 'basic'}
+                    onChange={() => setAdTier('basic')}
+                  />
+                  <span>இலவச சோதனை / Basic</span>
+                </label>
+                <label className="flex items-center gap-1.5 cursor-pointer text-amber-300 font-bold">
+                  <input
+                    type="radio"
+                    name="adTier"
+                    checked={adTier === 'featured'}
+                    onChange={() => setAdTier('featured')}
+                  />
+                  <span>★ Featured பேனர் (₹99)</span>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                disabled={submittingAd}
+                className="bg-gradient-to-r from-amber-400 to-emerald-400 hover:opacity-95 disabled:opacity-50 text-slate-950 font-extrabold px-6 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg"
+              >
+                <Send className="w-4 h-4" />
+                {submittingAd ? 'அனுப்பப்படுகிறது...' : 'விளம்பரத்தை ஆய்வுக்கு அனுப்பு (Submit Ad)'}
+              </button>
+            </div>
+          </form>
+
+          {adSuccessInfo && (
+            <div className="p-4 rounded-xl bg-emerald-950 border border-emerald-400/60 text-xs space-y-1">
+              <p className="font-extrabold text-emerald-300 text-sm">
+                ✅ உங்கள் விளம்பரம் வெற்றிகரமாக அட்மின் ஆய்வுக்கு அனுப்பப்பட்டுவிட்டது!
+              </p>
+              <p className="text-slate-200">
+                🆔 தனிப்பட்ட Ad ID: <strong className="font-mono text-amber-300">{adSuccessInfo.adId}</strong> | 🤝 பார்ட்னர் ID: <strong className="font-mono text-emerald-300">{adSuccessInfo.partnerId}</strong>
+              </p>
+              <p className="text-slate-400 text-[11px]">
+                நிர்வாகி ஒப்புதல் அளித்தவுடன் உங்கள் மாவட்ட மக்களின் மொபைலில் நேரலையாகும்.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Quick Lead / Registration Bar */}
       <form
@@ -192,7 +504,7 @@ export default function BusinessMonetizationHub() {
       {/* Bottom Trust & Commission Strip */}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
         <span className="flex items-center gap-1">
-          <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> தாலுகா பார்ட்னர்களுக்கு 40% முதல் 75% வரை கமிஷன் பங்கு
+          <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> தாலுகா பார்ட்னர்களுக்கு முதல் மாதம் 75% • 2-ம் மாதம் முதல் 50% கமிஷன்
         </span>
         <span>•</span>
         <span>பத்திரப்பதிவு & லீகல் ஆடிட் சேவை (₹499)</span>

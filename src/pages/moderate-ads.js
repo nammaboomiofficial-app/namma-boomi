@@ -16,17 +16,14 @@ const DISTRICT_CODES = {
   'பெரம்பலூர்': 'PBL', 'திருப்பத்தூர்': 'TPT',
 };
 
-// அனுமதிக்கப்பட்ட அட்மின் மின்னஞ்சல் முகவரிகள்
 const ALLOWED_ADMIN_EMAILS = ['nammaboomi.official@gmail.com'];
 
-// ஒவ்வொரு பார்ட்னருக்கும் தனித்துவமான பாஸ்வேர்டு உருவாக்கும் ஃபங்ஷன்
 const generatePartnerPassword = () => {
   const randomNum = Math.floor(1000 + Math.random() * 9000);
   return `NB360#${randomNum}`;
 };
 
 export default function ModerateAds() {
-  // அட்மின் Email + Password உள்நுழைவு மாநிலங்கள்
   const [adminUser, setAdminUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [adminEmail, setAdminEmail] = useState('nammaboomi.official@gmail.com');
@@ -37,12 +34,10 @@ export default function ModerateAds() {
 
   const [activeAdminTab, setActiveAdminTab] = useState('ads');
 
-  // விளம்பர ஆய்வு மாநிலங்கள்
   const [ads, setAds] = useState([]);
   const [loading, setLoading] = useState(false);
   const [processingId, setProcessingId] = useState(null);
 
-  // பார்ட்னர் நிர்வாக மாநிலங்கள்
   const [partners, setPartners] = useState([]);
   const [loadingPartners, setLoadingPartners] = useState(false);
   const [pName, setPName] = useState('');
@@ -57,7 +52,6 @@ export default function ModerateAds() {
   const [deletingPartnerId, setDeletingPartnerId] = useState(null);
   const [partnerMsg, setPartnerMsg] = useState('');
 
-  // அட்மின் அமர்வைச் (Session) சரிபார்த்தல்
   useEffect(() => {
     const checkSession = async () => {
       try {
@@ -89,7 +83,6 @@ export default function ModerateAds() {
     return () => subscription?.unsubscribe();
   }, []);
 
-  // அட்மின் உள்நுழைந்தவுடன் தரவுகளைப் பெறுதல்
   useEffect(() => {
     if (adminUser) {
       fetchPendingAds();
@@ -97,7 +90,6 @@ export default function ModerateAds() {
     }
   }, [adminUser]);
 
-  // Email + Password மூலம் நேரடி உள்நுழைவு
   const handleAdminLogin = async (e) => {
     e.preventDefault();
     setAuthMessage('');
@@ -133,7 +125,6 @@ export default function ModerateAds() {
     }
   };
 
-  // அட்மின் வெளியேறுதல் (Logout)
   const handleAdminLogout = async () => {
     await supabase.auth.signOut();
     setAdminUser(null);
@@ -178,7 +169,6 @@ export default function ModerateAds() {
     }
   };
 
-  // மாவட்டத்தை மாற்றும்போது முதல் தாலுகா & அதன் ஆங்கிலக் குறியீட்டை எடுத்தல்
   const handleDistrictChange = (newDist) => {
     setPDistrict(newDist);
     const taluks = DISTRICT_TALUKS?.[newDist] || [];
@@ -193,7 +183,6 @@ export default function ModerateAds() {
     }
   };
 
-  // தாலுகாவை மாற்றும்போது தானாகவே 3 எழுத்து ஆங்கிலக் குறியீட்டை மாற்றுதல்
   const handleTalukChange = (selectedTalukName) => {
     setPTaluk(selectedTalukName);
     const taluks = DISTRICT_TALUKS?.[pDistrict] || [];
@@ -205,7 +194,6 @@ export default function ModerateAds() {
     }
   };
 
-  // அடுத்த தொடர் எண் கொண்ட தனித்துவ Partner ID உருவாக்கம் (NB360-CGL-TKK-001)
   const getNextPartnerCode = () => {
     const dCode = DISTRICT_CODES[pDistrict] || 'TN';
     const tCode = (pTalukCode || 'TLK').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) || 'TLK';
@@ -254,7 +242,6 @@ export default function ModerateAds() {
     }
   };
 
-  // பார்ட்னரை நீக்கும் வசதி (Delete Partner)
   const handleDeletePartner = async (pt) => {
     const confirmDelete = window.confirm(
       `பார்ட்னர் ${pt.partner_name} (${pt.partner_code}) கணக்கை நிரந்தரமாக நீக்க வேண்டுமா?`
@@ -332,7 +319,6 @@ export default function ModerateAds() {
     }
   };
 
-  // 1. ஆரம்பச் சரிபார்ப்புத் திரை
   if (checkingAuth) {
     return (
       <div className="min-h-screen bg-slate-900 text-slate-300 flex items-center justify-center p-4">
@@ -341,7 +327,6 @@ export default function ModerateAds() {
     );
   }
 
-  // 2. அட்மின் Email + Password உள்நுழைவுப் பூட்டுத் திரை
   if (!adminUser) {
     return (
       <div className="min-h-screen bg-slate-900 text-slate-100 flex items-center justify-center p-4 font-sans">
@@ -417,7 +402,6 @@ export default function ModerateAds() {
     );
   }
 
-  // 3. உள்நுழைந்த பிறகான நிர்வாகி கட்டுப்பாட்டு மையம்
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 p-4 md:p-8 font-sans">
       <Head>
@@ -450,7 +434,6 @@ export default function ModerateAds() {
           </div>
         </div>
 
-        {/* நிர்வாகி தாவல்கள் */}
         <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
           <button
             onClick={() => setActiveAdminTab('ads')}
@@ -474,7 +457,6 @@ export default function ModerateAds() {
           </button>
         </div>
 
-        {/* தாவல் 1: விளம்பர ஆய்வு */}
         {activeAdminTab === 'ads' && (
           <>
             {loading ? (
@@ -496,6 +478,7 @@ export default function ModerateAds() {
                 {ads.map((ad) => {
                   const isFeatured = ad.ad_tier === 'featured';
                   const partnerCode = ad.extra_details?.submitted_by_partner;
+                  const uniqueAdId = ad.extra_details?.ad_id || `NB360-AD-${String(ad.id).slice(0, 6).toUpperCase()}`;
 
                   return (
                     <div
@@ -506,9 +489,13 @@ export default function ModerateAds() {
                     >
                       <div className="flex-1 space-y-2.5">
                         <div className="flex items-center gap-2 flex-wrap">
+                          <span className="bg-sky-500/20 text-sky-300 border border-sky-500/40 font-mono text-[10px] font-bold px-2 py-0.5 rounded">
+                            🆔 Ad ID: {uniqueAdId}
+                          </span>
+
                           {partnerCode && (
                             <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded">
-                              🤝 பார்ட்னர்: {partnerCode}
+                              🤝 பார்ட்னர்: {partnerCode} (மாதம் 1: 75% | மாதம் 2+: 50%)
                             </span>
                           )}
 
@@ -591,7 +578,6 @@ export default function ModerateAds() {
           </>
         )}
 
-        {/* தாவல் 2: புதிய பார்ட்னர் உருவாக்கம் & பட்டியல் */}
         {activeAdminTab === 'partners' && (
           <div className="space-y-6">
             <form onSubmit={handleCreatePartner} className="bg-slate-800 border border-amber-500/30 rounded-2xl p-5 md:p-6 space-y-4">
@@ -742,7 +728,6 @@ export default function ModerateAds() {
               </button>
             </form>
 
-            {/* ஏற்கனவே உள்ள பார்ட்னர்கள் பட்டியல் */}
             <div className="space-y-2.5">
               <h3 className="text-sm font-bold text-slate-300">
                 📋 இணைந்துள்ள தாலுகா பார்ட்னர்கள் ({partners.length})
@@ -756,6 +741,7 @@ export default function ModerateAds() {
                     `நம்ம பூமி 360° தாலுகா பார்ட்னர் குடும்பத்திற்கு உங்களை அன்புடன் வரவேற்கிறோம்!\n\n` +
                     `📍 ஒதுக்கப்பட்ட தாலுகா: *${pt.taluk}* (${pt.district} மாவட்டம்)\n` +
                     `🪪 Partner ID: *${pt.partner_code}*\n` +
+                    `💰 கமிஷன் பங்கு: முதல் மாதம் *75%* | 2-ம் மாதம் முதல் *50%*\n` +
                     `🔗 போர்டல் முகவரி: https://www.nammaboomi360.com/partner-portal\n` +
                     `👤 Username: *${pt.username}*\n` +
                     `🔑 Password: *${pt.password}*\n\n` +
