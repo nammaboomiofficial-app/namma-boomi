@@ -45,6 +45,7 @@ import HeroOrbitBanner from '../components/HeroOrbitBanner';
 import SuperAppHubGrid from '../components/SuperAppHubGrid';
 import LiveDistrictAds from '../components/LiveDistrictAds';
 import AiStudioHub from '../components/AiStudioHub';
+import HomeTabbedHub from '../components/HomeTabbedHub';
 import FooterTrustHub from '../components/FooterTrustHub';
 export default function Home() {
   // கடன் விண்ணப்பத்திற்கான வாட்ஸ்அப் இணைப்பு
@@ -683,7 +684,8 @@ window.open(url, '_blank');
                 </div>
               </div>
               {/* <DailyLiveTicker setCurrentModule={setCurrentModule} /> */}
-           <HeroOrbitBanner
+              <HomeTabbedHub onOpenAstrology={() => setCurrentModule('astro')} />
+           {/* <HeroOrbitBanner
   onSelectModule={(modName) => {
     const moduleMap = {
       'பூமி & நிலம்': 'land',
@@ -705,7 +707,7 @@ window.open(url, '_blank');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }}
-/>
+/> */}
             
             {/* கீழே தமிழ்நாடு வணிகக் கூட்டமைப்பு கார்டு */}
             <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-950/40 to-slate-900 border border-emerald-500/30 p-6 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
@@ -2740,8 +2742,8 @@ window.open(getWhatsAppUrl(msg), '_blank');
             </div>
           </div>
         )}
-        <LiveDistrictAds />
-      <BusinessMonetizationHub/>
+        {/* <LiveDistrictAds /> */}
+{/* <BusinessMonetizationHub/> */}
       <PwaInstallTracker/>
       <FooterTrustHub />
       <AiStudioHub />  
