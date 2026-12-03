@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import {
   Crown, Megaphone, Handshake, MapPin, TrendingUp,
-  CheckCircle2, ArrowRight, Sparkles, Mic, MicOff, Volume2, Send, Camera
+  CheckCircle2, ArrowRight, Sparkles, Mic, MicOff, Volume2, Send, Camera, Wand2, Trash2
 } from 'lucide-react';
 import { getWhatsAppUrl } from '../config';
 import { supabase } from '../lib/supabase';
@@ -21,6 +21,7 @@ export default function BusinessMonetizationHub() {
   // Zero-Typing Voice Ad Studio மாநிலங்கள்
   const [showVoiceStudio, setShowVoiceStudio] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [isPolishingAI, setIsPolishingAI] = useState(false);
   const [voiceTranscript, setVoiceTranscript] = useState('');
   const [shopName, setShopName] = useState('');
   const [offerText, setOfferText] = useState('');
@@ -29,9 +30,11 @@ export default function BusinessMonetizationHub() {
   const [adTaluk, setAdTaluk] = useState('');
   const [partnerCode, setPartnerCode] = useState('');
   const [adTier, setAdTier] = useState('basic');
+  const [shopPhoto, setShopPhoto] = useState('');
   const [submittingAd, setSubmittingAd] = useState(false);
   const [adSuccessInfo, setAdSuccessInfo] = useState(null);
   const recognitionRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   const plans = [
     {
@@ -44,7 +47,7 @@ export default function BusinessMonetizationHub() {
       desc: 'உங்கள் கடை அல்லது நில விற்பனையைத் தமிழில் பேசியே AI குரல் & பேனராக மாற்றி உங்கள் மாவட்ட மக்களிடம் கொண்டு சேருங்கள்.',
       features: [
         'பூஜ்ஜியத் தட்டச்சு: தமிழில் பேசினாலே AI விளம்பர வசனம் தயார்',
-        'தனிப்பட்ட Ad ID & நேரடி WhatsApp / Call பட்டன் இணைப்பு',
+        'கடைப் புகைப்படம் + தனிப்பட்ட Ad ID & நேரடி WhatsApp / Call பட்டன்',
         '38 மாவட்ட வாரியான இலக்கு விளம்பரம் (அட்மின் ஒப்புதலுடன்)'
       ],
       cta: '🎙️ பேசியே விளம்பரம் உருவாக்கு'
@@ -81,6 +84,30 @@ export default function BusinessMonetizationHub() {
     }
   ];
 
+  // Gemini AI மூலம் பேசிய தமிழ்ப் பேச்சைத் துல்லியமாகப் பிரித்தெடுத்தல் (Safe Fallback உடன்)
+  const polishVoiceWithAI = async (rawSpeech) => {
+    if (!rawSpeech || rawSpeech.trim().length < 4) return;
+    setIsPolishingAI(true);
+    try {
+      const res = await fetch('/api/parse-voice-ad', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ transcript: rawSpeech })
+      });
+      const data = await res.json();
+      if (data && !data.fallback) {
+        if (data.cleanedOffer) setOfferText(data.cleanedOffer);
+        if (data.shopName) setShopName(data.shopName);
+        if (data.district) setAdDistrict(data.district);
+        if (data.phone && !adPhone) setAdPhone(data.phone);
+      }
+    } catch (err) {
+      // பிழை வந்தாலும் ஏற்கனவே உள்ள உரை அப்படியே இருக்கும்
+    } finally {
+      setIsPolishingAI(false);
+    }
+  };
+
   // தமிழ் குரல் பதிவு (Web Speech API - ta-IN)
   const toggleVoiceRecording = () => {
     if (typeof window === 'undefined') return;
@@ -94,16 +121,25 @@ export default function BusinessMonetizationHub() {
     if (isListening) {
       recognitionRef.current?.stop();
       setIsListening(false);
+      if (voiceTranscript.trim()) {
+        polishVoiceWithAI(voiceTranscript);
+      }
       return;
     }
 
+    let latestTranscript = '';
     const recognition = new SpeechRecognition();
     recognition.lang = 'ta-IN';
     recognition.continuous = true;
     recognition.interimResults = true;
 
     recognition.onstart = () => setIsListening(true);
-    recognition.onend = () => setIsListening(false);
+    recognition.onend = () => {
+      setIsListening(false);
+      if (latestTranscript.trim()) {
+        polishVoiceWithAI(latestTranscript);
+      }
+    };
     recognition.onerror = () => setIsListening(false);
 
     recognition.onresult = (event) => {
@@ -111,6 +147,7 @@ export default function BusinessMonetizationHub() {
       for (let i = 0; i < event.results.length; i++) {
         fullText += event.results[i][0].transcript;
       }
+      latestTranscript = fullText;
       setVoiceTranscript(fullText);
       setOfferText(fullText);
       if (!shopName && fullText.length > 4) {
@@ -121,6 +158,30 @@ export default function BusinessMonetizationHub() {
 
     recognitionRef.current = recognition;
     recognition.start();
+  };
+
+  // கடைப் புகைப்படம் அப்லோடு & தானியங்கி அளவு சுருக்கம் (Fast & Safe Compression)
+  const handlePhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxWidth = 600;
+        const scale = Math.min(1, maxWidth / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
+        setShopPhoto(compressedBase64);
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
   };
 
   // பேசிய விளம்பரத்தைக் கேட்க (Tamil Voice Preview)
@@ -166,6 +227,7 @@ export default function BusinessMonetizationHub() {
           status: 'pending',
           extra_details: {
             ad_id: newAdId,
+            photo_url: shopPhoto || null,
             submitted_by_partner: cleanPartnerCode || null,
             commission_month1: '75%',
             commission_recurring: '50%',
@@ -185,6 +247,7 @@ export default function BusinessMonetizationHub() {
         setVoiceTranscript('');
         setOfferText('');
         setShopName('');
+        setShopPhoto('');
       }
     } catch (err) {
       alert('சர்வர் பிழை: ' + err.message);
@@ -297,7 +360,7 @@ export default function BusinessMonetizationHub() {
                 🎙️ நம்ம பூமி Zero-Typing Voice Ad Studio
               </h3>
               <p className="text-xs text-slate-300">
-                டைப் செய்யத் தேவையில்லை! கீழே உள்ள மைக் பட்டனை அழுத்தி உங்கள் கடை பெயர், ஊர் & சலுகையைத் தமிழில் பேசுங்கள்.
+                1. கடைப் போட்டோ எடுங்கள் → 2. மைக் அழுத்தித் தமிழில் பேசுங்கள் → 3. AI தானாக விளம்பரத்தைத் தயார் செய்யும்!
               </p>
             </div>
             <button
@@ -309,42 +372,103 @@ export default function BusinessMonetizationHub() {
             </button>
           </div>
 
-          {/* பெரிய குரல் பதிவு பட்டன் */}
-          <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-emerald-700/40 rounded-2xl p-5 text-center space-y-3">
-            <button
-              type="button"
-              onClick={toggleVoiceRecording}
-              className={`w-20 h-20 rounded-full flex items-center justify-center shadow-xl transition transform active:scale-95 ${
-                isListening
-                  ? 'bg-red-600 animate-pulse ring-4 ring-red-400/40'
-                  : 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 hover:scale-105'
-              }`}
-            >
-              {isListening ? <MicOff className="w-9 h-9 text-white" /> : <Mic className="w-9 h-9" />}
-            </button>
-            <p className="text-sm font-bold text-white">
-              {isListening ? '🔴 பேசுங்கள்... உங்கள் குரல் பதிவாகிறது (நிறுத்த அழுத்தவும்)' : '🎙️ பேசத் தொடங்க மைக் பட்டனை அழுத்தவும்'}
-            </p>
-            <p className="text-[11px] text-slate-400">
-              உதாரணம்: "வணக்கம், எங்க சரவணா மளிகை ஸ்டோர் கூடுவாஞ்சேரியில் இருக்கு. தீபாவளி சலுகையாக அனைத்து மளிகைப் பொருட்களுக்கும் 10% தள்ளுபடி!"
-            </p>
+          {/* 2-படி எளிய பாமர மக்கள் பட்டன்கள்: போட்டோ + குரல் பதிவு */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* படி 1: கடைப் புகைப்படம் */}
+            <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-slate-700/70 rounded-2xl p-5 text-center space-y-3">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handlePhotoUpload}
+                className="hidden"
+              />
+              {shopPhoto ? (
+                <div className="relative w-full max-w-[220px]">
+                  <img
+                    src={shopPhoto}
+                    alt="Shop Preview"
+                    className="w-full h-28 object-cover rounded-xl border border-amber-400"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShopPhoto('')}
+                    className="absolute -top-2 -right-2 bg-red-600 text-white p-1.5 rounded-full shadow"
+                    title="புகைப்படத்தை நீக்கு"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-20 h-20 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-dashed border-amber-400/70 flex items-center justify-center text-amber-300 transition"
+                >
+                  <Camera className="w-8 h-8" />
+                </button>
+              )}
+              <p className="text-sm font-bold text-white">
+                {shopPhoto ? '✅ கடைப் புகைப்படம் இணைக்கப்பட்டது' : '📸 1. கடை / பொருள் போட்டோ சேர்க்க (விருப்பம்)'}
+              </p>
+              <p className="text-[11px] text-slate-400">
+                புகைப்படம் உள்ள விளம்பரங்களுக்கு 3 மடங்கு அதிக வாடிக்கையாளர்கள் வருவார்கள்
+              </p>
+            </div>
+
+            {/* படி 2: பெரிய குரல் பதிவு பட்டன் */}
+            <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-emerald-700/40 rounded-2xl p-5 text-center space-y-3">
+              <button
+                type="button"
+                onClick={toggleVoiceRecording}
+                className={`w-20 h-20 rounded-full flex items-center justify-center shadow-xl transition transform active:scale-95 ${
+                  isListening
+                    ? 'bg-red-600 animate-pulse ring-4 ring-red-400/40'
+                    : 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 hover:scale-105'
+                }`}
+              >
+                {isListening ? <MicOff className="w-9 h-9 text-white" /> : <Mic className="w-9 h-9" />}
+              </button>
+              <p className="text-sm font-bold text-white">
+                {isListening
+                  ? '🔴 பேசுங்கள்... உங்கள் குரல் பதிவாகிறது (நிறுத்த அழுத்தவும்)'
+                  : isPolishingAI
+                  ? '✨ AI உங்கள் தமிழ்ப் பேச்சைச் சுத்தப்படுத்தி நிரப்புகிறது...'
+                  : '🎙️ 2. பேசத் தொடங்க மைக் பட்டனை அழுத்தவும்'}
+              </p>
+              <p className="text-[11px] text-slate-400">
+                உதாரணம்: "வணக்கம், எங்க சரவணா மளிகை ஸ்டோர் செங்கல்பட்டில் இருக்கு. தீபாவளி சலுகை 10% தள்ளுபடி!"
+              </p>
+            </div>
           </div>
 
           <form onSubmit={handleSubmitVoiceAd} className="space-y-4">
             <div>
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                 <label className="text-xs font-bold text-amber-300">
                   உருவான விளம்பர வசனம் (பேசியது தானாக இங்கே வரும் — தேவைப்பட்டால் திருத்தலாம்) *
                 </label>
-                {offerText && (
-                  <button
-                    type="button"
-                    onClick={handlePreviewVoice}
-                    className="inline-flex items-center gap-1 text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg"
-                  >
-                    <Volume2 className="w-3.5 h-3.5" /> குரலில் கேட்டுப் பார்
-                  </button>
-                )}
+                <div className="flex items-center gap-2">
+                  {offerText && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => polishVoiceWithAI(offerText)}
+                        disabled={isPolishingAI}
+                        className="inline-flex items-center gap-1 text-[11px] bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2.5 py-1 rounded-lg"
+                      >
+                        <Wand2 className="w-3.5 h-3.5" /> {isPolishingAI ? 'AI திருத்துகிறது...' : 'AI மூலம் சுத்தப்படுத்து'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handlePreviewVoice}
+                        className="inline-flex items-center gap-1 text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg"
+                      >
+                        <Volume2 className="w-3.5 h-3.5" /> குரலில் கேட்டுப் பார்
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
               <textarea
                 rows={3}
