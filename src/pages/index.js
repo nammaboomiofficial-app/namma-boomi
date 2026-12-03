@@ -635,7 +635,7 @@ window.open(url, '_blank');
           <div className="space-y-8">
            {/* Fortune-500 ATS Resume Studio கார்டு */}
         {/* ==================== 3-IN-1 DIGITAL STUDIOS HUB (DYNAMIC) ==================== */}
-              <div className="w-full my-4">
+              {/* <div className="w-full my-4">
                 <div className="flex items-center justify-between mb-3 px-1">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -682,7 +682,7 @@ window.open(url, '_blank');
                     </div>
                   ))}
                 </div>
-              </div>
+              </div> */}
               {/* <DailyLiveTicker setCurrentModule={setCurrentModule} /> */}
               <HomeTabbedHub onOpenAstrology={() => setCurrentModule('astro')} />
            {/* <HeroOrbitBanner
@@ -2696,7 +2696,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
       {/* 360° Pro Studios & Official Govt Portals Directory */}
       {currentModule === 'home' && (
   <>
-    <SuperAppHubGrid onSelectModule={(mod) => setCurrentModule(mod)} />
+    {/* <SuperAppHubGrid onSelectModule={(mod) => setCurrentModule(mod)} /> */}
     
   </>
 )}
