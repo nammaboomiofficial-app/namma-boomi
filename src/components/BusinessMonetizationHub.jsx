@@ -44,7 +44,9 @@ export default function BusinessMonetizationHub() {
 
   // 3. மாவட்டம், தாலுகா, ஊர், Pincode
   const districtList = Object.keys(DISTRICT_TALUKS || {});
-  const [adDistrict, setAdDistrict] = useState(districtList.includes('செங்கல்பட்டு') ? 'செங்கல்பட்டு' : (districtList[0] || 'செங்கல்பட்டு'));
+  const [adDistrict, setAdDistrict] = useState(
+    districtList.includes('செங்கல்பட்டு') ? 'செங்கல்பட்டு' : (districtList[0] || 'செங்கல்பட்டு')
+  );
   const getInitialTaluk = (dist) => {
     const list = DISTRICT_TALUKS?.[dist] || [];
     if (!list.length) return '';
@@ -124,9 +126,10 @@ export default function BusinessMonetizationHub() {
   };
 
   const handlePhoneInput = (val) => {
-    setAdPhone(val);
+    const cleanPhone = val.replace(/[^\d+]/g, '');
+    setAdPhone(cleanPhone);
     if (sameAsPhone) {
-      setAdWhatsapp(val);
+      setAdWhatsapp(cleanPhone);
     }
   };
 
@@ -137,32 +140,65 @@ export default function BusinessMonetizationHub() {
     }
   };
 
-  // Gemini AI மூலம் பேசிய தமிழ்ப் பேச்சைத் துல்லியமாகப் பிரித்தெடுத்தல் (Safe Fallback உடன்)
+  // நிரப்பிய விவரங்கள் + பேசிய உரையிலிருந்து நீட்டான தமிழ் விளம்பர வாக்கியம் உருவாக்குதல்
+  const buildNeatTamilAd = (rawText = '') => {
+    const cleanName = shopName.trim() || 'சிறப்பு வணிகம்';
+    const placeParts = [adVillage.trim(), adTaluk.trim(), adDistrict.trim()].filter(Boolean).join(', ');
+    const pinPart = adPincode.trim() ? ` (Pincode: ${adPincode.trim()})` : '';
+    const catPart = adCategory ? `• பிரிவு: ${adCategory}` : '';
+    const sizePart = adSize.trim() ? `• அளவு: ${adSize.trim()}` : '';
+    const amountPart = adAmount.trim() ? `• விலை / கட்டணம்: ${adAmount.trim()}` : '';
+    const phonePart = adPhone.trim() ? `• தொடர்புக்கு: ${adPhone.trim()}` : '';
+
+    const coreMessage = (rawText || '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const line1 = `🌟 ${cleanName}${placeParts ? ` — ${placeParts}${pinPart}` : ''}!`;
+    const line2 = coreMessage
+      ? `✨ ${coreMessage}${/[.!?।]$/.test(coreMessage) ? '' : '.'}`
+      : '';
+    const line3 = [catPart, sizePart, amountPart].filter(Boolean).join(' ');
+    const line4 = phonePart ? `📞 உடனே தொடர்பு கொள்ள: ${adPhone.trim()}` : '';
+
+    return [line1, line2, line3, line4].filter(Boolean).join('\n');
+  };
+
+  // Gemini AI மூலம் பேசிய தமிழ்ப் பேச்சைச் சுத்தப்படுத்திப் பிரித்தெடுத்தல் (Safe Fallback உடன்)
   const polishVoiceWithAI = async (rawSpeech) => {
-    if (!rawSpeech || rawSpeech.trim().length < 4) return;
+    const baseText = (rawSpeech || offerText || '').trim();
+    if (!baseText) return;
+
     setIsPolishingAI(true);
     try {
       const res = await fetch('/api/parse-voice-ad', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ transcript: rawSpeech })
+        body: JSON.stringify({ transcript: baseText })
       });
       const data = await res.json();
+
       if (data && !data.fallback) {
-        if (data.cleanedOffer) setOfferText(data.cleanedOffer);
-        if (data.shopName) setShopName(data.shopName);
+        if (data.shopName && !shopName.trim()) {
+          setShopName(data.shopName);
+        }
         if (data.district && DISTRICT_TALUKS?.[data.district]) {
           handleDistrictSelect(data.district);
-        } else if (data.district) {
-          setAdDistrict(data.district);
         }
-        if (data.phone && !adPhone) {
-          setAdPhone(data.phone);
-          if (sameAsPhone) setAdWhatsapp(data.phone);
+        if (data.phone && !adPhone.trim()) {
+          const digits = String(data.phone).replace(/\D/g, '').slice(-10);
+          if (digits.length === 10) {
+            setAdPhone(digits);
+            if (sameAsPhone) setAdWhatsapp(digits);
+          }
         }
+        const aiCore = (data.cleanedOffer || baseText).trim();
+        setOfferText(buildNeatTamilAd(aiCore));
+      } else {
+        setOfferText(buildNeatTamilAd(baseText));
       }
     } catch (err) {
-      // பிழை வந்தாலும் ஏற்கனவே உள்ள உரை அப்படியே இருக்கும்
+      setOfferText(buildNeatTamilAd(baseText));
     } finally {
       setIsPolishingAI(false);
     }
@@ -207,12 +243,17 @@ export default function BusinessMonetizationHub() {
       for (let i = 0; i < event.results.length; i++) {
         fullText += event.results[i][0].transcript;
       }
-      latestTranscript = fullText;
-      setVoiceTranscript(fullText);
-      setOfferText(fullText);
-      if (!shopName && fullText.length > 4) {
-        const firstPhrase = fullText.split(/[.,|]/)[0].slice(0, 35);
-        setShopName(firstPhrase);
+      const cleanedSpeech = fullText.trim();
+      latestTranscript = cleanedSpeech;
+      setVoiceTranscript(cleanedSpeech);
+      setOfferText(cleanedSpeech);
+
+      // பேச்சில் 10 இலக்க போன் எண் வந்தால் போன் கட்டத்தில் மட்டும் நிரப்புகிறோம் (பெயர் கட்டத்தில் அல்ல)
+      const phoneMatch = cleanedSpeech.match(/(?:\+91[\s-]*)?([6-9]\d{9})/);
+      if (phoneMatch && !adPhone.trim()) {
+        const extractedPhone = phoneMatch[1];
+        setAdPhone(extractedPhone);
+        if (sameAsPhone) setAdWhatsapp(extractedPhone);
       }
     };
 
@@ -251,9 +292,7 @@ export default function BusinessMonetizationHub() {
     if (!textToSpeak) return;
 
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(
-      `வணக்கம்! ${shopName || 'சிறப்பு அறிவிப்பு'}. ${textToSpeak}. உடனே தொடர்பு கொள்ளுங்கள்!`
-    );
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
     utterance.lang = 'ta-IN';
     utterance.rate = 0.95;
     window.speechSynthesis.speak(utterance);
@@ -722,12 +761,12 @@ export default function BusinessMonetizationHub() {
                 </div>
               </div>
               <textarea
-                rows={3}
+                rows={4}
                 required
                 value={offerText}
                 onChange={(e) => setOfferText(e.target.value)}
                 placeholder="உங்கள் சலுகை, வசதிகள் அல்லது விளம்பரச் செய்தியை இங்கே எழுதுங்கள் அல்லது மைக்கில் பேசுங்கள்..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs leading-relaxed outline-none focus:border-amber-400"
               />
             </div>
 
