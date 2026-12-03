@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { getWhatsAppUrl } from '../config';
 import { supabase } from '../lib/supabase';
+import DISTRICT_TALUKS from '../data/tnTaluksData.json';
 
 // தனிப்பட்ட Ad ID உருவாக்கும் ஃபங்ஷன் (NB360-AD-XXXXXX)
 const generateUniqueAdId = () => {
@@ -12,27 +13,60 @@ const generateUniqueAdId = () => {
   return `NB360-AD-${randomCode}`;
 };
 
+const AD_CATEGORIES = [
+  'ரியல் எஸ்டேட் / மனை / நிலம்',
+  'விவசாயம் & மண்டி / உரங்கள்',
+  'மளிகை / சூப்பர் மார்க்கெட்',
+  'ஜவுளி / ஆடைகள்',
+  'உணவகம் / டீ கடை / பேக்கரி',
+  'கல்வி / பயிற்சி மையம்',
+  'ஆட்டோ / வாகனம் / சர்வீஸ்',
+  'பிற உள்ளூர் சேவைகள்'
+];
+
 export default function BusinessMonetizationHub() {
   const [selectedPlan, setSelectedPlan] = useState('ads');
   const [applicantName, setApplicantName] = useState('');
   const [applicantPhone, setApplicantPhone] = useState('');
   const [applicantDistrict, setApplicantDistrict] = useState('காஞ்சிபுரம்');
 
-  // Zero-Typing Voice Ad Studio மாநிலங்கள்
+  // தெளிவான வரிசைப்படி (Order) விளம்பரப் பதிவு மாநிலங்கள்
   const [showVoiceStudio, setShowVoiceStudio] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [isPolishingAI, setIsPolishingAI] = useState(false);
   const [voiceTranscript, setVoiceTranscript] = useState('');
+
+  // 1. பெயர் | 2. போன் & வாட்ஸாப்ப்
   const [shopName, setShopName] = useState('');
-  const [offerText, setOfferText] = useState('');
   const [adPhone, setAdPhone] = useState('');
-  const [adDistrict, setAdDistrict] = useState('செங்கல்பட்டு');
-  const [adTaluk, setAdTaluk] = useState('');
+  const [adWhatsapp, setAdWhatsapp] = useState('');
+  const [sameAsPhone, setSameAsPhone] = useState(true);
+
+  // 3. மாவட்டம், தாலுகா, ஊர், Pincode
+  const districtList = Object.keys(DISTRICT_TALUKS || {});
+  const [adDistrict, setAdDistrict] = useState(districtList.includes('செங்கல்பட்டு') ? 'செங்கல்பட்டு' : (districtList[0] || 'செங்கல்பட்டு'));
+  const getInitialTaluk = (dist) => {
+    const list = DISTRICT_TALUKS?.[dist] || [];
+    if (!list.length) return '';
+    return typeof list[0] === 'object' ? list[0].ta : list[0];
+  };
+  const [adTaluk, setAdTaluk] = useState(() => getInitialTaluk('செங்கல்பட்டு'));
+  const [adVillage, setAdVillage] = useState('');
+  const [adPincode, setAdPincode] = useState('');
+
+  // 4. விளம்பரம் பிரிவு, அளவு, பணம் / கட்டணம்
+  const [adCategory, setAdCategory] = useState(AD_CATEGORIES[0]);
+  const [adSize, setAdSize] = useState('');
+  const [adAmount, setAdAmount] = useState('');
+
+  // 5. சலுகை / விளக்கம், புகைப்படம், பார்ட்னர் ID & Tier
+  const [offerText, setOfferText] = useState('');
   const [partnerCode, setPartnerCode] = useState('');
   const [adTier, setAdTier] = useState('basic');
   const [shopPhoto, setShopPhoto] = useState('');
   const [submittingAd, setSubmittingAd] = useState(false);
   const [adSuccessInfo, setAdSuccessInfo] = useState(null);
+
   const recognitionRef = useRef(null);
   const fileInputRef = useRef(null);
 
@@ -84,6 +118,25 @@ export default function BusinessMonetizationHub() {
     }
   ];
 
+  const handleDistrictSelect = (dist) => {
+    setAdDistrict(dist);
+    setAdTaluk(getInitialTaluk(dist));
+  };
+
+  const handlePhoneInput = (val) => {
+    setAdPhone(val);
+    if (sameAsPhone) {
+      setAdWhatsapp(val);
+    }
+  };
+
+  const handleSameAsPhoneToggle = (checked) => {
+    setSameAsPhone(checked);
+    if (checked) {
+      setAdWhatsapp(adPhone);
+    }
+  };
+
   // Gemini AI மூலம் பேசிய தமிழ்ப் பேச்சைத் துல்லியமாகப் பிரித்தெடுத்தல் (Safe Fallback உடன்)
   const polishVoiceWithAI = async (rawSpeech) => {
     if (!rawSpeech || rawSpeech.trim().length < 4) return;
@@ -98,8 +151,15 @@ export default function BusinessMonetizationHub() {
       if (data && !data.fallback) {
         if (data.cleanedOffer) setOfferText(data.cleanedOffer);
         if (data.shopName) setShopName(data.shopName);
-        if (data.district) setAdDistrict(data.district);
-        if (data.phone && !adPhone) setAdPhone(data.phone);
+        if (data.district && DISTRICT_TALUKS?.[data.district]) {
+          handleDistrictSelect(data.district);
+        } else if (data.district) {
+          setAdDistrict(data.district);
+        }
+        if (data.phone && !adPhone) {
+          setAdPhone(data.phone);
+          if (sameAsPhone) setAdWhatsapp(data.phone);
+        }
       }
     } catch (err) {
       // பிழை வந்தாலும் ஏற்கனவே உள்ள உரை அப்படியே இருக்கும்
@@ -160,7 +220,7 @@ export default function BusinessMonetizationHub() {
     recognition.start();
   };
 
-  // கடைப் புகைப்படம் அப்லோடு & தானியங்கி அளவு சுருக்கம் (Fast & Safe Compression)
+  // கடைப் புகைப்படம் அப்லோடு & தானியங்கி அளவு சுருக்கம்
   const handlePhotoUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -202,31 +262,52 @@ export default function BusinessMonetizationHub() {
   // விளம்பரத்தை Supabase (moderate-ads.js) ஆய்வுக்கு அனுப்புதல்
   const handleSubmitVoiceAd = async (e) => {
     e.preventDefault();
-    if (!offerText.trim() || !adPhone.trim()) {
-      alert('தயவுசெய்து விளம்பர விவரத்தைப் பேசவும் மற்றும் தொலைபேசி எண்ணை உள்ளிடவும்.');
+    if (!shopName.trim() || !adPhone.trim() || !adDistrict.trim() || !offerText.trim()) {
+      alert('தயவுசெய்து பெயர்/கடை, போன் நம்பர், மாவட்டம் மற்றும் விளம்பர விவரங்களை நிரப்பவும்.');
       return;
     }
 
     setSubmittingAd(true);
     const newAdId = generateUniqueAdId();
     const cleanPartnerCode = partnerCode.trim().toUpperCase();
+    const finalWhatsapp = (sameAsPhone ? adPhone : adWhatsapp || adPhone).trim();
+
+    const metaParts = [];
+    if (adVillage.trim()) metaParts.push(`ஊர்: ${adVillage.trim()}`);
+    if (adTaluk.trim()) metaParts.push(`தாலுகா: ${adTaluk.trim()}`);
+    if (adPincode.trim()) metaParts.push(`Pincode: ${adPincode.trim()}`);
+    if (adCategory) metaParts.push(`பிரிவு: ${adCategory}`);
+    if (adSize.trim()) metaParts.push(`அளவு: ${adSize.trim()}`);
+    if (adAmount.trim()) metaParts.push(`பணம்: ${adAmount.trim()}`);
+
+    const formattedDescription = metaParts.length
+      ? `${offerText.trim()}\n[${metaParts.join(' | ')}]`
+      : offerText.trim();
 
     try {
       const { error } = await supabase.from('module_advertisements').insert([
         {
           module_key: 'voice_studio',
-          district: adDistrict,
+          district: adDistrict.trim(),
           taluk: adTaluk.trim() || null,
-          business_name: shopName.trim() || 'உள்ளூர் வணிகம்',
-          contact_person: shopName.trim() || 'உரிமையாளர்',
+          business_name: shopName.trim(),
+          contact_person: shopName.trim(),
           phone_number: adPhone.trim(),
-          whatsapp_number: adPhone.trim(),
-          ad_title: `🎙️ ${shopName.trim() || 'சிறப்பு விளம்பரம்'} (${newAdId})`,
-          ad_description: offerText.trim(),
+          whatsapp_number: finalWhatsapp,
+          ad_title: `🎙️ ${shopName.trim()} (${newAdId})`,
+          ad_description: formattedDescription,
           ad_tier: adTier,
           status: 'pending',
           extra_details: {
             ad_id: newAdId,
+            village: adVillage.trim() || null,
+            taluk: adTaluk.trim() || null,
+            district: adDistrict.trim(),
+            pincode: adPincode.trim() || null,
+            ad_category: adCategory,
+            size_info: adSize.trim() || null,
+            amount_info: adAmount.trim() || null,
+            whatsapp_number: finalWhatsapp,
             photo_url: shopPhoto || null,
             submitted_by_partner: cleanPartnerCode || null,
             commission_month1: '75%',
@@ -242,11 +323,16 @@ export default function BusinessMonetizationHub() {
         setAdSuccessInfo({
           adId: newAdId,
           partnerId: cleanPartnerCode || 'நேரடி வாடிக்கையாளர்',
-          title: shopName.trim() || 'சிறப்பு விளம்பரம்'
+          title: shopName.trim(),
+          location: [adVillage.trim(), adTaluk.trim(), adDistrict.trim(), adPincode.trim()].filter(Boolean).join(', ')
         });
         setVoiceTranscript('');
         setOfferText('');
         setShopName('');
+        setAdVillage('');
+        setAdPincode('');
+        setAdSize('');
+        setAdAmount('');
         setShopPhoto('');
       }
     } catch (err) {
@@ -263,6 +349,8 @@ export default function BusinessMonetizationHub() {
     window.open(getWhatsAppUrl(msg), '_blank');
   };
 
+  const talukOptions = DISTRICT_TALUKS?.[adDistrict] || [];
+
   return (
     <section className="max-w-7xl mx-auto px-4 py-10 my-6 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 rounded-3xl border border-emerald-800/50 text-white shadow-2xl">
       {/* Header */}
@@ -274,7 +362,7 @@ export default function BusinessMonetizationHub() {
           உங்கள் தொழிலை 38 மாவட்டங்களுக்கும் கொண்டு செல்லுங்கள்
         </h2>
         <p className="text-slate-300 text-xs md:text-sm mt-2">
-          டைப் செய்யாமல் தமிழில் பேசியே விளம்பரம் உருவாக்குங்கள் — தாலுகா பார்ட்னர்களுக்கு முதல் மாதம் 75% மற்றும் 2-ம் மாதம் முதல் 50% கமிஷன்!
+          தெளிவான வரிசையில் விவரங்களை நிரப்பலாம் அல்லது தமிழில் பேசியே விளம்பரம் உருவாக்கலாம் — தாலுகா பார்ட்னர்களுக்கு முதல் மாதம் 75% மற்றும் 2-ம் மாதம் முதல் 50% கமிஷன்!
         </p>
       </div>
 
@@ -351,16 +439,16 @@ export default function BusinessMonetizationHub() {
         })}
       </div>
 
-      {/* Zero-Typing Voice Ad Studio (திறக்கும் பகுதி) */}
+      {/* Ordered Ad Registration & Zero-Typing Voice Studio */}
       {showVoiceStudio && (
         <div className="mb-8 bg-slate-900/95 border-2 border-amber-400/70 rounded-2xl p-5 md:p-6 shadow-2xl space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-3">
             <div>
               <h3 className="text-lg font-extrabold text-amber-300 flex items-center gap-2">
-                🎙️ நம்ம பூமி Zero-Typing Voice Ad Studio
+                🎙️ நம்ம பூமி விளம்பரப் பதிவு & Voice Ad Studio
               </h3>
               <p className="text-xs text-slate-300">
-                1. கடைப் போட்டோ எடுங்கள் → 2. மைக் அழுத்தித் தமிழில் பேசுங்கள் → 3. AI தானாக விளம்பரத்தைத் தயார் செய்யும்!
+                கீழே உள்ள வரிசையில் விவரங்களைத் தெளிவாக நிரப்புங்கள் (அல்லது மைக் அழுத்தித் தமிழில் பேசுங்கள்) → அட்மின் ஒப்புதலுக்குப் பிறகு நேரலையாகும்.
               </p>
             </div>
             <button
@@ -374,8 +462,7 @@ export default function BusinessMonetizationHub() {
 
           {/* 2-படி எளிய பாமர மக்கள் பட்டன்கள்: போட்டோ + குரல் பதிவு */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* படி 1: கடைப் புகைப்படம் */}
-            <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-slate-700/70 rounded-2xl p-5 text-center space-y-3">
+            <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-slate-700/70 rounded-2xl p-4 text-center space-y-2.5">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -388,7 +475,7 @@ export default function BusinessMonetizationHub() {
                   <img
                     src={shopPhoto}
                     alt="Shop Preview"
-                    className="w-full h-28 object-cover rounded-xl border border-amber-400"
+                    className="w-full h-24 object-cover rounded-xl border border-amber-400"
                   />
                   <button
                     type="button"
@@ -403,50 +490,214 @@ export default function BusinessMonetizationHub() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-20 h-20 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-dashed border-amber-400/70 flex items-center justify-center text-amber-300 transition"
+                  className="w-16 h-16 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-dashed border-amber-400/70 flex items-center justify-center text-amber-300 transition"
                 >
-                  <Camera className="w-8 h-8" />
+                  <Camera className="w-7 h-7" />
                 </button>
               )}
-              <p className="text-sm font-bold text-white">
-                {shopPhoto ? '✅ கடைப் புகைப்படம் இணைக்கப்பட்டது' : '📸 1. கடை / பொருள் போட்டோ சேர்க்க (விருப்பம்)'}
-              </p>
-              <p className="text-[11px] text-slate-400">
-                புகைப்படம் உள்ள விளம்பரங்களுக்கு 3 மடங்கு அதிக வாடிக்கையாளர்கள் வருவார்கள்
+              <p className="text-xs sm:text-sm font-bold text-white">
+                {shopPhoto ? '✅ கடை / பொருள் புகைப்படம் இணைக்கப்பட்டது' : '📸 கடை / நிலம் / பொருள் போட்டோ சேர்க்க (விருப்பம்)'}
               </p>
             </div>
 
-            {/* படி 2: பெரிய குரல் பதிவு பட்டன் */}
-            <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-emerald-700/40 rounded-2xl p-5 text-center space-y-3">
+            <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-emerald-700/40 rounded-2xl p-4 text-center space-y-2.5">
               <button
                 type="button"
                 onClick={toggleVoiceRecording}
-                className={`w-20 h-20 rounded-full flex items-center justify-center shadow-xl transition transform active:scale-95 ${
+                className={`w-16 h-16 rounded-full flex items-center justify-center shadow-xl transition transform active:scale-95 ${
                   isListening
                     ? 'bg-red-600 animate-pulse ring-4 ring-red-400/40'
                     : 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 hover:scale-105'
                 }`}
               >
-                {isListening ? <MicOff className="w-9 h-9 text-white" /> : <Mic className="w-9 h-9" />}
+                {isListening ? <MicOff className="w-7 h-7 text-white" /> : <Mic className="w-7 h-7" />}
               </button>
-              <p className="text-sm font-bold text-white">
+              <p className="text-xs sm:text-sm font-bold text-white">
                 {isListening
                   ? '🔴 பேசுங்கள்... உங்கள் குரல் பதிவாகிறது (நிறுத்த அழுத்தவும்)'
                   : isPolishingAI
                   ? '✨ AI உங்கள் தமிழ்ப் பேச்சைச் சுத்தப்படுத்தி நிரப்புகிறது...'
-                  : '🎙️ 2. பேசத் தொடங்க மைக் பட்டனை அழுத்தவும்'}
+                  : '🎙️ தமிழில் பேச மைக் பட்டனை அழுத்தவும்'}
               </p>
               <p className="text-[11px] text-slate-400">
-                உதாரணம்: "வணக்கம், எங்க சரவணா மளிகை ஸ்டோர் செங்கல்பட்டில் இருக்கு. தீபாவளி சலுகை 10% தள்ளுபடி!"
+                பேசியதைக் கீழே உள்ள கட்டங்களில் எளிதாகச் சரிபார்த்துத் திருத்திக் கொள்ளலாம்.
               </p>
             </div>
           </div>
 
-          <form onSubmit={handleSubmitVoiceAd} className="space-y-4">
+          <form onSubmit={handleSubmitVoiceAd} className="space-y-5">
+            {/* தொகுதி 1: பெயர் & தொடர்பு எண்கள் */}
+            <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+              <p className="text-xs font-extrabold text-amber-300">1. அடிப்படை & தொடர்பு விவரங்கள்</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">
+                    பெயர் / கடை அல்லது நிறுவனம் பெயர் *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={shopName}
+                    onChange={(e) => setShopName(e.target.value)}
+                    placeholder="எ.கா: முருகன் / ஸ்ரீ முருகன் ரியல் எஸ்டேட்"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">
+                    போன் நம்பர் (10 இலக்கம்) *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={adPhone}
+                    onChange={(e) => handlePhoneInput(e.target.value)}
+                    placeholder="98400 XXXXX"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11px] font-bold text-emerald-300">
+                      வாட்ஸாப்ப் நம்பர்
+                    </label>
+                    <label className="flex items-center gap-1 text-[10px] text-slate-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={sameAsPhone}
+                        onChange={(e) => handleSameAsPhoneToggle(e.target.checked)}
+                        className="accent-emerald-400"
+                      />
+                      <span>போன் நம்பரே வாட்ஸாப்ப்</span>
+                    </label>
+                  </div>
+                  <input
+                    type="tel"
+                    disabled={sameAsPhone}
+                    value={sameAsPhone ? adPhone : adWhatsapp}
+                    onChange={(e) => setAdWhatsapp(e.target.value)}
+                    placeholder="WhatsApp எண்"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 disabled:opacity-70 text-white text-xs outline-none focus:border-amber-400"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* தொகுதி 2: மாவட்டம், தாலுகா, ஊர், Pincode */}
+            <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+              <p className="text-xs font-extrabold text-amber-300">2. இடம் & முகவரி விவரங்கள் (வரிசைப்படி)</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">மாவட்டம் *</label>
+                  <select
+                    required
+                    value={adDistrict}
+                    onChange={(e) => handleDistrictSelect(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                  >
+                    {districtList.map((dist) => (
+                      <option key={dist} value={dist}>{dist}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">தாலுகா *</label>
+                  {talukOptions.length > 0 ? (
+                    <select
+                      value={adTaluk}
+                      onChange={(e) => setAdTaluk(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    >
+                      {talukOptions.map((t, idx) => {
+                        const tName = typeof t === 'object' ? t.ta : t;
+                        return <option key={idx} value={tName}>{tName}</option>;
+                      })}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      value={adTaluk}
+                      onChange={(e) => setAdTaluk(e.target.value)}
+                      placeholder="தாலுகா பெயர்"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    />
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">ஊர் / பகுதி</label>
+                  <input
+                    type="text"
+                    value={adVillage}
+                    onChange={(e) => setAdVillage(e.target.value)}
+                    placeholder="எ.கா: சாலவாக்கம் / கூடுவாஞ்சேரி"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">Pincode</label>
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={adPincode}
+                    onChange={(e) => setAdPincode(e.target.value.replace(/\D/g, ''))}
+                    placeholder="எ.கா: 603202"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono text-xs outline-none focus:border-amber-400"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* தொகுதி 3: விளம்பரம் பிரிவு, அளவு, பணம் */}
+            <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+              <p className="text-xs font-extrabold text-amber-300">3. விளம்பரம் பிரிவு, அளவு & பணம் விவரங்கள்</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">விளம்பரம் பிரிவு *</label>
+                  <select
+                    value={adCategory}
+                    onChange={(e) => setAdCategory(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                  >
+                    {AD_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>{cat}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">அளவு (நிலம் / கடை / நாட்கள்)</label>
+                  <input
+                    type="text"
+                    value={adSize}
+                    onChange={(e) => setAdSize(e.target.value)}
+                    placeholder="எ.கா: 1200 sq ft / 2 ஏக்கர் / 30 நாட்கள்"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">பணம் / விலை அல்லது கட்டணம்</label>
+                  <input
+                    type="text"
+                    value={adAmount}
+                    onChange={(e) => setAdAmount(e.target.value)}
+                    placeholder="எ.கா: ₹15 லட்சம் / ₹99 / இலவச சோதனை"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* தொகுதி 4: சலுகை / விளக்கம் & பார்ட்னர் ID */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                 <label className="text-xs font-bold text-amber-300">
-                  உருவான விளம்பர வசனம் (பேசியது தானாக இங்கே வரும் — தேவைப்பட்டால் திருத்தலாம்) *
+                  4. விளம்பர வசனம் / சிறப்புச் சலுகை & கூடுதல் விவரம் *
                 </label>
                 <div className="flex items-center gap-2">
                   {offerText && (
@@ -475,51 +726,15 @@ export default function BusinessMonetizationHub() {
                 required
                 value={offerText}
                 onChange={(e) => setOfferText(e.target.value)}
-                placeholder="மைக் அழுத்திப் பேசினால் உங்கள் விளம்பரம் இங்கே தமிழில் வரும்..."
+                placeholder="உங்கள் சலுகை, வசதிகள் அல்லது விளம்பரச் செய்தியை இங்கே எழுதுங்கள் அல்லது மைக்கில் பேசுங்கள்..."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-              <div>
-                <label className="block text-[11px] font-bold text-emerald-300 mb-1">கடை / தொழில் பெயர் *</label>
-                <input
-                  type="text"
-                  required
-                  value={shopName}
-                  onChange={(e) => setShopName(e.target.value)}
-                  placeholder="எ.கா: சரவணா ஸ்டோர்ஸ்"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-bold text-emerald-300 mb-1">தொலைபேசி / WhatsApp *</label>
-                <input
-                  type="tel"
-                  required
-                  value={adPhone}
-                  onChange={(e) => setAdPhone(e.target.value)}
-                  placeholder="10 இலக்க எண்"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-bold text-emerald-300 mb-1">மாவட்டம் *</label>
-                <input
-                  type="text"
-                  required
-                  value={adDistrict}
-                  onChange={(e) => setAdDistrict(e.target.value)}
-                  placeholder="செங்கல்பட்டு / சென்னை..."
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
-                />
-              </div>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-amber-300 mb-1">
-                  தாலுகா பார்ட்னர் ID (இருந்தால்)
+                  5. தாலுகா பார்ட்னர் ID (இருந்தால் — 75% / 50% கமிஷன் கணக்குக்கு)
                 </label>
                 <input
                   type="text"
@@ -529,30 +744,35 @@ export default function BusinessMonetizationHub() {
                   className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-amber-500/40 text-amber-300 font-mono text-xs uppercase outline-none focus:border-amber-400"
                 />
               </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-emerald-300 mb-1">
+                  6. வெளியீட்டு வகை
+                </label>
+                <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
+                  <label className="flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="adTier"
+                      checked={adTier === 'basic'}
+                      onChange={() => setAdTier('basic')}
+                    />
+                    <span>இலவச சோதனை / Basic</span>
+                  </label>
+                  <label className="flex items-center gap-1.5 cursor-pointer text-amber-300 font-bold">
+                    <input
+                      type="radio"
+                      name="adTier"
+                      checked={adTier === 'featured'}
+                      onChange={() => setAdTier('featured')}
+                    />
+                    <span>★ Featured பேனர் (₹99)</span>
+                  </label>
+                </div>
+              </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-              <div className="flex items-center gap-3 text-xs">
-                <label className="flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="adTier"
-                    checked={adTier === 'basic'}
-                    onChange={() => setAdTier('basic')}
-                  />
-                  <span>இலவச சோதனை / Basic</span>
-                </label>
-                <label className="flex items-center gap-1.5 cursor-pointer text-amber-300 font-bold">
-                  <input
-                    type="radio"
-                    name="adTier"
-                    checked={adTier === 'featured'}
-                    onChange={() => setAdTier('featured')}
-                  />
-                  <span>★ Featured பேனர் (₹99)</span>
-                </label>
-              </div>
-
+            <div className="flex justify-end pt-2">
               <button
                 type="submit"
                 disabled={submittingAd}
@@ -572,6 +792,9 @@ export default function BusinessMonetizationHub() {
               <p className="text-slate-200">
                 🆔 தனிப்பட்ட Ad ID: <strong className="font-mono text-amber-300">{adSuccessInfo.adId}</strong> | 🤝 பார்ட்னர் ID: <strong className="font-mono text-emerald-300">{adSuccessInfo.partnerId}</strong>
               </p>
+              {adSuccessInfo.location && (
+                <p className="text-slate-300 text-[11px]">📍 இடம்: {adSuccessInfo.location}</p>
+              )}
               <p className="text-slate-400 text-[11px]">
                 நிர்வாகி ஒப்புதல் அளித்தவுடன் உங்கள் மாவட்ட மக்களின் மொபைலில் நேரலையாகும்.
               </p>
