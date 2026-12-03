@@ -140,31 +140,38 @@ export default function BusinessMonetizationHub() {
     }
   };
 
-  // நிரப்பிய விவரங்கள் + பேசிய உரையிலிருந்து நீட்டான தமிழ் விளம்பர வாக்கியம் உருவாக்குதல்
+  // நிரப்பிய விவரங்கள் + பேசிய/எழுதிய செய்தியிலிருந்து மிக நீட்டான தமிழ் விளம்பர வாக்கியம் உருவாக்குதல்
   const buildNeatTamilAd = (rawText = '') => {
-    const cleanName = shopName.trim() || 'சிறப்பு வணிகம்';
-    const placeParts = [adVillage.trim(), adTaluk.trim(), adDistrict.trim()].filter(Boolean).join(', ');
-    const pinPart = adPincode.trim() ? ` (Pincode: ${adPincode.trim()})` : '';
-    const catPart = adCategory ? `• பிரிவு: ${adCategory}` : '';
-    const sizePart = adSize.trim() ? `• அளவு: ${adSize.trim()}` : '';
-    const amountPart = adAmount.trim() ? `• விலை / கட்டணம்: ${adAmount.trim()}` : '';
-    const phonePart = adPhone.trim() ? `• தொடர்புக்கு: ${adPhone.trim()}` : '';
+    const titleText = shopName.trim() || 'சிறப்பு அறிவிப்பு';
+    const placeLine = [adVillage.trim(), adTaluk.trim(), adDistrict.trim()]
+      .filter(Boolean)
+      .join(', ');
+    const pinSuffix = adPincode.trim() ? ` — Pincode: ${adPincode.trim()}` : '';
 
-    const coreMessage = (rawText || '')
+    const rawBody = (rawText || '')
       .replace(/\s+/g, ' ')
+      .replace(/\s*([.,!?])\s*/g, '$1 ')
       .trim();
 
-    const line1 = `🌟 ${cleanName}${placeParts ? ` — ${placeParts}${pinPart}` : ''}!`;
-    const line2 = coreMessage
-      ? `✨ ${coreMessage}${/[.!?।]$/.test(coreMessage) ? '' : '.'}`
-      : '';
-    const line3 = [catPart, sizePart, amountPart].filter(Boolean).join(' ');
-    const line4 = phonePart ? `📞 உடனே தொடர்பு கொள்ள: ${adPhone.trim()}` : '';
+    const detailItems = [];
+    if (adCategory) detailItems.push(`பிரிவு: ${adCategory}`);
+    if (adSize.trim()) detailItems.push(`அளவு: ${adSize.trim()}`);
+    if (adAmount.trim()) detailItems.push(`பணம் / விலை: ${adAmount.trim()}`);
+    if (adPhone.trim()) detailItems.push(`தொடர்புக்கு: ${adPhone.trim()}`);
 
-    return [line1, line2, line3, line4].filter(Boolean).join('\n');
+    const lines = [
+      `📢 ${titleText}`,
+      placeLine ? `📍 இடம்: ${placeLine}${pinSuffix}` : '',
+      rawBody
+        ? `✨ சிறப்பு விவரம்: ${rawBody}${/[.!?।]$/.test(rawBody) ? '' : '.'}`
+        : '',
+      detailItems.length > 0 ? `📌 ${detailItems.join(' | ')}` : ''
+    ].filter(Boolean);
+
+    return lines.join('\n');
   };
 
-  // Gemini AI மூலம் பேசிய தமிழ்ப் பேச்சைச் சுத்தப்படுத்திப் பிரித்தெடுத்தல் (Safe Fallback உடன்)
+  // பேசிய தமிழ்ப் பேச்சைச் சுத்தப்படுத்திப் பிரித்தெடுத்தல் (API + நீட்டான தமிழ் வடிவமைப்பு)
   const polishVoiceWithAI = async (rawSpeech) => {
     const baseText = (rawSpeech || offerText || '').trim();
     if (!baseText) return;
@@ -179,9 +186,6 @@ export default function BusinessMonetizationHub() {
       const data = await res.json();
 
       if (data && !data.fallback) {
-        if (data.shopName && !shopName.trim()) {
-          setShopName(data.shopName);
-        }
         if (data.district && DISTRICT_TALUKS?.[data.district]) {
           handleDistrictSelect(data.district);
         }
@@ -192,8 +196,8 @@ export default function BusinessMonetizationHub() {
             if (sameAsPhone) setAdWhatsapp(digits);
           }
         }
-        const aiCore = (data.cleanedOffer || baseText).trim();
-        setOfferText(buildNeatTamilAd(aiCore));
+        const refinedBody = (data.cleanedOffer || baseText).trim();
+        setOfferText(buildNeatTamilAd(refinedBody));
       } else {
         setOfferText(buildNeatTamilAd(baseText));
       }
@@ -285,7 +289,7 @@ export default function BusinessMonetizationHub() {
     reader.readAsDataURL(file);
   };
 
-  // பேசிய விளம்பரத்தைக் கேட்க (Tamil Voice Preview)
+  // பேசிய/உருவான விளம்பரத்தைக் கேட்க (Tamil Voice Preview)
   const handlePreviewVoice = () => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
     const textToSpeak = offerText || voiceTranscript;
