@@ -2705,7 +2705,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
 <div className="fixed bottom-20 md:bottom-6 right-4 z-40">
         <FloatingWhatsApp />
       </div>
-      <TamilVoiceAssistant onSelectModule={(mod) => setCurrentModule(mod)} />
+      {/* <TamilVoiceAssistant onSelectModule={(mod) => setCurrentModule(mod)} /> */}
 {/* நேரலை வீடியோ பாப்-அப் பிளேயர் */}
         {activeVideo && (
           <div

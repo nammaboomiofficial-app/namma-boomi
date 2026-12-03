@@ -35,14 +35,14 @@ export default function Chatbot() {
 
   return (
     <div className="fixed bottom-36 right-4 sm:bottom-24 sm:right-6 z-50">
-      {!isOpen && (
+      {/* {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
           className="bg-blue-900 text-white p-4 rounded-full shadow-2xl hover:bg-blue-800 transition-all flex items-center justify-center text-xl font-bold border-2 border-white"
         >
           💬 AI
         </button>
-      )}
+      )} */}
 
       {isOpen && (
         <div className="w-80 bg-white border-2 border-blue-900 rounded-lg shadow-2xl overflow-hidden">
