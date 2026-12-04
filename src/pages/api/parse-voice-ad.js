@@ -17,18 +17,19 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Audio or transcript is required' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY || '').trim();
 
   if (!apiKey) {
     return res.status(200).json({
       fallback: true,
-      error: 'GEMINI_API_KEY missing',
+      error: 'Vercel-ல் GEMINI_API_KEY காணவில்லை',
       cleanedOffer: (transcript || '').trim(),
     });
   }
 
-  try {
-    const prompt = `நீ ஒரு தமிழ்நாடு உள்ளூர் விளம்பர AI உதவியாளர். 
+  const cleanMimeType = (mimeType || 'audio/webm').split(';')[0].trim();
+
+  const prompt = `நீ ஒரு தமிழ்நாடு உள்ளூர் விளம்பர AI உதவியாளர். 
 கொடுக்கப்பட்டுள்ள தமிழ் குரல் பதிவை (Audio) அல்லது உரையை மிகத் துல்லியமாகக் கேட்டு, வியாபாரி சொன்ன விவரங்களைப் பிரித்தெடுத்து சுத்தமான தமிழ் JSON வடிவில் மட்டும் கொடு.
 
 முக்கிய விதிகள்:
@@ -50,62 +51,71 @@ JSON வடிவம் (வேறு எந்த விளக்கமும�
   "cleanedOffer": "சலுகை மற்றும் சிறப்பு அம்சங்கள் மட்டும் அடங்கிய சுத்தமான, கவர்ச்சிகரமான தமிழ் விளம்பர வாக்கியம் (பெயர், போன், ஊர் விவரங்களை இதில் திரும்ப எழுத வேண்டாம்)"
 }`;
 
-    const parts = [{ text: prompt }];
+  const parts = [{ text: prompt }];
 
-    if (audioBase64) {
-      parts.push({
-        inline_data: {
-          mime_type: mimeType || 'audio/webm',
-          data: audioBase64,
-        },
-      });
-    } else if (transcript) {
-      parts.push({ text: `வியாபாரியின் பேச்சு: "${transcript.trim()}"` });
-    }
-
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: 'application/json',
-          },
-        }),
-      }
-    );
-
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(`Gemini API Error: ${response.status} - ${errText}`);
-    }
-
-    const data = await response.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-    const parsed = JSON.parse(rawText);
-
-    return res.status(200).json({
-      fallback: false,
-      shopName: parsed.shopName || '',
-      phone: parsed.phone || '',
-      district: parsed.district || '',
-      taluk: parsed.taluk || '',
-      village: parsed.village || '',
-      pincode: parsed.pincode || '',
-      category: parsed.category || '',
-      size: parsed.size || '',
-      amount: parsed.amount || '',
-      cleanedOffer: parsed.cleanedOffer || (transcript || '').trim(),
+  if (audioBase64) {
+    parts.push({
+      inline_data: {
+        mime_type: cleanMimeType,
+        data: audioBase64,
+      },
     });
-  } catch (error) {
-    console.error('Voice Parse Error:', error);
-    return res.status(200).json({
-      fallback: true,
-      error: error.message,
-      cleanedOffer: (transcript || '').trim(),
-    });
+  } else if (transcript) {
+    parts.push({ text: `வியாபாரியின் பேச்சு: "${transcript.trim()}"` });
   }
+
+  const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  let lastErrorMsg = '';
+
+  for (const modelName of modelsToTry) {
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: 'application/json',
+            },
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        lastErrorMsg = data?.error?.message || `HTTP ${response.status}`;
+        continue;
+      }
+
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      const cleanedJsonText = rawText.replace(/```json|```/g, '').trim();
+      const parsed = JSON.parse(cleanedJsonText);
+
+      return res.status(200).json({
+        fallback: false,
+        shopName: parsed.shopName || '',
+        phone: parsed.phone || '',
+        district: parsed.district || '',
+        taluk: parsed.taluk || '',
+        village: parsed.village || '',
+        pincode: parsed.pincode || '',
+        category: parsed.category || '',
+        size: parsed.size || '',
+        amount: parsed.amount || '',
+        cleanedOffer: parsed.cleanedOffer || (transcript || '').trim(),
+      });
+    } catch (error) {
+      lastErrorMsg = error.message;
+    }
+  }
+
+  return res.status(200).json({
+    fallback: true,
+    error: lastErrorMsg || 'Gemini AI பதில் அளிக்கவில்லை',
+    cleanedOffer: (transcript || '').trim(),
+  });
 }

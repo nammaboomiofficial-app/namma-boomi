@@ -279,7 +279,7 @@ export default function BusinessMonetizationHub() {
         setOfferText(formattedAd);
         setVoiceStatusMsg('✅ உங்கள் தமிழ்ப் பேச்சு துல்லியமாகப் பிரித்தெடுக்கப்பட்டு நிரப்பப்பட்டது!');
       } else {
-        setVoiceStatusMsg('⚠️ ஆடியோ பதிவானது! கீழே உள்ள கட்டங்களில் விவரங்களைச் சரிபார்த்துக் கொள்ளவும்.');
+        setVoiceStatusMsg(`⚠️ AI தகவல்: ${data?.error || 'கீழே உள்ள கட்டங்களில் விவரங்களை நிரப்பவும்'}`);
       }
     } catch (err) {
       setVoiceStatusMsg('⚠️ இணைய இணைப்புச் சிக்கல். கீழே உள்ள கட்டங்களில் நேரடியாகத் திருத்தலாம்.');
