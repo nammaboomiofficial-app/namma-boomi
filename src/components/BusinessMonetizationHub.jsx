@@ -304,7 +304,10 @@ export default function BusinessMonetizationHub() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const preferredMime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
-      const mediaRecorder = new MediaRecorder(stream, { mimeType: preferredMime });
+      const mediaRecorder = new MediaRecorder(stream, {
+        mimeType: preferredMime,
+        audioBitsPerSecond: 16000,
+      });
       audioChunksRef.current = [];
 
       mediaRecorder.ondataavailable = (event) => {

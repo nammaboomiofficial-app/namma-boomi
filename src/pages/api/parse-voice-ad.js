@@ -78,7 +78,9 @@ JSON வடிவம் (வேறு எந்த விளக்கமும�
             contents: [{ parts }],
             generationConfig: {
               temperature: 0.1,
-              responseMimeType: 'application/json',
+              thinkingConfig: {
+                thinkingBudget: 0,
+              },
             },
           }),
         }
