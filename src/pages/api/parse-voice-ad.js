@@ -64,7 +64,7 @@ JSON வடிவம் (வேறு எந்த விளக்கமும�
     parts.push({ text: `வியாபாரியின் பேச்சு: "${transcript.trim()}"` });
   }
 
-  const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const modelsToTry = ['gemini-3.8-flash', 'gemini-3.0-flash', 'gemini-2.5-flash'];
   let lastErrorMsg = '';
 
   for (const modelName of modelsToTry) {
