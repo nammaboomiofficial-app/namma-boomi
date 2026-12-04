@@ -273,7 +273,7 @@ export default function ModerateAds() {
     const ad_id = ad.id;
 
     if (action === 'approve_payment') {
-      if (!window.confirm('வங்கிக் கணக்கில் ₹99 கட்டணம் பெறப்பட்டதை உறுதி செய்து Featured விளம்பரமாக வெளியிடவா?')) return;
+      if (!window.confirm('வங்கிக் கணக்கில் கட்டணம் பெறப்பட்டதை உறுதி செய்து Featured விளம்பரமாக வெளியிடவா?')) return;
     } else if (action === 'reject_payment') {
       if (!window.confirm('கட்டணத்தை நிராகரித்து இதை இலவச (Basic) விளம்பரமாக மாற்றவா?')) return;
     }
@@ -297,13 +297,13 @@ export default function ModerateAds() {
       if (!error) {
         setAds((prev) => prev.filter((item) => item.id !== ad_id));
 
-        if (action === 'approve_payment' && ad.phone_number) {
+        if (action === 'approve_payment' && (ad.whatsapp_number || ad.phone_number)) {
           const rawPhone = (ad.whatsapp_number || ad.phone_number).replace(/\D/g, '');
           const targetPhone = rawPhone.startsWith('91') ? rawPhone : `91${rawPhone}`;
           const textMsg = encodeURIComponent(
             `வணக்கம் ${ad.contact_person || ad.business_name}!\n\n` +
             `நம்ம பூமி 360° தளத்தில் நீங்கள் சமர்ப்பித்த விளம்பரம்: *${ad.ad_title}*\n\n` +
-            `உங்கள் UPI கட்டணம் ₹99 சரிபார்க்கப்பட்டு, உங்கள் விளம்பரம் அடுத்த 30 நாட்களுக்கு *★ Featured* முன்னுரிமையுடன் வெற்றிகரமாக நேரலையாக்கப்பட்டுள்ளது!\n\n` +
+            `உங்கள் கட்டணம் சரிபார்க்கப்பட்டு, உங்கள் விளம்பரம் அடுத்த 30 நாட்களுக்கு *★ Featured* முன்னுரிமையுடன் வெற்றிகரமாக நேரலையாக்கப்பட்டுள்ளது!\n\n` +
             `விளம்பரத்தைக் காண: https://www.nammaboomi360.com\n\n` +
             `நன்றி!\nநம்ம பூமி 360° குழு`
           );
@@ -477,8 +477,12 @@ export default function ModerateAds() {
               <div className="grid grid-cols-1 gap-4">
                 {ads.map((ad) => {
                   const isFeatured = ad.ad_tier === 'featured';
-                  const partnerCode = ad.extra_details?.submitted_by_partner;
-                  const uniqueAdId = ad.extra_details?.ad_id || `NB360-AD-${String(ad.id).slice(0, 6).toUpperCase()}`;
+                  const extra = ad.extra_details || {};
+                  const partnerCode = extra.submitted_by_partner;
+                  const uniqueAdId = extra.ad_id || `NB360-AD-${String(ad.id).slice(0, 6).toUpperCase()}`;
+                  const photoSrc = extra.photo_url || ad.banner_image_url;
+                  const sizeLabel = extra.size_info || extra.ad_size;
+                  const amountLabel = extra.amount_info || extra.amount;
 
                   return (
                     <div
@@ -501,7 +505,7 @@ export default function ModerateAds() {
 
                           {isFeatured ? (
                             <span className="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded shadow">
-                              ★ FEATURED விளம்பரம் (₹99)
+                              ★ FEATURED விளம்பரம் ({amountLabel || '₹99'})
                             </span>
                           ) : (
                             <span className="bg-slate-700 text-slate-300 text-[10px] font-semibold px-2 py-0.5 rounded">
@@ -512,25 +516,51 @@ export default function ModerateAds() {
                           <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded">
                             ⚠️ ஆய்வு தேவை (Pending)
                           </span>
+
                           <span className="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">
-                            பிரிவு: {ad.module_key}
+                            பிரிவு: {extra.ad_category || ad.module_key}
                           </span>
-                          <span className="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">
-                            மாவட்டம்: {ad.district} {ad.taluk ? `(${ad.taluk})` : ''}
+
+                          <span className="bg-slate-700 text-slate-200 text-[10px] px-2 py-0.5 rounded">
+                            📍 {ad.district} {ad.taluk ? `• ${ad.taluk}` : ''} {extra.village ? `• ${extra.village}` : ''} {extra.pincode ? `(${extra.pincode})` : ''}
                           </span>
+
+                          {sizeLabel && (
+                            <span className="bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] px-2 py-0.5 rounded">
+                              📐 அளவு: {sizeLabel}
+                            </span>
+                          )}
+
+                          {amountLabel && (
+                            <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] px-2 py-0.5 rounded">
+                              💰 பணம்: {amountLabel}
+                            </span>
+                          )}
                         </div>
 
                         <h3 className="font-bold text-white text-base">
                           {ad.ad_title}
                         </h3>
 
-                        <p className="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-700/60 leading-relaxed">
-                          {ad.ad_description || 'விளக்க விவரம் இல்லை'}
-                        </p>
+                        <div className="flex flex-col sm:flex-row gap-3">
+                          {photoSrc && (
+                            <img
+                              src={photoSrc}
+                              alt={ad.ad_title}
+                              className="w-full sm:w-32 h-24 object-cover rounded-lg border border-slate-700 shrink-0"
+                            />
+                          )}
+                          <p className="flex-1 text-xs text-slate-200 bg-slate-900/80 p-3 rounded-lg border border-slate-700/80 leading-relaxed whitespace-pre-line font-medium">
+                            {ad.ad_description || 'விளக்க விவரம் இல்லை'}
+                          </p>
+                        </div>
 
-                        <div className="flex items-center gap-4 text-xs text-slate-400 pt-1">
-                          <span>வணிகம்: <strong className="text-slate-200">{ad.business_name}</strong></span>
-                          <span>தொடர்புக்கு: <strong className="text-slate-200">{ad.phone_number}</strong></span>
+                        <div className="flex items-center gap-4 flex-wrap text-xs text-slate-400 pt-1">
+                          <span>🏪 வணிகம்: <strong className="text-slate-200">{ad.business_name}</strong></span>
+                          <span>📞 போன்: <strong className="text-slate-200">{ad.phone_number}</strong></span>
+                          {(ad.whatsapp_number || extra.whatsapp_number) && (
+                            <span>💬 WhatsApp: <strong className="text-emerald-300">{ad.whatsapp_number || extra.whatsapp_number}</strong></span>
+                          )}
                         </div>
                       </div>
 
