@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, Phone, MessageCircle, MapPin, Megaphone, Sparkles, Tag, Maximize2 } from 'lucide-react';
+import {
+  Volume2, Phone, MessageCircle, MapPin, Megaphone,
+  Sparkles, Tag, Maximize2, Image as ImageIcon, Download, Share2, X
+} from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 // டேட்டாபேஸில் விளம்பரங்கள் இல்லாவிட்டாலும் ஆப் காலியாகத் தெரியாமல் காக்கும் மாதிரி விளம்பரங்கள்
@@ -26,11 +29,171 @@ const FALLBACK_STARTER_ADS = [
   }
 ];
 
+// HTML5 Canvas மூலம் 1080x1080 HD WhatsApp Poster உருவாக்கும் உதவிச் செயலி
+const generateAdPosterDataUrl = async (ad) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext('2d');
+
+  // 1. பின்னணி (Premium Dark Emerald & Slate Gradient)
+  const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  bgGrad.addColorStop(0, '#022c22');
+  bgGrad.addColorStop(0.5, '#0f172a');
+  bgGrad.addColorStop(1, '#064e3b');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  // 2. தங்க நிற பார்டர்
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(28, 28, 1024, 1024);
+
+  // 3. மேல் பிராண்டிங் பட்டை
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillRect(28, 28, 1024, 96);
+
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 38px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('நம்ம பூமி 360° — உள்ளூர் சிறப்பு அறிவிப்பு', 540, 88);
+
+  const extra = ad.extra_details || {};
+  const locationParts = [
+    ad.district,
+    ad.taluk,
+    extra.village,
+    extra.pincode ? `(${extra.pincode})` : ''
+  ].filter(Boolean);
+  const locationText = `📍 ${locationParts.join(' • ') || 'தமிழ்நாடு'}`;
+
+  // 4. இடம் பேட்ஜ்
+  ctx.fillStyle = '#10b981';
+  ctx.font = 'bold 30px sans-serif';
+  ctx.fillText(locationText.slice(0, 52), 540, 180);
+
+  let currentY = 225;
+
+  // 5. கடை / நிலப் புகைப்படம் இருந்தால் இணைத்தல்
+  const photoUrl = extra.photo_url || ad.banner_image_url;
+  if (photoUrl) {
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const image = new Image();
+        image.crossOrigin = 'anonymous';
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = photoUrl;
+      });
+
+      const boxW = 920;
+      const boxH = 310;
+      const boxX = 80;
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(boxX, currentY, boxW, boxH, 24);
+      ctx.clip();
+      ctx.drawImage(img, boxX, currentY, boxW, boxH);
+      ctx.restore();
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(boxX, currentY, boxW, boxH, 24);
+      ctx.stroke();
+
+      currentY += boxH + 45;
+    } catch {
+      currentY += 20;
+    }
+  } else {
+    currentY += 35;
+  }
+
+  // 6. கடை / நிறுவனத்தின் பெயர்
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 46px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText((ad.business_name || '').slice(0, 34), 540, currentY);
+  currentY += 52;
+
+  // 7. அளவு & விலை பேட்ஜ்
+  const sizeLabel = extra.size_info || extra.ad_size;
+  const amountLabel = extra.amount_info || extra.amount;
+  const badgeLine = [
+    sizeLabel ? `📐 ${sizeLabel}` : '',
+    amountLabel ? `💰 ${amountLabel}` : ''
+  ].filter(Boolean).join('   |   ');
+
+  if (badgeLine) {
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.fillText(badgeLine.slice(0, 44), 540, currentY);
+    currentY += 54;
+  }
+
+  // 8. விளம்பர விவரம் (Word Wrap)
+  ctx.fillStyle = '#e2e8f0';
+  ctx.font = '28px sans-serif';
+  const rawDesc = (ad.ad_description || '')
+    .replace(/[📢📍🏷️📐💰✨📞]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const words = rawDesc.split(' ');
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const testLine = line ? `${line} ${word}` : word;
+    if (ctx.measureText(testLine).width > 900) {
+      lines.push(line);
+      line = word;
+      if (lines.length >= 4) break;
+    } else {
+      line = testLine;
+    }
+  }
+  if (line && lines.length < 4) lines.push(line);
+
+  for (const l of lines) {
+    ctx.fillText(l, 540, currentY);
+    currentY += 42;
+  }
+
+  // 9. கீழ் தொடர்பு எண் & வெப்சைட் பட்டை
+  ctx.fillStyle = '#065f46';
+  ctx.beginPath();
+  ctx.roundRect(70, 895, 940, 125, 24);
+  ctx.fill();
+
+  const phoneDisplay = (ad.phone_number || '').trim();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 38px sans-serif';
+  ctx.fillText(
+    phoneDisplay && phoneDisplay !== '9840000000'
+      ? `📞 தொடர்புக்கு: ${phoneDisplay}`
+      : '🌐 nammaboomi360.com',
+    540,
+    952
+  );
+
+  ctx.fillStyle = '#a7f3d0';
+  ctx.font = 'bold 24px sans-serif';
+  ctx.fillText('உங்கள் ஊர் விளம்பரங்களைப் பார்க்க & பதிவிட: nammaboomi360.com', 540, 996);
+
+  return canvas.toDataURL('image/png');
+};
+
 export default function LiveDistrictAds() {
   const [ads, setAds] = useState([]);
   const [selectedDistrict, setSelectedDistrict] = useState('அனைத்தும்');
   const [loading, setLoading] = useState(true);
   const [playingId, setPlayingId] = useState(null);
+
+  // போஸ்டர் மாடல் மாநிலங்கள்
+  const [posterModalAd, setPosterModalAd] = useState(null);
+  const [posterDataUrl, setPosterDataUrl] = useState('');
+  const [generatingPoster, setGeneratingPoster] = useState(false);
 
   useEffect(() => {
     const fetchApprovedAds = async () => {
@@ -43,7 +206,6 @@ export default function LiveDistrictAds() {
           .limit(30);
 
         if (!error && data && data.length > 0) {
-          // ★ Featured விளம்பரங்களை முதலில் காட்டுதல்
           const sortedAds = [...data].sort((a, b) => {
             if (a.ad_tier === 'featured' && b.ad_tier !== 'featured') return -1;
             if (a.ad_tier !== 'featured' && b.ad_tier === 'featured') return 1;
@@ -70,7 +232,6 @@ export default function LiveDistrictAds() {
       ? ads
       : ads.filter((a) => a.district === selectedDistrict);
 
-  // அந்த மாவட்டத்தில் விளம்பரம் இல்லாவிட்டால் Statewide Fallback காட்டுதல்
   const displayAds = filteredAds.length > 0 ? filteredAds : ads;
 
   const handlePlayAudio = (ad) => {
@@ -95,6 +256,58 @@ export default function LiveDistrictAds() {
     utterance.onerror = () => setPlayingId(null);
     setPlayingId(ad.id);
     window.speechSynthesis.speak(utterance);
+  };
+
+  // 1-கிளிக் HD போஸ்டர் உருவாக்குதல்
+  const handleOpenPosterModal = async (ad) => {
+    setPosterModalAd(ad);
+    setPosterDataUrl('');
+    setGeneratingPoster(true);
+    try {
+      const dataUrl = await generateAdPosterDataUrl(ad);
+      setPosterDataUrl(dataUrl);
+    } catch (err) {
+      console.error('Poster generation error:', err);
+    } finally {
+      setGeneratingPoster(false);
+    }
+  };
+
+  // போஸ்டரை PNG படமாக டவுன்லோடு செய்தல்
+  const handleDownloadPoster = () => {
+    if (!posterDataUrl || !posterModalAd) return;
+    const link = document.createElement('a');
+    link.href = posterDataUrl;
+    link.download = `NammaBoomi360-${(posterModalAd.business_name || 'Ad').replace(/\s+/g, '_')}.png`;
+    link.click();
+  };
+
+  // WhatsApp-ல் படத்துடன் அல்லது உரையுடன் பகிர்தல்
+  const handleSharePosterWhatsApp = async () => {
+    if (!posterModalAd) return;
+    const extra = posterModalAd.extra_details || {};
+    const loc = [posterModalAd.district, posterModalAd.taluk, extra.village].filter(Boolean).join(', ');
+    const shareText = `📢 *${posterModalAd.business_name}*\n📍 இடம்: ${loc || 'தமிழ்நாடு'}\n${posterModalAd.ad_description}\n📞 தொடர்புக்கு: ${posterModalAd.phone_number || ''}\n\n🌐 மேலும் விவரங்களுக்கு: https://nammaboomi360.com`;
+
+    if (typeof navigator !== 'undefined' && navigator.share && posterDataUrl) {
+      try {
+        const res = await fetch(posterDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], 'nammaboomi360-ad.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: posterModalAd.business_name,
+            text: shareText,
+            files: [file],
+          });
+          return;
+        }
+      } catch {
+        // Fallback to WhatsApp link below
+      }
+    }
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
   };
 
   if (loading) return null;
@@ -204,19 +417,28 @@ export default function LiveDistrictAds() {
                   </p>
                 </div>
 
-                {/* ஆடியோ + Call / WhatsApp பட்டன்கள் */}
-                <div className="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                {/* ஆடியோ + போஸ்டர் + Call / WhatsApp பட்டன்கள் */}
+                <div className="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-1.5">
                   <button
                     type="button"
                     onClick={() => handlePlayAudio(ad)}
-                    className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+                    className={`py-2 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition ${
                       isPlaying
                         ? 'bg-red-600 text-white animate-pulse'
                         : 'bg-slate-900 hover:bg-slate-800 text-white'
                     }`}
                   >
                     <Volume2 className="w-3.5 h-3.5" />
-                    {isPlaying ? 'நிறுத்து' : 'ஆடியோ கேள்'}
+                    {isPlaying ? 'நிறுத்து' : 'ஆடியோ'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleOpenPosterModal(ad)}
+                    className="py-2 px-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1 transition"
+                    title="WhatsApp HD போஸ்டர் உருவாக்கிப் பகிர்"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" /> போஸ்டர்
                   </button>
 
                   {ad?.extra_details?.link ? (
@@ -224,11 +446,11 @@ export default function LiveDistrictAds() {
                       href={ad.extra_details.link}
                       className="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
                     >
-                      இப்போதே இணைய →
+                      இணைக →
                     </a>
                   ) : (
                     (callPhone || waPhone) && !ad?.extra_details?.is_starter && (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1">
                         {callPhone && (
                           <a
                             href={`tel:${callPhone}`}
@@ -260,6 +482,59 @@ export default function LiveDistrictAds() {
           })}
         </div>
       </div>
+
+      {/* 1-கிளிக் HD WhatsApp Poster Preview Modal */}
+      {posterModalAd && (
+        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-slate-900 border border-amber-400/50 rounded-3xl max-w-md w-full p-5 text-white shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 className="text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
+                🖼️ WhatsApp HD போஸ்டர் கார்டு
+              </h3>
+              <button
+                type="button"
+                onClick={() => setPosterModalAd(null)}
+                className="p-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="bg-slate-950 rounded-2xl p-2 border border-slate-800 flex items-center justify-center min-h-[280px]">
+              {generatingPoster ? (
+                <p className="text-xs text-amber-300 animate-pulse">✨ HD போஸ்டர் தயாராகிறது...</p>
+              ) : posterDataUrl ? (
+                <img
+                  src={posterDataUrl}
+                  alt="Generated Ad Poster"
+                  className="w-full max-h-[340px] object-contain rounded-xl"
+                />
+              ) : (
+                <p className="text-xs text-red-400">போஸ்டர் உருவாக்க முடியவில்லை.</p>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                disabled={!posterDataUrl}
+                onClick={handleDownloadPoster}
+                className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-1.5"
+              >
+                <Download className="w-4 h-4 text-amber-400" /> டவுன்லோடு (PNG)
+              </button>
+              <button
+                type="button"
+                disabled={!posterDataUrl}
+                onClick={handleSharePosterWhatsApp}
+                className="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5"
+              >
+                <Share2 className="w-4 h-4" /> WhatsApp-ல் பகிர்
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
