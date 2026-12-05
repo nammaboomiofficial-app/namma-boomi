@@ -96,17 +96,17 @@ export default function BusinessMonetizationHub() {
     {
       id: 'pro',
       icon: <Crown className="w-6 h-6 text-emerald-400" />,
-      badge: '30 DAYS FREE TRIAL',
+      badge: 'PRO BUSINESS PACK',
       title: '💳 நம்ம பூமி Pro மெம்பர்ஷிப்',
-      price: '₹0 (முதல் 30 நாட்கள் இலவசம்)',
-      subPrice: '30 நாட்களுக்குப் பிறகு ₹999 / வருடம் (மாதம் ₹83)',
-      desc: 'ஏஜென்ட்கள் & சிறு வணிகர்களுக்கான முழுமையான டிஜிட்டல் பிசினஸ் பேக்கேஜ் — பணம் தேவையில்லை, உடனே தொடங்குங்கள்!',
+      price: '₹999 / வருடம் (மாதம் ₹83)',
+      subPrice: 'அடிப்படைச் சேவைகள் எப்போதும் இலவசம் • விரிவான பிசினஸ் கருவிகள்',
+      desc: 'ஏஜென்ட்கள் & சிறு வணிகர்களுக்கான முழுமையான டிஜிட்டல் பிசினஸ் பேக்கேஜ் — தேவையிருப்பவர்கள் மட்டும் எளிதாகத் தொடங்கலாம்.',
       features: [
-        'முதல் 30 நாட்கள் அனைத்து Pro சேவைகளும் முற்றிலும் இலவசம்',
         'வாட்டர்மார்க் இல்லாத HD போஸ்டர் & Visiting Card',
-        'வரம்பற்ற GST இன்வாய்ஸ், கொட்டேஷன் & Customer Leads'
+        'வரம்பற்ற GST இன்வாய்ஸ், கொட்டேஷன் & Customer Leads',
+        'சிறப்பு வணிகக் காட்சி & முன்னுரிமை ஆதரவு'
       ],
-      cta: '30 நாள் இலவச சலுகையில் இணைக'
+      cta: 'Pro மெம்பர்ஷிப்பில் இணைக'
     },
     {
       id: 'franchise',
@@ -545,7 +545,7 @@ export default function BusinessMonetizationHub() {
     <section className="max-w-7xl mx-auto px-4 py-10 my-6 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 rounded-3xl border border-emerald-800/50 text-white shadow-2xl">
       <div className="text-center max-w-3xl mx-auto mb-8">
         <span className="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold px-3 py-1 rounded-full">
-          <Sparkles className="w-3.5 h-3.5" /> அறிமுகச் சலுகை: முதல் 30 நாட்கள் அனைத்து சேவைகளும் இலவசம்!
+          <Sparkles className="w-3.5 h-3.5" /> அடிப்படைச் சேவைகள் எப்போதும் இலவசம் • விருப்ப விளம்பர & பார்ட்னர் திட்டங்கள்
         </span>
         <h2 className="text-2xl md:text-3xl font-extrabold mt-3 bg-gradient-to-r from-white via-emerald-200 to-amber-300 bg-clip-text text-transparent">
           உங்கள் தொழிலை 38 மாவட்டங்களுக்கும் கொண்டு செல்லுங்கள்
@@ -873,12 +873,12 @@ export default function BusinessMonetizationHub() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">அளவு (நிலம் / கடை / நாட்கள்)</label>
+                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">அளவு (நிலம் / கடை / விவரம்)</label>
                   <input
                     type="text"
                     value={adSize}
                     onChange={(e) => setAdSize(e.target.value)}
-                    placeholder="எ.கா: 1200 sq ft / 2 ஏக்கர் / 30 நாட்கள்"
+                    placeholder="எ.கா: 1200 sq ft / 2 ஏக்கர் / முழு விவரம்"
                     className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
                   />
                 </div>
@@ -889,7 +889,7 @@ export default function BusinessMonetizationHub() {
                     type="text"
                     value={adAmount}
                     onChange={(e) => setAdAmount(e.target.value)}
-                    placeholder="எ.கா: ₹15 லட்சம் / ₹99 / இலவச சோதனை"
+                    placeholder="எ.கா: ₹15 லட்சம் / ₹99 / பேசி முடிவு"
                     className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
                   />
                 </div>
@@ -973,7 +973,7 @@ export default function BusinessMonetizationHub() {
                       checked={adTier === 'basic'}
                       onChange={() => setAdTier('basic')}
                     />
-                    <span>இலவச சோதனை / Basic</span>
+                    <span>அடிப்படைப் பதிவு / Basic</span>
                   </label>
                   <label className="flex items-center gap-1.5 cursor-pointer text-amber-300 font-bold">
                     <input
