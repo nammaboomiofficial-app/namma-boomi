@@ -1,5 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { Download, X, CheckCircle2, ShieldCheck, Sparkles, Gift } from 'lucide-react';
+import { Download, X, CheckCircle2, ShieldCheck, Sparkles, Gift, Bell } from 'lucide-react';
+
+const TN_DISTRICTS = [
+  'செங்கல்பட்டு', 'காஞ்சிபுரம்', 'சென்னை', 'திருவள்ளூர்', 'கோயம்புத்தூர்',
+  'மதுரை', 'திருச்சிராப்பள்ளி', 'சேலம்', 'திருநெல்வேலி', 'திருப்பூர்',
+  'ஈரோடு', 'வேலூர்', 'தூத்துக்குடி', 'திண்டுக்கல்', 'தஞ்சாவூர்',
+  'ராணிப்பேட்டை', 'விருதுநகர்', 'கரூர்', 'நீலகிரி', 'கடலூர்',
+  'விழுப்புரம்', 'கள்ளக்குறிச்சி', 'திருவண்ணாமலை', 'நாமக்கல்',
+  'தர்மபுரி', 'கிருஷ்ணகிரி', 'நாகப்பட்டினம்', 'மயிலாடுதுறை',
+  'திருவாரூர்', 'புதுக்கோட்டை', 'சிவகங்கை', 'ராமநாதபுரம்',
+  'தேனி', 'தென்காசி', 'கன்னியாகுமரி', 'அரியலூர்', 'பெரம்பலூர்', 'திருப்பத்தூர்'
+];
 
 // மேல்/நடுப் பகுதியில் வைக்கக்கூடிய தனி பேனர் காம்போனென்ட்
 // வெப்சைட்டின் மிக மேல் பகுதியில் (Header-க்கு மேலே) ஒட்டியவாறு வரும் Top Announcement Bar
@@ -70,19 +81,29 @@ export function AppInstallBanner() {
     </div>
   );
 }
-      
 
 export default function PwaInstallTracker() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showWelcomeLead, setShowWelcomeLead] = useState(false);
   const [showVipReminder, setShowVipReminder] = useState(false);
   const [installCount, setInstallCount] = useState(128);
-  const [leadData, setLeadData] = useState({ name: '', district: '', whatsapp: '', consent: true });
+  const [leadData, setLeadData] = useState({ name: '', district: 'செங்கல்பட்டு', whatsapp: '', consent: true });
   const [submitted, setSubmitted] = useState(false);
+
+  // மாவட்ட அறிவிப்பு (District Alert) மாநிலங்கள்
+  const [alertDistrict, setAlertDistrict] = useState('செங்கல்பட்டு');
+  const [alertsEnabled, setAlertsEnabled] = useState(false);
+  const [alertStatusMsg, setAlertStatusMsg] = useState('');
 
   useEffect(() => {
     const savedCount = localStorage.getItem('nb360_install_count');
     if (savedCount) setInstallCount(Number(savedCount));
+
+    const savedAlertDistrict = localStorage.getItem('nb360_alert_district');
+    if (savedAlertDistrict) setAlertDistrict(savedAlertDistrict);
+
+    const savedAlertsEnabled = localStorage.getItem('nb360_alerts_enabled') === 'true';
+    if (savedAlertsEnabled) setAlertsEnabled(true);
 
     // ஆப் இன்ஸ்டால் செய்துவிட்டு இன்னும் VIP பதிவு செய்யாதவர்களுக்கு ரிமைண்டர் காட்டுதல்
     const isStandalone =
@@ -122,6 +143,7 @@ export default function PwaInstallTracker() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             event: 'app_installed',
+            district: alertDistrict,
             trial_days: 30,
             trial_start_date: startDate.toISOString(),
             trial_end_date: endDate.toISOString(),
@@ -138,7 +160,7 @@ export default function PwaInstallTracker() {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
-  }, [installCount]);
+  }, [installCount, alertDistrict]);
 
   const handleInstallClick = async () => {
     if (deferredPrompt) {
@@ -150,6 +172,54 @@ export default function PwaInstallTracker() {
     }
   };
 
+  // மாவட்ட அறிவிப்புகளை இயக்குதல்
+  const handleEnableDistrictAlerts = async () => {
+    setAlertStatusMsg('');
+    localStorage.setItem('nb360_alert_district', alertDistrict);
+
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      try {
+        const permission =
+          Notification.permission === 'granted'
+            ? 'granted'
+            : await Notification.requestPermission();
+
+        if (permission === 'granted') {
+          setAlertsEnabled(true);
+          localStorage.setItem('nb360_alerts_enabled', 'true');
+          new Notification(`நம்ம பூமி 360° — ${alertDistrict} மாவட்டம்`, {
+            body: `${alertDistrict} மாவட்டத்தின் புதிய நிலம், மண்டி & சிறப்பு அறிவிப்புகள் இப்போது இயக்கப்பட்டுள்ளன!`,
+          });
+          setAlertStatusMsg(`✅ ${alertDistrict} மாவட்ட அறிவிப்புகள் வெற்றிகரமாக இயக்கப்பட்டுள்ளன!`);
+        } else {
+          setAlertsEnabled(true);
+          localStorage.setItem('nb360_alerts_enabled', 'true');
+          setAlertStatusMsg(`✅ ${alertDistrict} மாவட்டம் சேமிக்கப்பட்டது (பிரவுசர் நோட்டிபிகேஷன் அனுமதி மறுக்கப்பட்டாலும் தளத்தில் அறிவிப்புகள் காட்டப்படும்).`);
+        }
+      } catch {
+        setAlertsEnabled(true);
+        localStorage.setItem('nb360_alerts_enabled', 'true');
+        setAlertStatusMsg(`✅ ${alertDistrict} மாவட்ட அறிவிப்பு விருப்பம் சேமிக்கப்பட்டது!`);
+      }
+    } else {
+      setAlertsEnabled(true);
+      localStorage.setItem('nb360_alerts_enabled', 'true');
+      setAlertStatusMsg(`✅ ${alertDistrict} மாவட்ட அறிவிப்பு விருப்பம் சேமிக்கப்பட்டது!`);
+    }
+
+    try {
+      await fetch('/api/track-install', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: 'district_alert_subscribed',
+          district: alertDistrict,
+          timestamp: new Date().toISOString()
+        })
+      });
+    } catch (err) {}
+  };
+
   const handleLeadSubmit = async (e) => {
     e.preventDefault();
     if (!leadData.consent) return;
@@ -157,6 +227,11 @@ export default function PwaInstallTracker() {
     const startDate = new Date();
     const endDate = new Date();
     endDate.setDate(startDate.getDate() + 30);
+
+    if (leadData.district) {
+      localStorage.setItem('nb360_alert_district', leadData.district);
+      setAlertDistrict(leadData.district);
+    }
 
     try {
       await fetch('/api/track-install', {
@@ -233,14 +308,16 @@ export default function PwaInstallTracker() {
                   className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
                 />
 
-                <input
-                  type="text"
+                <select
                   required
-                  placeholder="உங்கள் மாவட்டம் (எ.கா: காஞ்சிபுரம்)"
                   value={leadData.district}
                   onChange={(e) => setLeadData({ ...leadData, district: e.target.value })}
                   className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
-                />
+                >
+                  {TN_DISTRICTS.map((dist) => (
+                    <option key={dist} value={dist}>{dist} மாவட்டம்</option>
+                  ))}
+                </select>
 
                 <input
                   type="tel"
@@ -285,8 +362,8 @@ export default function PwaInstallTracker() {
         </div>
       )}
 
-      {/* கீழே உள்ள நிரந்தர PWA இன்ஸ்டால் & 30-நாள் இலவச சலுகை கார்டு */}
-      <div className="w-full max-w-5xl mx-auto my-6 px-3">
+      {/* கீழே உள்ள நிரந்தர PWA இன்ஸ்டால், மாவட்ட அறிவிப்பு & 30-நாள் இலவச சலுகை கார்டு */}
+      <div className="w-full max-w-5xl mx-auto my-6 px-3 space-y-3">
         <div className="bg-gradient-to-r from-emerald-950 to-slate-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-2 text-center sm:text-left">
             <div className="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
@@ -309,12 +386,52 @@ export default function PwaInstallTracker() {
             </div>
             <button
               onClick={handleInstallClick}
-              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition"
+              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition cursor-pointer"
             >
               <Download className="w-4 h-4" /> இலவசமாக இன்ஸ்டால் செய்க
             </button>
           </div>
         </div>
+
+        {/* மாவட்ட வாரியான புதிய அறிவிப்புகள் (District Alerts) */}
+        <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+          <div className="space-y-0.5">
+            <p className="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+              <Bell className="w-3.5 h-3.5 text-amber-400" />
+              உங்கள் மாவட்ட புதிய நிலம், மண்டி & விளம்பர அறிவிப்புகள்
+            </p>
+            <p className="text-[11px] text-slate-400">
+              {alertsEnabled
+                ? `இயக்கத்தில் உள்ளது: ${alertDistrict} மாவட்டம்`
+                : 'உங்கள் மாவட்டத்தைத் தேர்ந்தெடுத்து உடனடி அறிவிப்புகளைப் பெறுங்கள்.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={alertDistrict}
+              onChange={(e) => setAlertDistrict(e.target.value)}
+              className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-400"
+            >
+              {TN_DISTRICTS.map((dist) => (
+                <option key={dist} value={dist}>{dist}</option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={handleEnableDistrictAlerts}
+              className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer"
+            >
+              {alertsEnabled ? '✓ அறிவிப்பு புதுப்பி' : '🔔 அறிவிப்பை இயக்கு'}
+            </button>
+          </div>
+        </div>
+
+        {alertStatusMsg && (
+          <div className="bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-semibold px-4 py-2.5 rounded-xl">
+            {alertStatusMsg}
+          </div>
+        )}
       </div>
     </>
   );
