@@ -1,6 +1,14 @@
 import React, { useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 
+const QUICK_CHIPS = [
+  { label: 'நிலம்', query: 'நிலம்' },
+  { label: 'பட்டா / EC', query: 'பட்டா' },
+  { label: 'மண்டி', query: 'மண்டி' },
+  { label: 'கடன் / DPR', query: 'கடன்' },
+  { label: 'போஸ்டர்', query: 'போஸ்டர்' },
+];
+
 export default function TamilVoiceAssistant({ onSelectModule }) {
   const router = useRouter();
   const [isListening, setIsListening] = useState(false);
@@ -10,6 +18,17 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
   const [manualQuery, setManualQuery] = useState('');
   const recognitionRef = useRef(null);
 
+  const speakTamil = (text) => {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ta-IN';
+      utterance.rate = 0.98;
+      window.speechSynthesis.speak(utterance);
+    } catch {}
+  };
+
   const startRecognition = async (langCode = 'ta-IN') => {
     const SpeechRecognition =
       typeof window !== 'undefined' &&
@@ -17,27 +36,25 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
 
     if (!SpeechRecognition) {
       setShowBox(true);
-      setStatusMsg('⚠️ இந்த பிரவுசரில் குரல் வசதி இல்லை. கீழே டைப் செய்து தேடுங்கள்:');
+      setStatusMsg('⚠️ இந்த பிரவுசரில் குரல் வசதி இல்லை. கீழே டைப் செய்து அல்லது பட்டனைத் தொட்டுத் தேடுங்கள்:');
       return;
     }
 
-    // முதலில் பிரவுசரிடம் நேரடியாக Mic Permission பாப்-அப் கேட்கும்
     try {
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         stream.getTracks().forEach((track) => track.stop());
       }
-    } catch (permErr) {
+    } catch {
       setShowBox(true);
       setStatusMsg('🚫 மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டுள்ளது. பிரவுசர் அட்ரஸ் பாரில் Allow கொடுக்கவும்.');
       return;
     }
 
-    // ஏற்கனவே ஓடிக்கொண்டிருந்தால் நிறுத்தவும்
     if (recognitionRef.current) {
       try {
         recognitionRef.current.abort();
-      } catch (e) {}
+      } catch {}
     }
 
     const recognition = new SpeechRecognition();
@@ -62,10 +79,9 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
       if (event.error === 'not-allowed') {
         setStatusMsg('🚫 மைக்ரோஃபோன் அனுமதி (Mic Permission) மறுக்கப்பட்டுள்ளது. பிரவுசர் அட்ரஸ் பாரில் Allow கொடுக்கவும்.');
       } else if (event.error === 'language-not-supported' && langCode === 'ta-IN') {
-        // தமிழ் சப்போர்ட் இல்லையென்றால் தானாக en-IN முயற்சி செய்யும்
         startRecognition('en-IN');
       } else if (event.error === 'no-speech') {
-        setStatusMsg('🔇 குரல் எதுவும் கேட்கவில்லை. மைக் அருகில் மீண்டும் பேசவும் அல்லது கீழே டைப் செய்யவும்.');
+        setStatusMsg('🔇 குரல் எதுவும் கேட்கவில்லை. மீண்டும் பேசவும் அல்லது கீழே டைப் செய்யவும்.');
       } else {
         setStatusMsg(`⚠️ பிழை (${event.error}): கீழே டைப் செய்தும் தேடலாம்.`);
       }
@@ -77,7 +93,7 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
 
     try {
       recognition.start();
-    } catch (err) {
+    } catch {
       setIsListening(false);
       setStatusMsg('⚠️ மைக் தொடங்க முடியவில்லை. மீண்டும் அழுத்தவும்.');
     }
@@ -92,20 +108,25 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
     startRecognition('ta-IN');
   };
 
-  const routeByTamilSpeech = (text) => {
-    // 1. தனிப் பக்கங்கள் (Pages)
+  const routeByTamilSpeech = (rawText) => {
+    const text = (rawText || '').toLowerCase();
+
     if (text.includes('மண்டி') || text.includes('மொத்த') || text.includes('காய்கறி') || text.includes('wholesale') || text.includes('mandi')) {
-      setStatusMsg('✅ A-Z மொத்த மண்டி & B2B பிரிவிற்குச் செல்கிறது...');
+      const msg = '✅ A-Z மொத்த மண்டி & B2B பிரிவிற்குச் செல்கிறது...';
+      setStatusMsg(msg);
+      speakTamil('தமிழ்நாடு மொத்த மண்டி பிரிவு திறக்கப்படுகிறது.');
       router.push('/wholesale');
       return;
     }
+
     if (text.includes('dpr') || text.includes('திட்ட அறிக்கை') || text.includes('msme') || text.includes('மானியம்')) {
-      setStatusMsg('✅ MSME வங்கி திட்ட அறிக்கை ஸ்டுடியோ திறக்கிறது...');
+      const msg = '✅ MSME வங்கி திட்ட அறிக்கை ஸ்டுடியோ திறக்கிறது...';
+      setStatusMsg(msg);
+      speakTamil('வங்கி திட்ட அறிக்கை ஸ்டுடியோ திறக்கப்படுகிறது.');
       router.push('/msme-project');
       return;
     }
 
-    // 2. முகப்புப் பக்க மாடல்கள் (Modules)
     let targetModule = null;
     let moduleLabel = '';
 
@@ -140,10 +161,11 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
 
     if (targetModule && onSelectModule) {
       setStatusMsg(`✅ "${moduleLabel}" திறக்கப்படுகிறது...`);
+      speakTamil(`${moduleLabel} திறக்கப்படுகிறது.`);
       onSelectModule(targetModule);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      setStatusMsg(`🗣️ தேடல்: "${text}" — கீழே உள்ள பிரிவுகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.`);
+      setStatusMsg(`🗣️ தேடல்: "${text}" — கீழே உள்ள விரைவுச் சொற்களையோ பிரிவுகளையோ தேர்ந்தெடுக்கவும்.`);
     }
   };
 
@@ -158,7 +180,7 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
   return (
     <div className="fixed bottom-52 sm:bottom-40 right-4 sm:right-6 z-50 flex flex-col items-end gap-2">
       {showBox && (
-        <div className="w-72 bg-slate-900/95 border border-purple-500/50 text-white p-3.5 rounded-2xl shadow-2xl text-xs space-y-2 backdrop-blur-md">
+        <div className="w-72 sm:w-80 bg-slate-900/95 border border-purple-500/50 text-white p-3.5 rounded-2xl shadow-2xl text-xs space-y-2.5 backdrop-blur-md">
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold text-purple-300">🎙️ தமிழ் குரல் உதவியாளர்</span>
             <button
@@ -170,16 +192,37 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
                 if (isListening && recognitionRef.current) {
                   recognitionRef.current.stop();
                 }
+                if (typeof window !== 'undefined' && window.speechSynthesis) {
+                  window.speechSynthesis.cancel();
+                }
               }}
               className="text-slate-400 hover:text-white font-bold cursor-pointer px-1"
             >
               ✕
             </button>
           </div>
+
           {transcript && (
             <p className="text-amber-300 font-semibold">"{transcript}"</p>
           )}
           <p className="text-slate-200 leading-snug">{statusMsg}</p>
+
+          {/* விரைவுச் சொல் சில்லுகள் */}
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
+            {QUICK_CHIPS.map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={() => {
+                  setTranscript(chip.query);
+                  routeByTamilSpeech(chip.query);
+                }}
+                className="bg-slate-800 hover:bg-purple-600/30 border border-slate-700 hover:border-purple-400 text-[10px] font-bold text-purple-200 px-2 py-1 rounded-lg transition cursor-pointer"
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
 
           {/* மைக் வேலை செய்யாத போன்களிலும் டைப் செய்து தேடும் வசதி */}
           <form onSubmit={handleManualSubmit} className="flex gap-1.5 pt-1">
