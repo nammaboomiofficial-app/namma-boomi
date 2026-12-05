@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Volume2, Phone, MessageCircle, MapPin, Megaphone,
   Sparkles, Tag, Maximize2, Image as ImageIcon, Download, Share2, X
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
-// டேட்டாபேஸில் விளம்பரங்கள் இல்லாவிட்டாலும் ஆப் காலியாகத் தெரியாமல் காக்கும் மாதிரி விளம்பரங்கள்
 const FALLBACK_STARTER_ADS = [
   {
     id: 'starter-1',
@@ -29,14 +28,12 @@ const FALLBACK_STARTER_ADS = [
   }
 ];
 
-// HTML5 Canvas மூலம் 1080x1080 HD WhatsApp Poster உருவாக்கும் உதவிச் செயலி
 const generateAdPosterDataUrl = async (ad) => {
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1080;
   const ctx = canvas.getContext('2d');
 
-  // 1. பின்னணி (Premium Dark Emerald & Slate Gradient)
   const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1080);
   bgGrad.addColorStop(0, '#022c22');
   bgGrad.addColorStop(0.5, '#0f172a');
@@ -44,12 +41,10 @@ const generateAdPosterDataUrl = async (ad) => {
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, 1080, 1080);
 
-  // 2. தங்க நிற பார்டர்
   ctx.strokeStyle = '#fbbf24';
   ctx.lineWidth = 10;
   ctx.strokeRect(28, 28, 1024, 1024);
 
-  // 3. மேல் பிராண்டிங் பட்டை
   ctx.fillStyle = '#fbbf24';
   ctx.fillRect(28, 28, 1024, 96);
 
@@ -67,14 +62,12 @@ const generateAdPosterDataUrl = async (ad) => {
   ].filter(Boolean);
   const locationText = `📍 ${locationParts.join(' • ') || 'தமிழ்நாடு'}`;
 
-  // 4. இடம் பேட்ஜ்
   ctx.fillStyle = '#10b981';
   ctx.font = 'bold 30px sans-serif';
   ctx.fillText(locationText.slice(0, 52), 540, 180);
 
   let currentY = 225;
 
-  // 5. கடை / நிலப் புகைப்படம் இருந்தால் இணைத்தல்
   const photoUrl = extra.photo_url || ad.banner_image_url;
   if (photoUrl) {
     try {
@@ -110,14 +103,12 @@ const generateAdPosterDataUrl = async (ad) => {
     currentY += 35;
   }
 
-  // 6. கடை / நிறுவனத்தின் பெயர்
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 46px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText((ad.business_name || '').slice(0, 34), 540, currentY);
   currentY += 52;
 
-  // 7. அளவு & விலை பேட்ஜ்
   const sizeLabel = extra.size_info || extra.ad_size;
   const amountLabel = extra.amount_info || extra.amount;
   const badgeLine = [
@@ -132,7 +123,6 @@ const generateAdPosterDataUrl = async (ad) => {
     currentY += 54;
   }
 
-  // 8. விளம்பர விவரம் (Word Wrap)
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '28px sans-serif';
   const rawDesc = (ad.ad_description || '')
@@ -160,7 +150,6 @@ const generateAdPosterDataUrl = async (ad) => {
     currentY += 42;
   }
 
-  // 9. கீழ் தொடர்பு எண் & வெப்சைட் பட்டை
   ctx.fillStyle = '#065f46';
   ctx.beginPath();
   ctx.roundRect(70, 895, 940, 125, 24);
@@ -190,10 +179,11 @@ export default function LiveDistrictAds() {
   const [loading, setLoading] = useState(true);
   const [playingId, setPlayingId] = useState(null);
 
-  // போஸ்டர் மாடல் மாநிலங்கள்
   const [posterModalAd, setPosterModalAd] = useState(null);
   const [posterDataUrl, setPosterDataUrl] = useState('');
   const [generatingPoster, setGeneratingPoster] = useState(false);
+
+  const audioPlayerRef = useRef(null);
 
   useEffect(() => {
     const fetchApprovedAds = async () => {
@@ -215,7 +205,7 @@ export default function LiveDistrictAds() {
         } else {
           setAds(FALLBACK_STARTER_ADS);
         }
-      } catch (err) {
+      } catch {
         setAds(FALLBACK_STARTER_ADS);
       } finally {
         setLoading(false);
@@ -223,7 +213,29 @@ export default function LiveDistrictAds() {
     };
 
     fetchApprovedAds();
+
+    return () => {
+      if (audioPlayerRef.current) {
+        audioPlayerRef.current.pause();
+        audioPlayerRef.current = null;
+      }
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    };
   }, []);
+
+  const stopAllAudio = () => {
+    if (audioPlayerRef.current) {
+      audioPlayerRef.current.pause();
+      audioPlayerRef.current.currentTime = 0;
+      audioPlayerRef.current = null;
+    }
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    setPlayingId(null);
+  };
 
   const districts = ['அனைத்தும்', ...Array.from(new Set(ads.map((a) => a.district).filter(Boolean)))];
 
@@ -235,15 +247,38 @@ export default function LiveDistrictAds() {
   const displayAds = filteredAds.length > 0 ? filteredAds : ads;
 
   const handlePlayAudio = (ad) => {
-    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    if (typeof window === 'undefined') return;
+
     if (playingId === ad.id) {
-      window.speechSynthesis.cancel();
-      setPlayingId(null);
+      stopAllAudio();
       return;
     }
 
-    window.speechSynthesis.cancel();
+    stopAllAudio();
+
     const extra = ad.extra_details || {};
+    const voiceUrl = extra.voice_url;
+
+    if (voiceUrl) {
+      const player = new Audio(voiceUrl);
+      audioPlayerRef.current = player;
+      player.onended = () => {
+        setPlayingId(null);
+        audioPlayerRef.current = null;
+      };
+      player.onerror = () => {
+        setPlayingId(null);
+        audioPlayerRef.current = null;
+      };
+      setPlayingId(ad.id);
+      player.play().catch(() => {
+        setPlayingId(null);
+      });
+      return;
+    }
+
+    if (!window.speechSynthesis) return;
+
     const locationText = [ad.district, ad.taluk, extra.village].filter(Boolean).join(', ');
     const cleanDesc = (ad.ad_description || '').replace(/\n+/g, '. ');
 
@@ -258,7 +293,6 @@ export default function LiveDistrictAds() {
     window.speechSynthesis.speak(utterance);
   };
 
-  // 1-கிளிக் HD போஸ்டர் உருவாக்குதல்
   const handleOpenPosterModal = async (ad) => {
     setPosterModalAd(ad);
     setPosterDataUrl('');
@@ -273,7 +307,6 @@ export default function LiveDistrictAds() {
     }
   };
 
-  // போஸ்டரை PNG படமாக டவுன்லோடு செய்தல்
   const handleDownloadPoster = () => {
     if (!posterDataUrl || !posterModalAd) return;
     const link = document.createElement('a');
@@ -282,7 +315,6 @@ export default function LiveDistrictAds() {
     link.click();
   };
 
-  // WhatsApp-ல் படத்துடன் அல்லது உரையுடன் பகிர்தல்
   const handleSharePosterWhatsApp = async () => {
     if (!posterModalAd) return;
     const extra = posterModalAd.extra_details || {};
@@ -302,9 +334,7 @@ export default function LiveDistrictAds() {
           });
           return;
         }
-      } catch {
-        // Fallback to WhatsApp link below
-      }
+      } catch {}
     }
 
     window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
@@ -315,7 +345,6 @@ export default function LiveDistrictAds() {
   return (
     <section className="max-w-7xl mx-auto px-4 my-6">
       <div className="bg-white border border-slate-200 rounded-3xl p-4 md:p-6 shadow-sm">
-        {/* தலைப்பு & மாவட்டத் தேர்வு */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
           <div>
             <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
@@ -344,11 +373,11 @@ export default function LiveDistrictAds() {
           </div>
         </div>
 
-        {/* விளம்பர கார்டுகள் */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {displayAds.map((ad) => {
             const extra = ad.extra_details || {};
             const photoUrl = extra.photo_url || ad.banner_image_url;
+            const hasOriginalVoice = Boolean(extra.voice_url);
             const isPlaying = playingId === ad.id;
             const callPhone = (ad.phone_number || '').replace(/\D/g, '');
             const waPhone = (ad.whatsapp_number || extra.whatsapp_number || ad.phone_number || '').replace(/\D/g, '');
@@ -383,14 +412,20 @@ export default function LiveDistrictAds() {
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-md">
                       <MapPin className="w-3 h-3 shrink-0" /> {locationParts.join(' • ') || 'தமிழ்நாடு'}
                     </span>
-                    {ad.ad_tier === 'featured' && (
-                      <span className="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full shrink-0">
-                        ★ சிறப்பம்சம்
-                      </span>
-                    )}
+                    <div className="flex items-center gap-1">
+                      {hasOriginalVoice && (
+                        <span className="text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">
+                          🎙️ அசல் குரல்
+                        </span>
+                      )}
+                      {ad.ad_tier === 'featured' && (
+                        <span className="text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full shrink-0">
+                          ★ சிறப்பம்சம்
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  {/* அளவு & விலை / கட்டணம் பேட்ஜ்கள் */}
                   {(sizeLabel || amountLabel || extra.ad_category) && (
                     <div className="flex items-center gap-1.5 flex-wrap mb-2">
                       {extra.ad_category && (
@@ -417,7 +452,6 @@ export default function LiveDistrictAds() {
                   </p>
                 </div>
 
-                {/* ஆடியோ + போஸ்டர் + Call / WhatsApp பட்டன்கள் */}
                 <div className="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-1.5">
                   <button
                     type="button"
@@ -483,7 +517,6 @@ export default function LiveDistrictAds() {
         </div>
       </div>
 
-      {/* 1-கிளிக் HD WhatsApp Poster Preview Modal */}
       {posterModalAd && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-amber-400/50 rounded-3xl max-w-md w-full p-5 text-white shadow-2xl space-y-4">

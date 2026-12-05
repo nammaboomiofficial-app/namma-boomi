@@ -7,6 +7,8 @@ import { getWhatsAppUrl } from '../config';
 import { supabase } from '../lib/supabase';
 import DISTRICT_TALUKS from '../data/tnTaluksData.json';
 
+const VOICE_BUCKET = 'voice-ads';
+
 const generateUniqueAdId = () => {
   const randomCode = Math.random().toString(36).substring(2, 8).toUpperCase();
   return `NB360-AD-${randomCode}`;
@@ -33,7 +35,9 @@ export default function BusinessMonetizationHub() {
   const [showVoiceStudio, setShowVoiceStudio] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [isPolishingAI, setIsPolishingAI] = useState(false);
+  const [isUploadingVoice, setIsUploadingVoice] = useState(false);
   const [recordedAudioUrl, setRecordedAudioUrl] = useState('');
+  const [voiceAudioUrl, setVoiceAudioUrl] = useState('');
   const [voiceStatusMsg, setVoiceStatusMsg] = useState('');
 
   // 1. பெயர் | 2. போன் & வாட்ஸாப்ப்
@@ -84,7 +88,7 @@ export default function BusinessMonetizationHub() {
       desc: 'உங்கள் கடை அல்லது நில விற்பனையைத் தமிழில் பேசியே AI குரல் & பேனராக மாற்றி உங்கள் மாவட்ட மக்களிடம் கொண்டு சேருங்கள்.',
       features: [
         'பூஜ்ஜியத் தட்டச்சு: தமிழில் பேசினாலே AI விளம்பர வசனம் தயார்',
-        'கடைப் புகைப்படம் + தனிப்பட்ட Ad ID & நேரடி WhatsApp / Call பட்டன்',
+        'கடைப் புகைப்படம் + அசல் குரல் சேமிப்பு + தனிப்பட்ட Ad ID',
         '38 மாவட்ட வாரியான இலக்கு விளம்பரம் (அட்மின் ஒப்புதலுடன்)'
       ],
       cta: '🎙️ பேசியே விளம்பரம் உருவாக்கு'
@@ -141,7 +145,6 @@ export default function BusinessMonetizationHub() {
     }
   };
 
-  // சுத்தமான வரி வரியான தமிழ் விளம்பர வடிவமைப்பு
   const buildNeatTamilAd = (cleanOfferBody = '', overrides = {}) => {
     const finalName = (overrides.shopName ?? shopName).trim() || 'சிறப்பு அறிவிப்பு';
     const finalDist = (overrides.district ?? adDistrict).trim();
@@ -181,10 +184,49 @@ export default function BusinessMonetizationHub() {
     ].filter(Boolean).join('\n');
   };
 
+  // அசல் ஆடியோ கோப்பை Supabase Storage-ல் சேமித்தல்
+  const uploadOriginalVoiceToSupabase = async (audioBlob, mimeType) => {
+    if (!audioBlob || audioBlob.size === 0) return '';
+    setIsUploadingVoice(true);
+    try {
+      const ext = mimeType.includes('mp4') ? 'm4a' : 'webm';
+      const fileName = `ads/${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from(VOICE_BUCKET)
+        .upload(fileName, audioBlob, {
+          contentType: mimeType || 'audio/webm',
+          upsert: false
+        });
+
+      if (uploadError) {
+        console.warn('Voice storage upload warning:', uploadError.message);
+        return '';
+      }
+
+      const { data: urlData } = supabase.storage
+        .from(VOICE_BUCKET)
+        .getPublicUrl(fileName);
+
+      const publicUrl = urlData?.publicUrl || '';
+      if (publicUrl) {
+        setVoiceAudioUrl(publicUrl);
+      }
+      return publicUrl;
+    } catch (err) {
+      console.warn('Voice upload exception:', err);
+      return '';
+    } finally {
+      setIsUploadingVoice(false);
+    }
+  };
+
   // நேரடி ஆடியோவை Gemini AI-க்கு அனுப்பித் துல்லியமாகப் பிரித்தெடுத்தல்
   const processAudioWithGemini = async (audioBlob, mimeType) => {
     setIsPolishingAI(true);
-    setVoiceStatusMsg('✨ Gemini AI உங்கள் தமிழ்க் குரலைத் துல்லியமாகப் புரிந்துகொண்டு நிரப்புகிறது...');
+    setVoiceStatusMsg('✨ உங்கள் அசல் குரலைச் சேமித்து, Gemini AI மூலம் துல்லியமாகப் பிரித்தெடுக்கிறது...');
+
+    const uploadedUrl = await uploadOriginalVoiceToSupabase(audioBlob, mimeType);
 
     try {
       const base64Audio = await new Promise((resolve, reject) => {
@@ -277,11 +319,15 @@ export default function BusinessMonetizationHub() {
         });
 
         setOfferText(formattedAd);
-        setVoiceStatusMsg('✅ உங்கள் தமிழ்ப் பேச்சு துல்லியமாகப் பிரித்தெடுக்கப்பட்டு நிரப்பப்பட்டது!');
+        setVoiceStatusMsg(
+          uploadedUrl
+            ? '✅ அசல் குரல் சேமிக்கப்பட்டது & விவரங்கள் துல்லியமாக நிரப்பப்பட்டன!'
+            : '✅ உங்கள் தமிழ்ப் பேச்சு துல்லியமாகப் பிரித்தெடுக்கப்பட்டு நிரப்பப்பட்டது!'
+        );
       } else {
         setVoiceStatusMsg(`⚠️ AI தகவல்: ${data?.error || 'கீழே உள்ள கட்டங்களில் விவரங்களை நிரப்பவும்'}`);
       }
-    } catch (err) {
+    } catch {
       setVoiceStatusMsg('⚠️ இணைய இணைப்புச் சிக்கல். கீழே உள்ள கட்டங்களில் நேரடியாகத் திருத்தலாம்.');
     } finally {
       setIsPolishingAI(false);
@@ -327,13 +373,12 @@ export default function BusinessMonetizationHub() {
       mediaRecorderRef.current = mediaRecorder;
       mediaRecorder.start();
       setIsRecording(true);
-      setVoiceStatusMsg('🔴 பேசுங்கள்... உங்கள் குரல் தெளிவாகப் பதிவாகிறது. முடிந்ததும் சிவப்பு பட்டனை அழுத்தவும்.');
+      setVoiceStatusMsg('🔴 பேசுங்கள்... உங்கள் அசல் குரல் தெளிவாகப் பதிவாகிறது. முடிந்ததும் சிவப்பு பட்டனை அழுத்தவும்.');
     } catch (err) {
       alert('மைக் அனுமதி (Microphone Permission) வழங்கவும்: ' + err.message);
     }
   };
 
-  // கடைசியாகப் பேசிய வரியை மட்டும் நீக்குதல்
   const handleDeleteLastSegment = () => {
     const current = offerText.trim();
     if (!current) return;
@@ -345,7 +390,6 @@ export default function BusinessMonetizationHub() {
     }
   };
 
-  // முழு விளம்பர வசனத்தையும் அழித்துப் புதிதாகத் தொடங்குதல்
   const handleClearOfferText = () => {
     if (isRecording) {
       mediaRecorderRef.current?.stop();
@@ -353,10 +397,10 @@ export default function BusinessMonetizationHub() {
     }
     setOfferText('');
     setRecordedAudioUrl('');
+    setVoiceAudioUrl('');
     setVoiceStatusMsg('');
   };
 
-  // எழுதிய உரையை மட்டும் AI மூலம் சுத்தப்படுத்தல்
   const handlePolishTypedText = async () => {
     if (!offerText.trim()) return;
     setIsPolishingAI(true);
@@ -369,14 +413,13 @@ export default function BusinessMonetizationHub() {
       const data = await res.json();
       const bodyToFormat = (data && !data.fallback && data.cleanedOffer) ? data.cleanedOffer : offerText;
       setOfferText(buildNeatTamilAd(bodyToFormat));
-    } catch (err) {
+    } catch {
       setOfferText(buildNeatTamilAd(offerText));
     } finally {
       setIsPolishingAI(false);
     }
   };
 
-  // கடைப் புகைப்படம் அப்லோடு
   const handlePhotoUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -399,17 +442,22 @@ export default function BusinessMonetizationHub() {
     reader.readAsDataURL(file);
   };
 
-  // குரலில் கேட்டுப் பார் (TTS Preview)
   const handlePreviewVoice = () => {
-    if (typeof window === 'undefined' || !window.speechSynthesis || !offerText.trim()) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(offerText.replace(/[📢📍🏷️📐💰✨📞]/g, ''));
-    utterance.lang = 'ta-IN';
-    utterance.rate = 0.95;
-    window.speechSynthesis.speak(utterance);
+    if (typeof window === 'undefined' || !offerText.trim()) return;
+    if (voiceAudioUrl || recordedAudioUrl) {
+      const audioPlayer = new Audio(voiceAudioUrl || recordedAudioUrl);
+      audioPlayer.play().catch(() => {});
+      return;
+    }
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(offerText.replace(/[📢📍🏷️📐💰✨📞]/g, ''));
+      utterance.lang = 'ta-IN';
+      utterance.rate = 0.95;
+      window.speechSynthesis.speak(utterance);
+    }
   };
 
-  // விளம்பரத்தை Supabase ஆய்வுக்கு அனுப்புதல்
   const handleSubmitVoiceAd = async (e) => {
     e.preventDefault();
     if (!shopName.trim() || !adPhone.trim() || !adDistrict.trim() || !offerText.trim()) {
@@ -447,6 +495,7 @@ export default function BusinessMonetizationHub() {
             amount_info: adAmount.trim() || null,
             whatsapp_number: finalWhatsapp,
             photo_url: shopPhoto || null,
+            voice_url: voiceAudioUrl || null,
             submitted_by_partner: cleanPartnerCode || null,
             commission_month1: '75%',
             commission_recurring: '50%',
@@ -462,10 +511,12 @@ export default function BusinessMonetizationHub() {
           adId: newAdId,
           partnerId: cleanPartnerCode || 'நேரடி வாடிக்கையாளர்',
           title: shopName.trim(),
+          voiceSaved: Boolean(voiceAudioUrl),
           location: [adVillage.trim(), adTaluk.trim(), adDistrict.trim(), adPincode.trim()].filter(Boolean).join(', ')
         });
         setOfferText('');
         setRecordedAudioUrl('');
+        setVoiceAudioUrl('');
         setVoiceStatusMsg('');
         setShopName('');
         setAdVillage('');
@@ -492,7 +543,6 @@ export default function BusinessMonetizationHub() {
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-10 my-6 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 rounded-3xl border border-emerald-800/50 text-white shadow-2xl">
-      {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-8">
         <span className="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold px-3 py-1 rounded-full">
           <Sparkles className="w-3.5 h-3.5" /> அறிமுகச் சலுகை: முதல் 30 நாட்கள் அனைத்து சேவைகளும் இலவசம்!
@@ -505,7 +555,6 @@ export default function BusinessMonetizationHub() {
         </p>
       </div>
 
-      {/* 3 Core Revenue Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
         {plans.map((plan) => {
           const isSelected = selectedPlan === plan.id;
@@ -578,7 +627,6 @@ export default function BusinessMonetizationHub() {
         })}
       </div>
 
-      {/* Ordered Ad Registration & Gemini Audio Voice Studio */}
       {showVoiceStudio && (
         <div className="mb-8 bg-slate-900/95 border-2 border-amber-400/70 rounded-2xl p-5 md:p-6 shadow-2xl space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-3">
@@ -587,7 +635,7 @@ export default function BusinessMonetizationHub() {
                 🎙️ நம்ம பூமி விளம்பரப் பதிவு & Gemini AI Voice Studio
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed mt-0.5">
-                மைக் பட்டனை அழுத்தித் தமிழில் பேசி முடித்ததும் நிறுத்துங்கள் — Gemini AI துல்லியமாகப் பிரித்தெடுத்து கீழே உள்ள கட்டங்களில் நிரப்பிவிடும்!
+                மைக் பட்டனை அழுத்தித் தமிழில் பேசி முடித்ததும் நிறுத்துங்கள் — உங்கள் அசல் குரல் சேமிக்கப்படுவதுடன் Gemini AI துல்லியமாக விவரங்களையும் நிரப்பிவிடும்!
               </p>
             </div>
             <button
@@ -599,7 +647,6 @@ export default function BusinessMonetizationHub() {
             </button>
           </div>
 
-          {/* 2-படி எளிய பட்டன்கள்: போட்டோ + நேரடி ஆடியோ பதிவு */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-slate-700/70 rounded-2xl p-4 text-center space-y-2.5">
               <input
@@ -642,7 +689,7 @@ export default function BusinessMonetizationHub() {
             <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-emerald-700/40 rounded-2xl p-4 text-center space-y-2.5">
               <button
                 type="button"
-                disabled={isPolishingAI}
+                disabled={isPolishingAI || isUploadingVoice}
                 onClick={toggleAudioRecording}
                 className={`w-16 h-16 rounded-full flex items-center justify-center shadow-xl transition transform active:scale-95 disabled:opacity-50 ${
                   isRecording
@@ -655,6 +702,8 @@ export default function BusinessMonetizationHub() {
               <p className="text-xs sm:text-sm font-bold text-white leading-snug">
                 {isRecording
                   ? '🔴 பேசுங்கள்... முடிந்ததும் சிவப்பு பட்டனை அழுத்தவும்'
+                  : isUploadingVoice
+                  ? '☁️ அசல் குரல் Storage-ல் சேமிக்கப்படுகிறது...'
                   : isPolishingAI
                   ? '✨ Gemini AI உங்கள் குரலை எழுத்தாக மாற்றுகிறது...'
                   : offerText.trim()
@@ -669,14 +718,20 @@ export default function BusinessMonetizationHub() {
                   {voiceStatusMsg}
                 </p>
               )}
-              {recordedAudioUrl && (
-                <audio controls src={recordedAudioUrl} className="h-8 w-full max-w-xs mt-1" />
+              {(voiceAudioUrl || recordedAudioUrl) && (
+                <div className="w-full max-w-xs space-y-1">
+                  <audio controls src={voiceAudioUrl || recordedAudioUrl} className="h-8 w-full" />
+                  {voiceAudioUrl && (
+                    <p className="text-[10px] text-emerald-400 font-semibold">
+                      ☁️ அசல் குரல் Cloud Storage-ல் சேமிக்கப்பட்டது
+                    </p>
+                  )}
+                </div>
               )}
             </div>
           </div>
 
           <form onSubmit={handleSubmitVoiceAd} className="space-y-5">
-            {/* தொகுதி 1: பெயர் & தொடர்பு எண்கள் */}
             <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
               <p className="text-xs font-extrabold text-amber-300">1. அடிப்படை & தொடர்பு விவரங்கள்</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -735,7 +790,6 @@ export default function BusinessMonetizationHub() {
               </div>
             </div>
 
-            {/* தொகுதி 2: மாவட்டம், தாலுகா, ஊர், Pincode */}
             <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
               <p className="text-xs font-extrabold text-amber-300">2. இடம் & முகவரி விவரங்கள் (வரிசைப்படி)</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -802,7 +856,6 @@ export default function BusinessMonetizationHub() {
               </div>
             </div>
 
-            {/* தொகுதி 3: விளம்பரம் பிரிவு, அளவு, பணம் */}
             <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
               <p className="text-xs font-extrabold text-amber-300">3. விளம்பரம் பிரிவு, அளவு & பணம் விவரங்கள்</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -843,7 +896,6 @@ export default function BusinessMonetizationHub() {
               </div>
             </div>
 
-            {/* தொகுதி 4: சலுகை / விளக்கம் & டெலீட் / தொடர்ந்து பேசும் பட்டன்கள் */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <label className="text-xs font-bold text-amber-300">
@@ -939,7 +991,7 @@ export default function BusinessMonetizationHub() {
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                disabled={submittingAd}
+                disabled={submittingAd || isUploadingVoice}
                 className="bg-gradient-to-r from-amber-400 to-emerald-400 hover:opacity-95 disabled:opacity-50 text-slate-950 font-extrabold px-6 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg"
               >
                 <Send className="w-4 h-4" />
@@ -959,15 +1011,14 @@ export default function BusinessMonetizationHub() {
               {adSuccessInfo.location && (
                 <p className="text-slate-300 text-[11px]">📍 இடம்: {adSuccessInfo.location}</p>
               )}
-              <p className="text-slate-400 text-[11px]">
-                நிர்வாகி ஒப்புதல் அளித்தவுடன் உங்கள் மாவட்ட மக்களின் மொபைலில் நேரலையாகும்.
+              <p className="text-emerald-300 text-[11px]">
+                {adSuccessInfo.voiceSaved ? '🎙️ அசல் குரல் பதிவு Cloud Storage-ல் பாதுகாப்பாகச் சேமிக்கப்பட்டது.' : 'நிர்வாகி ஒப்புதல் அளித்தவுடன் உங்கள் மாவட்ட மக்களின் மொபைலில் நேரலையாகும்.'}
               </p>
             </div>
           )}
         </div>
       )}
 
-      {/* Quick Lead / Registration Bar */}
       <form
         onSubmit={handleApplyWhatsApp}
         className="bg-slate-900/90 border border-emerald-700/50 rounded-2xl p-4 md:p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
@@ -1012,7 +1063,6 @@ export default function BusinessMonetizationHub() {
         </button>
       </form>
 
-      {/* Bottom Trust & Commission Strip */}
       <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
         <span className="flex items-center gap-1">
           <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> தாலுகா பார்ட்னர்களுக்கு முதல் மாதம் 75% • 2-ம் மாதம் முதல் 50% கமிஷன்
