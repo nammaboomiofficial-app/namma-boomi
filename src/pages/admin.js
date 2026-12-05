@@ -97,7 +97,7 @@ export default function AdminDashboard() {
                   href="/admin-leads"
                   className="text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 shadow-md"
                 >
-                  <span>📱 App VIP பயனர்கள் (30 நாள் Free)</span>
+                  <span>👥 பதிவு செய்த பயனர்கள் (Free Basic)</span>
                 </Link>
                 <button
                   onClick={() => setIsBulkModalOpen(true)}

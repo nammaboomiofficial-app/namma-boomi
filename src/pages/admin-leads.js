@@ -86,34 +86,23 @@ export default function AdminLeadsDashboard() {
   };
 
   const getTrialStatus = (user) => {
-    let endDateObj = null;
     if (user.trial_end_date) {
-      endDateObj = new Date(user.trial_end_date);
-    } else if (user.timestamp) {
-      endDateObj = new Date(user.timestamp);
-      endDateObj.setDate(endDateObj.getDate() + 30);
-    }
-
-    if (!endDateObj || isNaN(endDateObj.getTime())) {
-      return { label: '30 நாள் Free', endText: '-', isActive: true };
-    }
-
-    const now = new Date();
-    const diffMs = endDateObj - now;
-    const daysLeft = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-
-    if (daysLeft > 0) {
       return {
-        label: `${daysLeft} நாட்கள் மீதம்`,
-        endText: formatShortDate(endDateObj.toISOString()),
-        isActive: true,
+        label: 'இலவச அடிப்படைப் பயனர்',
+        endText: formatShortDate(user.trial_end_date),
+        isActive: true
       };
     }
-    return {
-      label: 'சலுகை முடிந்தது',
-      endText: formatShortDate(endDateObj.toISOString()),
-      isActive: false,
-    };
+
+    if (user.timestamp) {
+      return {
+        label: 'இலவச அடிப்படைப் பயனர்',
+        endText: formatShortDate(user.timestamp),
+        isActive: true
+      };
+    }
+
+    return { label: 'இலவசப் பதிவு', endText: '-', isActive: true };
   };
 
   const q = searchQuery.toLowerCase().trim();

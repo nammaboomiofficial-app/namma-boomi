@@ -10,11 +10,11 @@ const FALLBACK_STARTER_ADS = [
     id: 'starter-1',
     district: 'செங்கல்பட்டு',
     taluk: 'திருக்கழுக்குன்றம்',
-    business_name: 'நம்ம பூமி 360° — 30 நாள் இலவச விளம்பரம்',
+    business_name: 'நம்ம பூமி 360° — எளிய தமிழ் வாய்ஸ் விளம்பரம்',
     ad_description: 'உங்கள் கடை, ரியல் எஸ்டேட் அல்லது விவசாயப் பொருட்களைத் தமிழில் பேசியே 1 நிமிடத்தில் விளம்பரம் செய்யுங்கள்!\nமுதல் 30 நாட்கள் முற்றிலும் இலவசம்.',
     phone_number: '9840000000',
     ad_tier: 'featured',
-    extra_details: { is_starter: true, amount_info: '₹0 (30 நாட்கள் இலவசம்)' }
+    extra_details: { is_starter: true, amount_info: 'அடிப்படை வசதி & எளிய தொடக்கம்' }
   },
   {
     id: 'starter-2',
