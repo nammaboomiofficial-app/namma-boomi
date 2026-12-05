@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Download, X, CheckCircle2, ShieldCheck, Sparkles, Gift, Bell } from 'lucide-react';
+import { Download, X, CheckCircle2, ShieldCheck, Sparkles, Bell } from 'lucide-react';
 
 const TN_DISTRICTS = [
   'செங்கல்பட்டு', 'காஞ்சிபுரம்', 'சென்னை', 'திருவள்ளூர்', 'கோயம்புத்தூர்',
@@ -12,8 +12,7 @@ const TN_DISTRICTS = [
   'தேனி', 'தென்காசி', 'கன்னியாகுமரி', 'அரியலூர்', 'பெரம்பலூர்', 'திருப்பத்தூர்'
 ];
 
-// மேல்/நடுப் பகுதியில் வைக்கக்கூடிய தனி பேனர் காம்போனென்ட்
-// வெப்சைட்டின் மிக மேல் பகுதியில் (Header-க்கு மேலே) ஒட்டியவாறு வரும் Top Announcement Bar
+// வெப்சைட்டின் மிக மேல் பகுதியில் ஒட்டியவாறு வரும் Top Announcement Bar
 export function AppInstallBanner() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showBanner, setShowBanner] = useState(true);
@@ -52,10 +51,10 @@ export function AppInstallBanner() {
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-left overflow-hidden">
           <span className="bg-amber-500 text-slate-950 text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded shrink-0">
-            FREE 30 DAYS
+            FREE APP
           </span>
           <p className="text-[11px] sm:text-xs font-medium text-amber-200 truncate">
-            📱 <strong className="text-white">நம்ம பூமி 360° App</strong> — 30 நாட்கள் இலவசம் • 2 நொடியில் இன்ஸ்டால்!
+            📱 <strong className="text-white">நம்ம பூமி 360° App</strong> — ஆப் இன்ஸ்டால் & அடிப்படைச் சேவைகள் இலவசம் • 2 நொடியில் இன்ஸ்டால்!
           </p>
         </div>
 
@@ -85,7 +84,7 @@ export function AppInstallBanner() {
 export default function PwaInstallTracker() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showWelcomeLead, setShowWelcomeLead] = useState(false);
-  const [showVipReminder, setShowVipReminder] = useState(false);
+  const [showAlertReminder, setShowAlertReminder] = useState(false);
   const [installCount, setInstallCount] = useState(128);
   const [leadData, setLeadData] = useState({ name: '', district: 'செங்கல்பட்டு', whatsapp: '', consent: true });
   const [submitted, setSubmitted] = useState(false);
@@ -105,14 +104,14 @@ export default function PwaInstallTracker() {
     const savedAlertsEnabled = localStorage.getItem('nb360_alerts_enabled') === 'true';
     if (savedAlertsEnabled) setAlertsEnabled(true);
 
-    // ஆப் இன்ஸ்டால் செய்துவிட்டு இன்னும் VIP பதிவு செய்யாதவர்களுக்கு ரிமைண்டர் காட்டுதல்
+    // ஆப் இன்ஸ்டால் செய்துவிட்டு இன்னும் தொடர்பு விவரம் பதிவு செய்யாதவர்களுக்கு ரிமைண்டர் காட்டுதல்
     const isStandalone =
       window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     const isInstalledFlag = localStorage.getItem('nb360_installed') === 'true';
-    const isVipRegistered = localStorage.getItem('nb360_vip_registered') === 'true';
+    const isRegistered = localStorage.getItem('nb360_vip_registered') === 'true';
 
-    if ((isStandalone || isInstalledFlag) && !isVipRegistered) {
-      setShowVipReminder(true);
+    if ((isStandalone || isInstalledFlag) && !isRegistered) {
+      setShowAlertReminder(true);
     }
 
     const handleBeforeInstall = (e) => {
@@ -127,14 +126,10 @@ export default function PwaInstallTracker() {
       localStorage.setItem('nb360_install_count', String(newCount));
       localStorage.setItem('nb360_installed', 'true');
 
-      const startDate = new Date();
-      const endDate = new Date();
-      endDate.setDate(startDate.getDate() + 30);
-      localStorage.setItem('nb360_trial_end', endDate.toISOString());
-
+      const now = new Date();
       setShowWelcomeLead(true);
       if (localStorage.getItem('nb360_vip_registered') !== 'true') {
-        setShowVipReminder(true);
+        setShowAlertReminder(true);
       }
 
       try {
@@ -144,10 +139,8 @@ export default function PwaInstallTracker() {
           body: JSON.stringify({
             event: 'app_installed',
             district: alertDistrict,
-            trial_days: 30,
-            trial_start_date: startDate.toISOString(),
-            trial_end_date: endDate.toISOString(),
-            timestamp: startDate.toISOString()
+            plan_type: 'free_basic',
+            timestamp: now.toISOString()
           })
         });
       } catch (err) {}
@@ -188,7 +181,7 @@ export default function PwaInstallTracker() {
           setAlertsEnabled(true);
           localStorage.setItem('nb360_alerts_enabled', 'true');
           new Notification(`நம்ம பூமி 360° — ${alertDistrict} மாவட்டம்`, {
-            body: `${alertDistrict} மாவட்டத்தின் புதிய நிலம், மண்டி & சிறப்பு அறிவிப்புகள் இப்போது இயக்கப்பட்டுள்ளன!`,
+            body: `${alertDistrict} மாவட்டத்தின் புதிய நிலம், மண்டி & உள்ளூர் அறிவிப்புகள் இப்போது இயக்கப்பட்டுள்ளன!`,
           });
           setAlertStatusMsg(`✅ ${alertDistrict} மாவட்ட அறிவிப்புகள் வெற்றிகரமாக இயக்கப்பட்டுள்ளன!`);
         } else {
@@ -224,9 +217,7 @@ export default function PwaInstallTracker() {
     e.preventDefault();
     if (!leadData.consent) return;
 
-    const startDate = new Date();
-    const endDate = new Date();
-    endDate.setDate(startDate.getDate() + 30);
+    const now = new Date();
 
     if (leadData.district) {
       localStorage.setItem('nb360_alert_district', leadData.district);
@@ -240,16 +231,14 @@ export default function PwaInstallTracker() {
         body: JSON.stringify({
           event: 'vip_user_registered',
           ...leadData,
-          trial_days: 30,
-          trial_start_date: startDate.toISOString(),
-          trial_end_date: endDate.toISOString(),
-          timestamp: startDate.toISOString()
+          plan_type: 'free_basic',
+          timestamp: now.toISOString()
         })
       });
     } catch (err) {}
 
     localStorage.setItem('nb360_vip_registered', 'true');
-    setShowVipReminder(false);
+    setShowAlertReminder(false);
     setSubmitted(true);
     setTimeout(() => {
       setShowWelcomeLead(false);
@@ -260,19 +249,19 @@ export default function PwaInstallTracker() {
   return (
     <>
       {/* ஆப் இன்ஸ்டால் செய்து நம்பர் கொடுக்காதவர்களுக்கு இடது கீழ் மூலையில் தோன்றும் ஸ்மார்ட் ரிமைண்டர் */}
-      {showVipReminder && !showWelcomeLead && (
+      {showAlertReminder && !showWelcomeLead && (
         <div className="fixed bottom-4 left-4 z-40">
           <button
             onClick={() => setShowWelcomeLead(true)}
             className="bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-2.5 rounded-full shadow-2xl border border-amber-200 flex items-center gap-1.5 animate-bounce cursor-pointer"
           >
-            <Gift className="w-4 h-4 text-emerald-950 shrink-0" />
-            <span>30-நாள் VIP சலுகை பெறுக</span>
+            <Bell className="w-4 h-4 text-emerald-950 shrink-0" />
+            <span>உள்ளூர் அறிவிப்புகள் பெறுக</span>
           </button>
         </div>
       )}
 
-      {/* ஆப் இன்ஸ்டால் செய்தவுடன் தோன்றும் DPDP சட்டப்பூர்வ VIP வரவேற்புப் படிவம் */}
+      {/* ஆப் இன்ஸ்டால் செய்தவுடன் தோன்றும் DPDP சட்டப்பூர்வ உள்ளூர் அறிவிப்பு வரவேற்புப் படிவம் */}
       {showWelcomeLead && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-emerald-500/40 rounded-2xl max-w-md w-full p-5 text-white shadow-2xl relative">
@@ -286,17 +275,17 @@ export default function PwaInstallTracker() {
             {submitted ? (
               <div className="text-center py-6 space-y-2">
                 <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
-                <h3 className="text-lg font-bold text-emerald-300">வாழ்த்துக்கள்! 30-நாள் இலவச சலுகை தொடங்கியது 🎉</h3>
-                <p className="text-xs text-slate-300">இன்று முதல் 30 நாட்களுக்கு அனைத்து சேவைகளையும் கட்டணமின்றிப் பயன்படுத்தலாம்.</p>
+                <h3 className="text-lg font-bold text-emerald-300">நன்றி! உங்கள் உள்ளூர் பதிவு முடிந்தது 🎉</h3>
+                <p className="text-xs text-slate-300">ஆப் இன்ஸ்டால் மற்றும் அடிப்படைச் சேவைகள் எப்போதும் இலவசம். உங்கள் மாவட்டத் தகவல்களை எளிதாகப் பெறலாம்.</p>
               </div>
             ) : (
               <form onSubmit={handleLeadSubmit} className="space-y-3">
                 <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold">
-                  <ShieldCheck className="w-4 h-4" /> நம்ம பூமி 360° — 30 நாட்கள் இலவச VIP சலுகை
+                  <ShieldCheck className="w-4 h-4" /> நம்ம பூமி 360° — இலவச உள்ளூர் அறிவிப்புகள்
                 </div>
                 <h3 className="text-base font-bold text-white">ஆப் இன்ஸ்டால் செய்ததற்கு நன்றி! 🎉</h3>
                 <p className="text-xs text-slate-300">
-                  உங்கள் <strong className="text-amber-300">30-நாள் இலவச சலுகையை (All Services Free)</strong> உறுதிப்படுத்தவும், உள்ளூர் நிலம் & தொழில் அறிவிப்புகளைப் பெறவும் பதிவு செய்யவும்:
+                  ஆப் பயன்பாடு மற்றும் அடிப்படைச் சேவைகள் <strong className="text-amber-300">எப்போதும் இலவசம்</strong>. உங்கள் மாவட்டத்தின் புதிய நிலம் & உள்ளூர் அறிவிப்புகளைப் பெறப் பதிவு செய்யவும்:
                 </p>
 
                 <input
@@ -337,7 +326,7 @@ export default function PwaInstallTracker() {
                     className="mt-0.5 accent-emerald-500"
                   />
                   <span>
-                    நம்ம பூமி 360° சேவை அறிவிப்புகள் மற்றும் 30-நாள் இலவச சலுகை விவரங்களை எனது WhatsApp எண்ணிற்கு அனுப்பச் சம்மதிக்கிறேன்.
+                    நம்ம பூமி 360° மாவட்டச் செய்திகள் மற்றும் சேவை அறிவிப்புகளை எனது WhatsApp எண்ணிற்கு அனுப்பச் சம்மதிக்கிறேன்.
                   </span>
                 </label>
 
@@ -346,7 +335,7 @@ export default function PwaInstallTracker() {
                     type="submit"
                     className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2.5 rounded-xl transition"
                   >
-                    30 நாள் Free சலுகையைப் பெறுக
+                    இலவச அறிவிப்புகளைப் பெறுக
                   </button>
                   <button
                     type="button"
@@ -362,18 +351,18 @@ export default function PwaInstallTracker() {
         </div>
       )}
 
-      {/* கீழே உள்ள நிரந்தர PWA இன்ஸ்டால், மாவட்ட அறிவிப்பு & 30-நாள் இலவச சலுகை கார்டு */}
+      {/* கீழே உள்ள நிரந்தர PWA இன்ஸ்டால் & மாவட்ட அறிவிப்பு கார்டு */}
       <div className="w-full max-w-5xl mx-auto my-6 px-3 space-y-3">
         <div className="bg-gradient-to-r from-emerald-950 to-slate-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-2 text-center sm:text-left">
             <div className="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-              <Sparkles className="w-3.5 h-3.5" /> அறிமுகச் சலுகை: முதல் 30 நாட்கள் அனைத்து சேவைகளும் இலவசம்!
+              <Sparkles className="w-3.5 h-3.5" /> ஆப் இன்ஸ்டால் & அடிப்படைச் சேவைகள் எப்போதும் இலவசம்!
             </div>
             <h4 className="text-sm sm:text-base font-bold text-white">
               📲 நம்ம பூமி 360° ஆப் — Play Store போக வேண்டாம்!
             </h4>
             <div className="flex flex-wrap justify-center sm:justify-start gap-2 text-[11px] text-emerald-200 font-medium pt-0.5">
-              <span className="bg-slate-900/80 border border-emerald-500/30 px-2 py-0.5 rounded-md">✅ பணம் தேவை இல்லை</span>
+              <span className="bg-slate-900/80 border border-emerald-500/30 px-2 py-0.5 rounded-md">✅ முற்றிலும் இலவசம்</span>
               <span className="bg-slate-900/80 border border-emerald-500/30 px-2 py-0.5 rounded-md">⚡ 2 நொடியில் இன்ஸ்டால்</span>
               <span className="bg-slate-900/80 border border-emerald-500/30 px-2 py-0.5 rounded-md">🪶 மெமரி மிகக் கம்மி</span>
             </div>
