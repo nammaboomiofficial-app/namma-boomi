@@ -14,8 +14,6 @@ import {
 
 import LandGovtServices from '../components/LandGovtServices';
 import LandCalculator from '../components/LandCalculator';
-import SellLandModal from '../components/SellLandModal';
-import BuyerRequirementModal from '../components/BuyerRequirementModal';
 import contactConfig from '../data/contactConfig';
 import TamilHeritageModule from '../components/TamilHeritageModule';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
@@ -29,24 +27,29 @@ import BusinessModule from '../components/BusinessModule';
 import AgriModule from '../components/AgriModule';
 import InsuranceModule from '../components/InsuranceModule';
 import WholesaleModule from '../components/WholesaleModule';
-import InstantInvoiceStudio from '../components/InstantInvoiceStudio';
 import DailyLiveTicker from '../components/DailyLiveTicker';
-import BusinessMonetizationHub from '../components/BusinessMonetizationHub';
-import PwaInstallTracker, { AppInstallBanner } from '../components/PwaInstallTracker';
 import SpiritualModule from '../components/SpiritualModule';
 import AstrologyModule from '../components/AstrologyModule';
 import TourismModule from '../components/TourismModule';
-import MediaPromoStudio from '../components/MediaPromoStudio';
-import TamilVoiceAssistant from '../components/TamilVoiceAssistant';
 import landsData from '../data/landsData.json';
-import ModuleAdsSection from '@/components/ModuleAdsSection';
-import PostAdModal from '@/components/PostAdModal';
-import HeroOrbitBanner from '../components/HeroOrbitBanner';
-import SuperAppHubGrid from '../components/SuperAppHubGrid';
-import LiveDistrictAds from '../components/LiveDistrictAds';
-import AiStudioHub from '../components/AiStudioHub';
+import ModuleAdsSection from '../components/ModuleAdsSection';
+import PostAdModal from '../components/PostAdModal';
 import HomeTabbedHub from '../components/HomeTabbedHub';
 import FooterTrustHub from '../components/FooterTrustHub';
+
+// கனமான காம்போனென்ட்கள் மட்டும் தேவைப்படும்போது லோட் ஆகும்
+const BusinessMonetizationHub = dynamic(() => import('../components/BusinessMonetizationHub'), { ssr: false, loading: () => null });
+const PwaInstallTracker = dynamic(() => import('../components/PwaInstallTracker'), { ssr: false, loading: () => null });
+const AppInstallBanner = dynamic(
+  () => import('../components/PwaInstallTracker').then((mod) => mod.AppInstallBanner),
+  { ssr: false, loading: () => null }
+);
+const MediaPromoStudio = dynamic(() => import('../components/MediaPromoStudio'), { ssr: false, loading: () => null });
+const TamilVoiceAssistant = dynamic(() => import('../components/TamilVoiceAssistant'), { ssr: false, loading: () => null });
+const HeroOrbitBanner = dynamic(() => import('../components/HeroOrbitBanner'), { ssr: false, loading: () => null });
+const SuperAppHubGrid = dynamic(() => import('../components/SuperAppHubGrid'), { ssr: false, loading: () => null });
+const LiveDistrictAds = dynamic(() => import('../components/LiveDistrictAds'), { ssr: false, loading: () => null });
+const AiStudioHub = dynamic(() => import('../components/AiStudioHub'), { ssr: false, loading: () => null });
 export default function Home() {
   // கடன் விண்ணப்பத்திற்கான வாட்ஸ்அப் இணைப்பு
   const handleLoanApply = (loanTitle) => {
