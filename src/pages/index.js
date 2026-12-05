@@ -50,6 +50,8 @@ const HeroOrbitBanner = dynamic(() => import('../components/HeroOrbitBanner'), {
 const SuperAppHubGrid = dynamic(() => import('../components/SuperAppHubGrid'), { ssr: false, loading: () => null });
 const LiveDistrictAds = dynamic(() => import('../components/LiveDistrictAds'), { ssr: false, loading: () => null });
 const AiStudioHub = dynamic(() => import('../components/AiStudioHub'), { ssr: false, loading: () => null });
+const SellLandModal = dynamic(() => import('../components/SellLandModal'), { ssr: false, loading: () => null });
+const BuyerRequirementModal = dynamic(() => import('../components/BuyerRequirementModal'), { ssr: false, loading: () => null });
 export default function Home() {
   // கடன் விண்ணப்பத்திற்கான வாட்ஸ்அப் இணைப்பு
   const handleLoanApply = (loanTitle) => {
