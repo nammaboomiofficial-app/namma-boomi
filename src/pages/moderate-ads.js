@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
+import Link from 'next/link';
 import { supabase } from '../lib/supabase';
 import DISTRICT_TALUKS from '../data/tnTaluksData.json';
 
@@ -35,6 +36,7 @@ export default function ModerateAds() {
   const [activeAdminTab, setActiveAdminTab] = useState('ads');
 
   const [ads, setAds] = useState([]);
+  const [approvedAds, setApprovedAds] = useState([]);
   const [loading, setLoading] = useState(false);
   const [processingId, setProcessingId] = useState(null);
 
@@ -85,7 +87,7 @@ export default function ModerateAds() {
 
   useEffect(() => {
     if (adminUser) {
-      fetchPendingAds();
+      fetchAllAds();
       fetchPartners();
     }
   }, [adminUser]);
@@ -132,20 +134,21 @@ export default function ModerateAds() {
     setAuthMessage('');
   };
 
-  const fetchPendingAds = async () => {
+  const fetchAllAds = async () => {
     setLoading(true);
     try {
       const { data, error } = await supabase
         .from('module_advertisements')
         .select('*')
-        .eq('status', 'pending')
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .limit(100);
 
       if (!error && data) {
-        setAds(data);
+        setAds(data.filter((item) => item.status === 'pending'));
+        setApprovedAds(data.filter((item) => item.status === 'approved'));
       }
     } catch (err) {
-      console.error('Pending விளம்பரங்கள் பெறுவதில் பிழை:', err);
+      console.error('விளம்பரங்கள் பெறுவதில் பிழை:', err);
     } finally {
       setLoading(false);
     }
@@ -276,6 +279,8 @@ export default function ModerateAds() {
       if (!window.confirm('வங்கிக் கணக்கில் கட்டணம் பெறப்பட்டதை உறுதி செய்து Featured விளம்பரமாக வெளியிடவா?')) return;
     } else if (action === 'reject_payment') {
       if (!window.confirm('கட்டணத்தை நிராகரித்து இதை இலவச (Basic) விளம்பரமாக மாற்றவா?')) return;
+    } else if (action === 'unpublish') {
+      if (!window.confirm('இந்த விளம்பரத்தை நேரலையிலிருந்து நிறுத்தவா?')) return;
     }
 
     setProcessingId(ad_id);
@@ -285,7 +290,11 @@ export default function ModerateAds() {
         updateFields = { status: 'approved' };
       } else if (action === 'reject_payment') {
         updateFields = { ad_tier: 'basic', status: 'approved' };
-      } else if (action === 'reject') {
+      } else if (action === 'make_featured') {
+        updateFields = { ad_tier: 'featured' };
+      } else if (action === 'make_basic') {
+        updateFields = { ad_tier: 'basic' };
+      } else if (action === 'reject' || action === 'unpublish') {
         updateFields = { status: 'rejected' };
       }
 
@@ -295,7 +304,7 @@ export default function ModerateAds() {
         .eq('id', ad_id);
 
       if (!error) {
-        setAds((prev) => prev.filter((item) => item.id !== ad_id));
+        fetchAllAds();
 
         if (action === 'approve_payment' && (ad.whatsapp_number || ad.phone_number)) {
           const rawPhone = (ad.whatsapp_number || ad.phone_number).replace(/\D/g, '');
@@ -402,25 +411,34 @@ export default function ModerateAds() {
     );
   }
 
+  const featuredLiveCount = approvedAds.filter((a) => a.ad_tier === 'featured').length;
+
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 p-4 md:p-8 font-sans">
       <Head>
-        <title>நிர்வாகி மையம் | நம்ம பூமி 360°</title>
+        <title>ஒற்றைச் சாளர நிர்வாகி மையம் | நம்ம பூமி 360°</title>
       </Head>
 
-      <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-4 mb-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Top Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-4 mb-5">
           <div>
             <h1 className="text-xl md:text-2xl font-bold text-emerald-400">
-              🛡️ நம்ம பூமி 360° — நிர்வாகி கட்டுப்பாட்டு மையம்
+              🛡️ நம்ம பூமி 360° — ஒற்றைச் சாளர நிர்வாகி மையம்
             </h1>
             <p className="text-xs text-slate-400 mt-1">
               உள்நுழைந்துள்ளவர்: <strong className="text-emerald-300">{adminUser.email}</strong>
             </p>
           </div>
-          <div className="flex items-center gap-2 self-start sm:self-center">
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <Link
+              href="/"
+              className="text-xs bg-slate-800 border border-slate-600 hover:border-amber-400 px-3 py-1.5 rounded-lg text-amber-300 font-bold transition"
+            >
+              🌐 முகப்புப் பக்கம்
+            </Link>
             <button
-              onClick={() => { fetchPendingAds(); fetchPartners(); }}
+              onClick={() => { fetchAllAds(); fetchPartners(); }}
               className="text-xs bg-slate-800 border border-slate-600 hover:border-emerald-500 px-3 py-1.5 rounded-lg text-slate-200 transition"
             >
               🔄 புதுப்பி
@@ -434,6 +452,55 @@ export default function ModerateAds() {
           </div>
         </div>
 
+        {/* Unified Admin Quick Switcher Bar */}
+        <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 mb-5 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-bold text-slate-400 px-2">
+            ⚡ ஒருங்கிணைந்த நிர்வாகப் பக்கங்கள்:
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-extrabold bg-emerald-600 text-white px-3 py-1.5 rounded-xl">
+              📢 விளம்பர & பார்ட்னர் மையம் (தற்போது)
+            </span>
+            <Link
+              href="/admin"
+              className="text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 px-3 py-1.5 rounded-xl transition"
+            >
+              🏛️ பொது நிர்வாகம் (/admin) →
+            </Link>
+            <Link
+              href="/admin-leads"
+              className="text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-xl transition"
+            >
+              📩 விண்ணப்பங்கள் & லீட்ஸ் (/admin-leads) →
+            </Link>
+          </div>
+        </div>
+
+        {/* 4 Summary Metrics */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <div className="bg-slate-800/90 border border-amber-500/40 rounded-2xl p-4">
+            <p className="text-[11px] text-amber-300 font-semibold">ஆய்வுக்குக் காத்திருப்பவை</p>
+            <p className="text-2xl font-black text-white mt-1">{ads.length}</p>
+            <p className="text-[10px] text-slate-400 mt-1">உடனடி ஒப்புதல் தேவை</p>
+          </div>
+          <div className="bg-slate-800/90 border border-emerald-500/40 rounded-2xl p-4">
+            <p className="text-[11px] text-emerald-300 font-semibold">நேரலை விளம்பரங்கள் (Live)</p>
+            <p className="text-2xl font-black text-emerald-400 mt-1">{approvedAds.length}</p>
+            <p className="text-[10px] text-slate-400 mt-1">★ Featured: {featuredLiveCount}</p>
+          </div>
+          <div className="bg-slate-800/90 border border-sky-500/40 rounded-2xl p-4">
+            <p className="text-[11px] text-sky-300 font-semibold">தாலுகா பார்ட்னர்கள்</p>
+            <p className="text-2xl font-black text-white mt-1">{partners.length}</p>
+            <p className="text-[10px] text-slate-400 mt-1">38 மாவட்ட நெட்வொர்க்</p>
+          </div>
+          <div className="bg-slate-800/90 border border-purple-500/40 rounded-2xl p-4">
+            <p className="text-[11px] text-purple-300 font-semibold">Featured மதிப்பு</p>
+            <p className="text-2xl font-black text-amber-300 mt-1">₹{featuredLiveCount * 99}</p>
+            <p className="text-[10px] text-slate-400 mt-1">மாதாந்திர விளம்பர மதிப்பு</p>
+          </div>
+        </div>
+
+        {/* Navigation Tabs */}
         <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
           <button
             onClick={() => setActiveAdminTab('ads')}
@@ -443,7 +510,17 @@ export default function ModerateAds() {
                 : 'bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500'
             }`}
           >
-            📋 விளம்பர ஆய்வு ({ads.length})
+            ⏳ விளம்பர ஆய்வு ({ads.length})
+          </button>
+          <button
+            onClick={() => setActiveAdminTab('live-ads')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+              activeAdminTab === 'live-ads'
+                ? 'bg-sky-600 text-white shadow'
+                : 'bg-slate-800 text-sky-300 border border-sky-500/30 hover:bg-slate-700'
+            }`}
+          >
+            ✅ நேரலை விளம்பரங்கள் ({approvedAds.length})
           </button>
           <button
             onClick={() => setActiveAdminTab('partners')}
@@ -457,6 +534,7 @@ export default function ModerateAds() {
           </button>
         </div>
 
+        {/* Tab 1: Pending Ads */}
         {activeAdminTab === 'ads' && (
           <>
             {loading ? (
@@ -608,6 +686,83 @@ export default function ModerateAds() {
           </>
         )}
 
+        {/* Tab 2: Live Approved Ads Management */}
+        {activeAdminTab === 'live-ads' && (
+          <div className="grid grid-cols-1 gap-3">
+            {approvedAds.length === 0 ? (
+              <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-8 text-center text-xs text-slate-400">
+                தற்போது நேரலை விளம்பரங்கள் ஏதுமில்லை.
+              </div>
+            ) : (
+              approvedAds.map((ad) => {
+                const isFeatured = ad.ad_tier === 'featured';
+                const extra = ad.extra_details || {};
+                return (
+                  <div
+                    key={ad.id}
+                    className="bg-slate-800 border border-slate-700 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded">
+                          ✅ LIVE
+                        </span>
+                        {isFeatured ? (
+                          <span className="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">
+                            ★ FEATURED
+                          </span>
+                        ) : (
+                          <span className="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">
+                            Basic
+                          </span>
+                        )}
+                        <span className="text-[11px] text-slate-300">
+                          📍 {ad.district} {ad.taluk ? `• ${ad.taluk}` : ''}
+                        </span>
+                        {extra.submitted_by_partner && (
+                          <span className="text-[10px] font-mono text-amber-300 bg-slate-900 px-2 py-0.5 rounded">
+                            🤝 {extra.submitted_by_partner}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-sm font-bold text-white">{ad.business_name} — {ad.ad_title}</h3>
+                      <p className="text-xs text-slate-400">📞 {ad.phone_number}</p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      {!isFeatured ? (
+                        <button
+                          disabled={processingId === ad.id}
+                          onClick={() => handleAction(ad, 'make_featured')}
+                          className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg"
+                        >
+                          ★ Featured ஆக்கு
+                        </button>
+                      ) : (
+                        <button
+                          disabled={processingId === ad.id}
+                          onClick={() => handleAction(ad, 'make_basic')}
+                          className="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold text-xs px-3 py-1.5 rounded-lg"
+                        >
+                          Basic ஆக்கு
+                        </button>
+                      )}
+                      <button
+                        disabled={processingId === ad.id}
+                        onClick={() => handleAction(ad, 'unpublish')}
+                        className="bg-red-600/80 hover:bg-red-600 text-white font-semibold text-xs px-3 py-1.5 rounded-lg"
+                      >
+                        🛑 நிறுத்து
+                      </button>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        )}
+
+        {/* Tab 3: Taluk Partners */}
         {activeAdminTab === 'partners' && (
           <div className="space-y-6">
             <form onSubmit={handleCreatePartner} className="bg-slate-800 border border-amber-500/30 rounded-2xl p-5 md:p-6 space-y-4">
