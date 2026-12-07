@@ -2636,7 +2636,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
       />
 
       {/* மொபைல் பாட்டம் நேவிகேஷன் பார் - Full Width Fix */}
-<div className="fixed bottom-0 inset-x-0 w-full z-50 md:hidden bg-[#080e1a]/95 backdrop-blur-md border-t border-slate-800/80 shadow-2xl">
+<div className="fixed bottom-0 inset-x-0 w-full z-50 md:hidden pb-[env(safe-area-inset-bottom)] bg-[#080e1a]/95 backdrop-blur-md border-t border-slate-800/80 shadow-2xl">
         <div className="flex items-center justify-around w-full max-w-md mx-auto px-2">
           {/* 1. நிலங்கள் */}
           <button
@@ -2707,7 +2707,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
 )}
       {/* ₹499 லீகல் ஆடிட் முன்பதிவு பிரிவு */}
 {(currentModule === 'land' || currentModule === 'patta') && <LegalAuditPromo />}
-<div className="fixed bottom-20 md:bottom-6 right-4 z-40">
+<div className="fixed bottom-24 md:bottom-6 right-4 z-40">
         <FloatingWhatsApp />
       </div>
       {/* <TamilVoiceAssistant onSelectModule={(mod) => setCurrentModule(mod)} /> */}
