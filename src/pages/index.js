@@ -346,19 +346,7 @@ window.open(url, '_blank');
               position: 'relative',
               flexShrink: 0
             }}>
-              {/* தமிழ் மரபு: நெற்கதிர் + கோபுரக் கலச வடிவம் */}
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* கோபுரக் கலச உச்சி */}
-                <path d="M12 2L13.5 5.5H10.5L12 2Z" fill="#fbbf24" />
-                <circle cx="12" cy="7" r="1.5" fill="#f59e0b" />
-                {/* தமிழரின் உழவு - நெற்கதிர் வளைவுகள் */}
-                <path d="M12 8.5C12 14.5 7.5 17 5 17.5C7 16 8 13.5 8 10C9.5 11.5 11 11.5 12 8.5Z" fill="#34d399" />
-                <path d="M12 8.5C12 14.5 16.5 17 19 17.5C17 16 16 13.5 16 10C14.5 11.5 13 11.5 12 8.5Z" fill="#fbbf24" />
-                {/* பூமி ஆதார பீடம் */}
-                <path d="M6 20C9 18.8 15 18.8 18 20C15 21.2 9 21.2 6 20Z" fill="#d97706" />
-                <path d="M12 9V20" stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </div>
+              <img src="/logo-360.jpg" alt="நம்ம பூமி 360 Logo" className="w-11 h-11 rounded-xl object-cover shadow-md border border-amber-400/40" /></div>
             <div>
               <div className="flex items-center gap-2">
                 <h1
