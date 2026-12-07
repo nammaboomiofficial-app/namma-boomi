@@ -709,7 +709,6 @@ window.open(url, '_blank');
                   <span className="text-2xl">🤝</span> நம்ம பூமி வணிகக் கூட்டமைப்பு (Partner with Us)
                 </h3>
                 <p className="text-xs md:text-sm text-slate-300 max-w-xl">
-                  விவசாய உற்பத்தியாளர்கள், நில உரிமையாளர்கள், சுற்றுலா வாகன ஓட்டுநர்கள் மற்றும் உள்ளூர் சேவை வழங்குநர்கள் நேரடியாக மக்களுடன் இணைய கைகோருங்கள்!
                 </p>
               </div>
               <button
