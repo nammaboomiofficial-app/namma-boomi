@@ -401,10 +401,10 @@ export default function ModuleAdsSection({
       ) : ads.length === 0 ? (
         <div className="bg-slate-800/40 border border-slate-700/60 rounded-xl p-6 text-center my-4">
           <span className="text-3xl block mb-2">📢</span>
-          <p className="text-slate-300 text-xs font-medium">
+          <p className="text-slate-800 text-xs font-bold">
             இப்பிரிவில் தற்போது விளம்பரங்கள் ஏதுமில்லை.
           </p>
-          <p className="text-[11px] text-slate-400 mt-1">
+          <p className="text-xs text-slate-700 font-medium mt-1">
             உங்கள் வணிக விளம்பரத்தை முதல் நபராக உடனே பதிவிடுங்கள்!
           </p>
         </div>
