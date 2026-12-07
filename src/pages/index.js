@@ -820,7 +820,7 @@ window.open(url, '_blank');
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
                   <span>🌐</span> நம்ம பூமி நிலச் சந்தை & சரிபார்ப்பு மையம்
                 </h2>
-                <p className="text-xs text-slate-700 font-medium mt-0.5">நேரடி உரிமையாளர் தொடர்பு • விசிட் பாஸ் • வாட்ஸ்அப் பகிர்வு • லைவ் மேப்</p>
+                <p className="text-xs text-slate-700 font-medium mt-0.5"> • விசிட் பாஸ் • வாட்ஸ்அப் பகிர்வு • லைவ் மேப்</p>
                 <div className="mt-2">
                   <button
                     type="button"
@@ -2335,7 +2335,7 @@ window.open(url, '_blank');
                   </div>
                 </div>
 
-                {/* நேரடி உரிமையாளர் தொடர்பு அட்டை */}
+                {/*  அட்டை */}
                 {selectedLandDetail.ownerName && (
                   <div className="bg-slate-900 border border-emerald-500/40 rounded-xl p-2.5 mt-3 space-y-2">
                     <div className="flex items-center justify-between">
@@ -2606,7 +2606,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
             </div>
 
             <p className="text-[10px] text-center text-slate-400 mt-2">
-              🔒 100% பாதுகாப்பானது • நேரடி உரிமையாளர் தொடர்பு
+              🔒 100% பாதுகாப்பானது • 
             </p>
 
           </div>

@@ -138,7 +138,6 @@ const ALL_DISTRICT_NAMES = Object.keys(DISTRICT_TALUKS);
 export default function ModuleAdsSection({ 
   selectedDistrict: propDistrict, 
   moduleKey = 'all', 
-  title = "உள்ளூர் வர்த்தக விளம்பரங்கள்",
   onPostAdClick 
 }) {
   const [ads, setAds] = useState([]);
@@ -228,7 +227,6 @@ export default function ModuleAdsSection({
         const apiAds = (result && result.success && Array.isArray(result.data)) ? result.data : [];
         setAds([...filteredLocal, ...apiAds]);
       } catch (err) {
-        console.warn('விளம்பரங்கள் API தற்காலிகமாக இல்லை, உள்ளூர் விளம்பரங்கள் காட்டப்படுகின்றன.');
         setAds(filteredLocal);
       } finally {
         setLoading(false);
