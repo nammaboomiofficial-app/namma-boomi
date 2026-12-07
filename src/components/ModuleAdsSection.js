@@ -298,11 +298,11 @@ export default function ModuleAdsSection({
                 setCurrentDistrict(newDist);
                 setSelectedTaluk('அனைத்தும்');
               }}
-              className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
+              className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-900 font-semibold text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
             >
               <option value="அனைத்தும்">அனைத்து மாவட்டங்கள் (All 38)</option>
               {ALL_DISTRICT_NAMES.map((dist, idx) => (
-                <option key={idx} value={dist} className="bg-slate-900 text-slate-200">
+                <option key={idx} value={dist} className="bg-slate-900 text-slate-900 font-semibold">
                   {dist}
                 </option>
               ))}
@@ -345,11 +345,11 @@ export default function ModuleAdsSection({
                 id="taluk-filter"
                 value={selectedTaluk}
                 onChange={(e) => setSelectedTaluk(e.target.value)}
-                className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
+                className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-900 font-semibold text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
               >
                 <option value="அனைத்தும்">அனைத்து தாலுகாக்களும் (All)</option>
                 {availableTaluks.map((item, idx) => (
-                  <option key={idx} value={item.ta} className="bg-slate-900 text-slate-200">
+                  <option key={idx} value={item.ta} className="bg-slate-900 text-slate-900 font-semibold">
                     {item.ta} ({item.en})
                   </option>
                 ))}
