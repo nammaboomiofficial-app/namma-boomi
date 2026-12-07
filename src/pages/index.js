@@ -826,7 +826,7 @@ window.open(url, '_blank');
                   <button
                     type="button"
                     onClick={() => setActiveMainTab('audit')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white border border-amber-700 shadow-sm hover:bg-amber-700 transition cursor-pointer"
                   >
                     <span>📜</span>
                     <span>ஆவணத் தணிக்கை</span>
