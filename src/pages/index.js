@@ -822,6 +822,16 @@ window.open(url, '_blank');
                   <span>🌐</span> நம்ம பூமி நிலச் சந்தை & சரிபார்ப்பு மையம்
                 </h2>
                 <p className="text-xs text-slate-100 mt-0.5">நேரடி உரிமையாளர் தொடர்பு • விசிட் பாஸ் • வாட்ஸ்அப் பகிர்வு • லைவ் மேப்</p>
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveMainTab('audit')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition cursor-pointer"
+                  >
+                    <span>📜</span>
+                    <span>ஆவணத் தணிக்கை</span>
+                  </button>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 text-xs">
@@ -831,13 +841,6 @@ window.open(url, '_blank');
                     }`}
                 >
                   🏪 நிலச் சந்தை ({filteredLands.length})
-                </button>
-                <button
-                  onClick={() => setActiveMainTab('audit')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition ${activeMainTab === 'audit' ? 'bg-emerald-500 text-slate-950 shadow' : 'text-slate-100'
-                    }`}
-                >
-                  📜 A to Z ஜாதகம்
                 </button>
                 <button
                   onClick={() => setActiveMainTab('sell')}
