@@ -276,7 +276,6 @@ export default function ModuleAdsSection({
               </span>
             </h4>
             <p className="text-[11px] text-slate-400 mt-0.5">
-              உள்ளூர் உற்பத்தியாளர்கள் மற்றும் நேரடி வணிகர்கள்
             </p>
           </div>
         </div>
