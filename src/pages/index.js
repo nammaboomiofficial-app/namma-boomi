@@ -824,7 +824,7 @@ window.open(url, '_blank');
                 <p className="text-xs text-slate-100 mt-0.5">நேரடி உரிமையாளர் தொடர்பு • விசிட் பாஸ் • வாட்ஸ்அப் பகிர்வு • லைவ் மேப்</p>
               </div>
 
-              <div className="flex bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+              <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 text-xs">
                 <button
                   onClick={() => setActiveMainTab('marketplace')}
                   className={`px-3 py-1.5 rounded-lg font-bold transition ${activeMainTab === 'marketplace' ? 'bg-emerald-500 text-slate-950 shadow' : 'text-slate-100'
@@ -962,7 +962,7 @@ window.open(url, '_blank');
                       onClick={() => setSelectedLandDetail(land)}
                       className="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer shadow-lg group"
                     >
-                      <div className="relative h-40 w-full overflow-hidden bg-slate-950">
+                      <div className="relative h-44 w-full overflow-hidden bg-slate-950">
                         <img
                           src={
   (land.images && land.images[0]) || 
