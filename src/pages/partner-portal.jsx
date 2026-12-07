@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { supabase } from '../lib/supabase';
 
 const LEGAL_TERMS_VERSION = 'v1.0-2026';
+const SITE_URL = 'https://www.nammaboomi360.com';
 
 const MODULE_OPTIONS = [
   { key: 'realestate', label: '🏡 நிலம் & சொத்துப் பரிவர்த்தனை (Real Estate)' },
@@ -33,6 +34,7 @@ export default function PartnerPortal() {
   const [termsError, setTermsError] = useState('');
 
   const [activeTab, setActiveTab] = useState('earnings');
+  const [adFilter, setAdFilter] = useState('all');
   const [moduleKey, setModuleKey] = useState('realestate');
   const [businessName, setBusinessName] = useState('');
   const [adTitle, setAdTitle] = useState('');
@@ -103,7 +105,6 @@ export default function PartnerPortal() {
         .order('created_at', { ascending: false });
 
       if (!error && data) {
-        // பார்ட்னர் ID மூலம் சமர்ப்பிக்கப்பட்டவை அல்லது அவரது தாலுகா விளம்பரங்கள்
         const filtered = data.filter(
           (ad) =>
             ad?.extra_details?.submitted_by_partner === partnerObj.partner_code ||
@@ -205,15 +206,23 @@ export default function PartnerPortal() {
 
   const handleCopyPartnerCode = () => {
     if (!partner?.partner_code) return;
-    navigator.clipboard.writeText(partner.partner_code);
+    navigator.clipboard?.writeText(partner.partner_code);
     setCopiedCode(true);
     setTimeout(() => setCopiedCode(false), 2000);
   };
 
+  const referralUrl = partner ? `${SITE_URL}/?partner=${encodeURIComponent(partner.partner_code)}` : SITE_URL;
+
   const handleShareReferralWhatsApp = () => {
     if (!partner) return;
-    const msg = `🚀 *நம்ம பூமி 360° — உள்ளூர் வணிக விளம்பர வாய்ப்பு!*\n\nவணக்கம்! நான் *${partner.taluk} தாலுகா* அதிகாரப்பூர்வ பார்ட்னர் *${partner.partner_name}*.\n\nஉங்கள் கடை, நில விற்பனை அல்லது சேவையைத் தமிழில் பேசியே எங்கள் தளத்தில் விளம்பரப்படுத்தலாம்.\n\n🌐 இணையதளம்: https://nammaboomi360.com\n🆔 எனது பார்ட்னர் ID: *${partner.partner_code}*\n(விளம்பரம் பதிவிடும்போது இந்த Partner ID-ஐ உள்ளிடவும்)`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    const msg =
+      `🚀 *நம்ம பூமி 360 — உள்ளூர் வணிக விளம்பர வாய்ப்பு!*\n\n` +
+      `வணக்கம்! நான் *${partner.taluk} தாலுகா* அதிகாரப்பூர்வ பார்ட்னர் *${partner.partner_name}*.\n\n` +
+      `உங்கள் கடை, நில விற்பனை அல்லது சேவையைத் தமிழில் பேசியே எங்கள் தளத்தில் விளம்பரப்படுத்தலாம்.\n\n` +
+      `🌐 இணைப்பு: ${referralUrl}\n` +
+      `🆔 பார்ட்னர் ID: *${partner.partner_code}*\n` +
+      `(விளம்பரம் பதிவிடும்போது இந்த Partner ID-ஐ உள்ளிடவும்)`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleAdSubmit = async (e) => {
@@ -249,7 +258,7 @@ export default function PartnerPortal() {
       if (error) {
         setSubmitMsg('❌ பிழை: ' + error.message);
       } else {
-        setSubmitMsg('✅ விளம்பரம் வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது! அட்மின் ஒப்புதலுக்குப் பிறகு உடனே லைவ் ஆகும்.');
+        setSubmitMsg('✅ விளம்பரம் வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது! அட்மின் ஒப்புதலுக்குப் பிறகு லைவ் ஆகும்.');
         setBusinessName('');
         setAdTitle('');
         setAdDescription('');
@@ -278,17 +287,17 @@ export default function PartnerPortal() {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
         <Head>
-          <title>தாலுகா பார்ட்னர் போர்டல் | நம்ம பூமி 360°</title>
+          <title>தாலுகா பார்ட்னர் போர்டல் | நம்ம பூமி 360</title>
         </Head>
 
         <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-2xl">
           <div className="text-center mb-6">
             <span className="inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full mb-2">
-              நம்ம பூமி 360° — OFFICIAL PARTNER PORTAL
+              நம்ம பூமி 360 — OFFICIAL PARTNER PORTAL
             </span>
             <h1 className="text-xl font-bold text-white">தாலுகா பார்ட்னர் உள்நுழைவு</h1>
             <p className="text-xs text-slate-400 mt-1">
-              உங்கள் தாலுகா விளம்பரங்கள் & 75% / 50% கமிஷன் கணக்கைப் பார்க்க உள்நுழையவும்
+              தாலுகா விளம்பரங்கள் & 75% / 50% கமிஷன் கணக்கைப் பார்க்க உள்நுழையவும்
             </p>
           </div>
 
@@ -357,7 +366,7 @@ export default function PartnerPortal() {
               href="/partner-apply"
               className="inline-block text-xs font-bold text-amber-400 hover:text-amber-300"
             >
-              → தாலுகா பார்ட்னர் விண்ணப்பம் (₹2,999 சிறப்பு சலுகை)
+              → தாலுகா பார்ட்னர் விண்ணப்பம் (₹2,999 Founding உரிமம்)
             </Link>
             <div>
               <Link href="/" className="text-[11px] text-slate-500 hover:text-slate-300">
@@ -375,7 +384,7 @@ export default function PartnerPortal() {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
         <Head>
-          <title>தாலுகா பார்ட்னர் சட்ட ஒப்பந்தம் | நம்ம பூமி 360°</title>
+          <title>தாலுகா பார்ட்னர் சட்ட ஒப்பந்தம் | நம்ம பூமி 360</title>
         </Head>
 
         <div className="w-full max-w-2xl bg-slate-900 border border-amber-500/40 rounded-2xl p-5 md:p-8 shadow-2xl space-y-5">
@@ -392,6 +401,7 @@ export default function PartnerPortal() {
               </p>
             </div>
             <button
+              type="button"
               onClick={handleLogout}
               className="text-xs bg-slate-800 hover:bg-red-950/60 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-lg"
             >
@@ -401,31 +411,31 @@ export default function PartnerPortal() {
 
           <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 h-72 overflow-y-auto space-y-3 text-xs text-slate-300 leading-relaxed">
             <p>
-              <strong className="text-amber-300">1. ஒப்பந்தத்தின் தன்மை (Indian Contract Act, 1872):</strong> தாலுகா பார்ட்னர் என்பவர் நம்ம பூமி 360° நிறுவனத்தின் சுயாதீன வணிகப் பிரதிநிதி (Independent Business Associate) மட்டுமே ஆவார். இது வேலைவாய்ப்பு அல்லது கூட்டுப் பங்குதாரர் ஒப்பந்தம் அல்ல. நிறுவனத்தின் பெயரில் கடன் வாங்கவோ ஒப்பந்தங்களில் கையெழுத்திடவோ பார்ட்னருக்கு அதிகாரம் இல்லை.
+              <strong className="text-amber-300">1. ஒப்பந்தத்தின் தன்மை (Indian Contract Act, 1872):</strong> தாலுகா பார்ட்னர் என்பவர் நம்ம பூமி 360 நிறுவனத்தின் சுயாதீன வணிகப் பிரதிநிதி (Independent Business Associate) மட்டுமே ஆவார். இது வேலைவாய்ப்பு அல்லது கூட்டுப் பங்குதாரர் ஒப்பந்தம் அல்ல.
             </p>
             <p>
-              <strong className="text-amber-300">2. ஒதுக்கப்பட்ட தாலுகா வரம்பு (Territory Restriction):</strong> பார்ட்னருக்கு ஒதுக்கப்பட்ட <strong>{partner.district} மாவட்டம் — {partner.taluk} தாலுகா</strong> எல்லையிற்குள் மட்டுமே விளம்பரங்களைச் சேகரிக்கவும் பதிவிடவும் அனுமதி உண்டு.
+              <strong className="text-amber-300">2. ஒதுக்கப்பட்ட தாலுகா வரம்பு:</strong> ஒதுக்கப்பட்ட <strong>{partner.district} மாவட்டம் — {partner.taluk} தாலுகா</strong> எல்லையிற்குள் மட்டுமே விளம்பரங்களைச் சேகரிக்கவும் பதிவிடவும் அனுமதி உண்டு.
             </p>
             <p>
-              <strong className="text-amber-300">3. விளம்பர உள்ளடக்கம் & சட்டப் பொறுப்பு (IT Act 2000 Sec 79):</strong> பார்ட்னர் பதிவிடும் அனைத்து நிலம், சொத்து, வணிகம் மற்றும் வேலைவாய்ப்பு விளம்பரங்களின் உண்மைத்தன்மை மற்றும் ஆவணச் சரிபார்ப்புக்குப் பார்ட்னரே முழுப் பொறுப்பாவார். போலி ஆவணங்கள், ஆக்கிரமிப்பு/புறம்போக்கு நிலங்கள் மற்றும் மோசடித் திட்டங்களைப் பதிவிடுவது முற்றிலும் தடைசெய்யப்பட்டுள்ளன.
+              <strong className="text-amber-300">3. விளம்பர உள்ளடக்கம் & சட்டப் பொறுப்பு (IT Act 2000 Sec 79):</strong> பார்ட்னர் பதிவிடும் அனைத்து நிலம், சொத்து, வணிகம் மற்றும் வேலைவாய்ப்பு விளம்பரங்களின் உண்மைத்தன்மைக்குப் பார்ட்னரே பொறுப்பாவார்.
             </p>
             <p>
-              <strong className="text-amber-300">4. இழப்பீட்டுப் பாதுகாப்பு (Indemnity Clause):</strong> பார்ட்னர் பதிவிட்ட தவறான விளம்பரம் அல்லது சட்ட விதிமீறல் காரணமாக நிறுவனத்திற்கு எதிராக எந்தவொரு வழக்கோ, புகாரோ அல்லது நிதி இழப்போ ஏற்பட்டால், அனைத்துச் சட்டச் செலவுகளையும் இழப்பீடுகளையும் பார்ட்னரே முழுமையாக ஏற்க வேண்டும்.
+              <strong className="text-amber-300">4. இழப்பீட்டுப் பாதுகாப்பு:</strong> தவறான விளம்பரம் அல்லது சட்ட விதிமீறல் காரணமாக நிறுவனத்திற்கு ஏற்படும் சட்டச் செலவுகளையும் இழப்பீடுகளையும் பார்ட்னரே ஏற்க வேண்டும்.
             </p>
             <p>
-              <strong className="text-amber-300">5. பதிவுக் கட்டணம் & வருவாய் விதிமுறைகள்:</strong> தாலுகா பார்ட்னர் இணைப்புக் கட்டணம் திரும்பப் பெற முடியாதது (Strictly Non-Refundable). நிறுவனத்தின் அதிகாரப்பூர்வக் கட்டணப் பட்டியலின்படி மட்டுமே கட்டணம் வசூலிக்க வேண்டும்.
+              <strong className="text-amber-300">5. பதிவுக் கட்டணம் & கமிஷன் விதிகள்:</strong> Founding தாலுகா பார்ட்னர் உரிமக் கட்டணம் திரும்பப் பெற முடியாதது. முதல் மாதம் 75% மற்றும் இரண்டாம் மாதம் முதல் 50% கமிஷன் விதிகள் அதிகாரப்பூர்வ விதிமுறைகளுக்கு உட்பட்டவை.
             </p>
             <p>
-              <strong className="text-amber-300">6. தரவுப் பாதுகாப்பு (DPDP Act 2023):</strong> வாடிக்கையாளர்களின் பெயர், மொபைல் எண் மற்றும் சொத்து விவரங்களைத் தவறாகப் பயன்படுத்தவோ மூன்றாம் நபர்களுக்கு விற்கவோ கூடாது. போர்டல் Login விவரங்களை ரகசியமாகப் பாதுகாக்க வேண்டும்.
+              <strong className="text-amber-300">6. தரவுப் பாதுகாப்பு (DPDP Act):</strong> வாடிக்கையாளர்களின் பெயர், மொபைல் எண் மற்றும் விவரங்களைத் தவறாகப் பயன்படுத்தவோ மூன்றாம் நபர்களுக்கு விற்கவோ கூடாது.
             </p>
             <p>
-              <strong className="text-amber-300">7. அறிவுசார் சொத்துரிமை (Intellectual Property):</strong> நம்ம பூமி 360° பெயர், லோகோ, மென்பொருள் மற்றும் ID Card ஆகியவை நிறுவனத்தின் தனிப்பட்ட அறிவுசார் சொத்துக்களாகும்.
+              <strong className="text-amber-300">7. அறிவுசார் சொத்துரிமை:</strong> நம்ம பூமி 360 பெயர், லோகோ, மென்பொருள் மற்றும் ID Card ஆகியவை நிறுவனத்தின் சொத்துக்களாகும்.
             </p>
             <p>
-              <strong className="text-amber-300">8. ஒப்பந்த ரத்து செய்யும் அதிகாரம் (Termination):</strong> விதிமுறைகளை மீறினாலோ அல்லது மோசடிப் புகார்கள் வந்தாலோ முன்னறிவிப்பின்றி பார்ட்னர் கணக்கை நிரந்தரமாக ரத்து செய்யும் முழு அதிகாரம் நிர்வாகத்திற்கு உண்டு.
+              <strong className="text-amber-300">8. ஒப்பந்த ரத்து:</strong> விதிமுறைகளை மீறினாலோ அல்லது மோசடிப் புகார்கள் வந்தாலோ முன்னறிவிப்பின்றி பார்ட்னர் கணக்கை ரத்து செய்யும் உரிமை நிர்வாகத்திற்கு உண்டு.
             </p>
             <p>
-              <strong className="text-amber-300">9. சட்ட வரம்பு (Governing Law & Jurisdiction):</strong> இந்த ஒப்பந்தம் இந்தியச் சட்டங்களுக்கு உட்பட்டது. இது தொடர்பான அனைத்துச் சட்ட நடவடிக்கைகளும் தமிழ்நாடு, காஞ்சிபுரம் / செங்கல்பட்டு மாவட்ட நீதிமன்றங்களின் அதிகார வரம்பிற்கு மட்டுமே உட்பட்டதாகும்.
+              <strong className="text-amber-300">9. சட்ட வரம்பு:</strong> இந்த ஒப்பந்தம் இந்தியச் சட்டங்களுக்கு உட்பட்டது மற்றும் தமிழ்நாடு நீதிமன்றங்களின் அதிகார வரம்பிற்கு உட்பட்டதாகும்.
             </p>
           </div>
 
@@ -439,7 +449,7 @@ export default function PartnerPortal() {
                 className="mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer shrink-0"
               />
               <span className="text-xs text-slate-200 leading-relaxed">
-                நான் <strong className="text-white">{partner.partner_name}</strong> ({partner.partner_code}), மேற்கண்ட 9 சட்ட விதிமுறைகளையும் முழுமையாகப் படித்துப் புரிந்துகொண்டு, இந்திய தகவல் தொழில்நுட்பச் சட்டம் 2000 (பிரிவு 10A) படி டிஜிட்டல் முறையில் கையொப்பமிட்டு ஏற்றுக்கொள்கிறேன்.
+                நான் <strong className="text-white">{partner.partner_name}</strong> ({partner.partner_code}), மேற்கண்ட சட்ட விதிமுறைகளைப் படித்துப் புரிந்துகொண்டு டிஜிட்டல் முறையில் ஏற்றுக்கொள்கிறேன்.
               </span>
             </label>
 
@@ -454,7 +464,7 @@ export default function PartnerPortal() {
               disabled={!agreeChecked || acceptingTerms}
               className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg"
             >
-              {acceptingTerms ? 'டிஜிட்டல் ஒப்புதல் பதிவாகிறது...' : '✍️ விதிமுறைகளை ஏற்றுப் போர்டலுக்குள் நுழைக (Accept & Continue)'}
+              {acceptingTerms ? 'டிஜிட்டல் ஒப்புதல் பதிவாகிறது...' : '✍️ விதிமுறைகளை ஏற்றுப் போர்டலுக்குள் நுழைக'}
             </button>
           </form>
         </div>
@@ -466,13 +476,19 @@ export default function PartnerPortal() {
   const approvedAds = myAds.filter((a) => a.status === 'approved');
   const pendingAds = myAds.filter((a) => a.status === 'pending');
   const paidFeaturedCount = approvedAds.filter((a) => a.ad_tier === 'featured').length;
-  const estimatedMonth1Commission = paidFeaturedCount * 74; // ₹99-ல் 75% ≈ ₹74
-  const estimatedRecurringCommission = paidFeaturedCount * 50; // ₹99-ல் 50% ≈ ₹50
+  const estimatedMonth1Commission = Math.round(paidFeaturedCount * 99 * 0.75);
+  const estimatedRecurringCommission = Math.round(paidFeaturedCount * 99 * 0.50);
+
+  const visibleAds = myAds.filter((item) => {
+    if (adFilter === 'approved') return item.status === 'approved';
+    if (adFilter === 'pending') return item.status === 'pending';
+    return true;
+  });
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8">
       <Head>
-        <title>{partner.taluk} பார்ட்னர் டேஷ்போர்டு | நம்ம பூமி 360°</title>
+        <title>{partner.taluk} பார்ட்னர் டேஷ்போர்டு | நம்ம பூமி 360</title>
       </Head>
 
       <div className="max-w-5xl mx-auto">
@@ -480,8 +496,8 @@ export default function PartnerPortal() {
         <div className="bg-gradient-to-r from-slate-900 via-emerald-950/40 to-slate-900 border border-emerald-500/30 rounded-2xl p-4 md:p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="bg-emerald-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">
-                ✓ VERIFIED TALUK PARTNER
+              <span className="bg-emerald-500 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded">
+                VERIFIED TALUK PARTNER
               </span>
               <button
                 type="button"
@@ -489,17 +505,17 @@ export default function PartnerPortal() {
                 title="Partner ID-ஐ நகலெடுக்க அழுத்தவும்"
                 className="text-xs font-mono text-amber-300 bg-slate-900 hover:bg-slate-800 px-2.5 py-0.5 rounded border border-amber-500/40 cursor-pointer"
               >
-                ID: {partner.partner_code} {copiedCode ? '✅ நகலெடுக்கப்பட்டது!' : '📋'}
+                ID: {partner.partner_code} {copiedCode ? '✅ நகலெடுக்கப்பட்டது' : '📋'}
               </button>
               <span className="text-[10px] text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
-                ⚖️ {partner.terms_version || LEGAL_TERMS_VERSION}
+                {partner.terms_version || LEGAL_TERMS_VERSION}
               </span>
             </div>
             <h1 className="text-lg md:text-xl font-bold text-white mt-1.5">
-              வணக்கம், {partner.partner_name}
+              {partner.partner_name}
             </h1>
             <p className="text-xs text-emerald-300 font-semibold mt-0.5">
-              📍 ஒதுக்கப்பட்ட பகுதி: {partner.district} மாவட்டம் — {partner.taluk} தாலுகா (Locked)
+              📍 {partner.district} மாவட்டம் — {partner.taluk} தாலுகா
             </p>
           </div>
 
@@ -508,13 +524,14 @@ export default function PartnerPortal() {
               href="/"
               className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl transition"
             >
-              🎙️ Voice Ad Studio திற
+              Voice Ad Studio
             </Link>
             <button
+              type="button"
               onClick={handleLogout}
               className="bg-slate-800 hover:bg-red-950/60 border border-slate-700 hover:border-red-500/40 text-slate-300 hover:text-red-300 text-xs px-3 py-2 rounded-xl transition"
             >
-              🚪 வெளியேறு
+              வெளியேறு
             </button>
           </div>
         </div>
@@ -524,7 +541,7 @@ export default function PartnerPortal() {
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
             <p className="text-[11px] text-slate-400">மொத்த விளம்பரங்கள்</p>
             <p className="text-2xl font-black text-white mt-1">{myAds.length}</p>
-            <p className="text-[10px] text-emerald-400 mt-1">✅ லைவ்: {approvedAds.length} | ⏳ ஆய்வு: {pendingAds.length}</p>
+            <p className="text-[10px] text-emerald-400 mt-1">லைவ்: {approvedAds.length} • ஆய்வு: {pendingAds.length}</p>
           </div>
 
           <div className="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4">
@@ -534,19 +551,19 @@ export default function PartnerPortal() {
           </div>
 
           <div className="bg-slate-900 border border-amber-500/30 rounded-2xl p-4">
-            <p className="text-[11px] text-amber-300 font-semibold">மாதாந்திர தொடர் பங்கு (50%)</p>
+            <p className="text-[11px] text-amber-300 font-semibold">2-ஆம் மாதம் முதல் (50%)</p>
             <p className="text-2xl font-black text-amber-300 mt-1">₹{estimatedRecurringCommission}/மாதம்</p>
-            <p className="text-[10px] text-slate-400 mt-1">2-வது மாதம் முதல் நிரந்தர வருமானம்</p>
+            <p className="text-[10px] text-slate-400 mt-1">தொடர் வருமானப் பங்கு</p>
           </div>
 
           <div className="bg-gradient-to-br from-emerald-950 to-slate-900 border border-emerald-500/40 rounded-2xl p-4 flex flex-col justify-between">
-            <p className="text-[11px] text-emerald-200 font-bold">வாடிக்கையாளரை இணைக்க</p>
+            <p className="text-[11px] text-emerald-200 font-bold">வாடிக்கையாளர் இணைப்பு</p>
             <button
               type="button"
               onClick={handleShareReferralWhatsApp}
               className="mt-2 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] py-2 px-2.5 rounded-xl transition cursor-pointer"
             >
-              📲 WhatsApp-ல் ID பகிர்
+              WhatsApp-ல் ID பகிர்
             </button>
           </div>
         </div>
@@ -554,6 +571,7 @@ export default function PartnerPortal() {
         {/* Navigation Tabs */}
         <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
           <button
+            type="button"
             onClick={() => setActiveTab('earnings')}
             className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
               activeTab === 'earnings'
@@ -561,9 +579,10 @@ export default function PartnerPortal() {
                 : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
             }`}
           >
-            💰 கமிஷன் & வருமானக் கணக்கு
+            கமிஷன் & வருமானக் கணக்கு
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('my-ads')}
             className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
               activeTab === 'my-ads'
@@ -571,9 +590,10 @@ export default function PartnerPortal() {
                 : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
             }`}
           >
-            📋 என் தாலுகா விளம்பரங்கள் ({myAds.length})
+            தாலுகா விளம்பரங்கள் ({myAds.length})
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('post')}
             className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
               activeTab === 'post'
@@ -581,9 +601,10 @@ export default function PartnerPortal() {
                 : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
             }`}
           >
-            ➕ நேரடி விளம்பரம் பதிவிடு
+            புதிய விளம்பரம் பதிவிடு
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('id-card')}
             className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
               activeTab === 'id-card'
@@ -591,7 +612,7 @@ export default function PartnerPortal() {
                 : 'bg-slate-900 text-amber-300 border border-amber-500/30 hover:bg-slate-800'
             }`}
           >
-            🪪 பார்ட்னர் ID Card & QR
+            பார்ட்னர் ID Card & QR
           </button>
         </div>
 
@@ -601,10 +622,10 @@ export default function PartnerPortal() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div>
                 <h2 className="text-base font-extrabold text-amber-300">
-                  💰 தாலுகா பார்ட்னர் வருவாய் & கமிஷன் அமைப்பு
+                  தாலுகா பார்ட்னர் கமிஷன் & வருமான அறிக்கை
                 </h2>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  உங்கள் Partner ID (<span className="font-mono text-emerald-300">{partner.partner_code}</span>) மூலம் இணையும் ஒவ்வொரு விளம்பரத்திற்கும் தானியங்கி கமிஷன் கணக்கிடப்படும்.
+                  Partner ID (<span className="font-mono text-emerald-300">{partner.partner_code}</span>) மூலம் இணையும் கட்டண விளம்பரங்களுக்கான பகிர்வு விகிதம்.
                 </p>
               </div>
               <button
@@ -612,7 +633,7 @@ export default function PartnerPortal() {
                 onClick={handleShareReferralWhatsApp}
                 className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl self-start"
               >
-                📲 வாடிக்கையாளருக்கு அழைப்பு அனுப்பு
+                வாடிக்கையாளருக்கு அழைப்பு அனுப்பு
               </button>
             </div>
 
@@ -620,27 +641,27 @@ export default function PartnerPortal() {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400">
-                    <th className="py-2.5 px-3">விளம்பரத் திட்டம்</th>
-                    <th className="py-2.5 px-3">வாடிக்கையாளர் கட்டணம்</th>
-                    <th className="py-2.5 px-3 text-emerald-400">1-ஆம் மாதம் கமிஷன் (75%)</th>
-                    <th className="py-2.5 px-3 text-amber-300">2-ம் மாதம் முதல் (50%)</th>
+                    <th className="py-2.5 px-3">திட்டம்</th>
+                    <th className="py-2.5 px-3">கட்டணம்</th>
+                    <th className="py-2.5 px-3 text-emerald-400">1-ஆம் மாதம் (75%)</th>
+                    <th className="py-2.5 px-3 text-amber-300">2-ஆம் மாதம் முதல் (50%)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70">
                   <tr>
-                    <td className="py-3 px-3 font-bold text-white">★ Featured மாவட்ட பேனர்</td>
+                    <td className="py-3 px-3 font-bold text-white">Featured மாவட்ட பேனர்</td>
                     <td className="py-3 px-3 text-slate-300">₹99 / மாதம்</td>
                     <td className="py-3 px-3 font-extrabold text-emerald-400">₹74.25</td>
                     <td className="py-3 px-3 font-extrabold text-amber-300">₹49.50 / மாதம்</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-3 font-bold text-white">👑 பிரீமியம் பிசினஸ் பேனர்</td>
+                    <td className="py-3 px-3 font-bold text-white">பிரீமியம் பிசினஸ் பேனர்</td>
                     <td className="py-3 px-3 text-slate-300">₹499 / மாதம்</td>
                     <td className="py-3 px-3 font-extrabold text-emerald-400">₹374.25</td>
                     <td className="py-3 px-3 font-extrabold text-amber-300">₹249.50 / மாதம்</td>
                   </tr>
                   <tr>
-                    <td className="py-3 px-3 font-bold text-white">💳 நம்ம பூமி Pro மெம்பர்ஷிப்</td>
+                    <td className="py-3 px-3 font-bold text-white">நம்ம பூமி Pro மெம்பர்ஷிப்</td>
                     <td className="py-3 px-3 text-slate-300">₹999 / வருடம்</td>
                     <td className="py-3 px-3 font-extrabold text-emerald-400">₹749.25</td>
                     <td className="py-3 px-3 font-extrabold text-amber-300">₹499.50 / புதுப்பித்தல்</td>
@@ -650,24 +671,54 @@ export default function PartnerPortal() {
             </div>
 
             <div className="bg-slate-950 border border-emerald-500/30 rounded-xl p-4 text-xs text-slate-300 space-y-1.5">
-              <p className="font-bold text-emerald-300">💡 கமிஷன் பெறுவது எப்படி?</p>
-              <p>1. முகப்புப் பக்கத்தில் உள்ள <strong>🎙️ Voice Ad Studio</strong> வழியாகக் கடைக்காரரின் குரலில் விளம்பரத்தை உருவாக்கும்போது <strong>5. தாலுகா பார்ட்னர் ID</strong> பெட்டியில் <code className="text-amber-300 font-mono">{partner.partner_code}</code> என உள்ளிடவும்.</p>
-              <p>2. அட்மின் ஒப்புதல் அளித்து கட்டணம் உறுதியானதும் உங்கள் வருமானக் கணக்கில் நேரடியாகப் பதிவாகும்.</p>
+              <p className="font-bold text-emerald-300">செயல்பாட்டு வழிகாட்டி</p>
+              <p>1. Voice Ad Studio அல்லது விளம்பரப் படிவத்தில் பார்ட்னர் ID <code className="text-amber-300 font-mono">{partner.partner_code}</code> பதிவு செய்யப்பட வேண்டும்.</p>
+              <p>2. நிர்வாக ஒப்புதல் மற்றும் கட்டண உறுதிப்பாட்டிற்குப் பிறகு கமிஷன் கணக்கு புதுப்பிக்கப்படும்.</p>
             </div>
           </div>
         )}
 
         {/* Tab 2: My Taluk Ads */}
         {activeTab === 'my-ads' && (
-          <div className="space-y-3">
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setAdFilter('all')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+                  adFilter === 'all' ? 'bg-slate-700 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800'
+                }`}
+              >
+                அனைத்தும் ({myAds.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setAdFilter('approved')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+                  adFilter === 'approved' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-800'
+                }`}
+              >
+                லைவ் ({approvedAds.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setAdFilter('pending')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+                  adFilter === 'pending' ? 'bg-amber-500 text-slate-950' : 'bg-slate-900 text-slate-400 border border-slate-800'
+                }`}
+              >
+                ஆய்வில் ({pendingAds.length})
+              </button>
+            </div>
+
             {loadingAds ? (
               <p className="text-xs text-slate-400 text-center py-8">ஏற்றப்படுகிறது...</p>
-            ) : myAds.length === 0 ? (
+            ) : visibleAds.length === 0 ? (
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">
-                உங்கள் தாலுகாவில் இன்னும் விளம்பரங்கள் பதிவிடப்படவில்லை.
+                இந்தப் பிரிவில் விளம்பரங்கள் ஏதும் இல்லை.
               </div>
             ) : (
-              myAds.map((item) => (
+              visibleAds.map((item) => (
                 <div
                   key={item.id}
                   className="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -684,13 +735,13 @@ export default function PartnerPortal() {
                         }`}
                       >
                         {item.status === 'approved'
-                          ? '✅ லைவ் (Approved)'
+                          ? 'லைவ் (Approved)'
                           : item.status === 'rejected'
-                          ? '❌ நிராகரிக்கப்பட்டது'
-                          : '⏳ அட்மின் ஆய்வில் (Pending)'}
+                          ? 'நிராகரிக்கப்பட்டது'
+                          : 'ஆய்வில் (Pending)'}
                       </span>
                       <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
-                        {item.ad_tier === 'featured' ? '★ Featured (₹99)' : 'Basic'}
+                        {item.ad_tier === 'featured' ? 'Featured (₹99)' : 'Basic'}
                       </span>
                       {item?.extra_details?.ad_id && (
                         <span className="text-[10px] font-mono text-amber-300 bg-slate-950 px-2 py-0.5 rounded border border-slate-700">
@@ -699,7 +750,7 @@ export default function PartnerPortal() {
                       )}
                     </div>
                     <h3 className="text-sm font-bold text-white">{item.ad_title}</h3>
-                    <p className="text-xs text-slate-400">{item.business_name} • 📞 {item.phone_number}</p>
+                    <p className="text-xs text-slate-400">{item.business_name} • {item.phone_number}</p>
                   </div>
                 </div>
               ))
@@ -713,14 +764,14 @@ export default function PartnerPortal() {
             <div className="bg-slate-950 border border-emerald-500/30 rounded-xl p-3 flex items-center justify-between text-xs">
               <span className="text-slate-400">விளம்பரம் வெளியாகும் பகுதி:</span>
               <span className="font-bold text-emerald-400">
-                🔒 {partner.district} → {partner.taluk} தாலுகா மட்டுமே
+                {partner.district} → {partner.taluk} தாலுகா
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  வணிகப் பிரிவு (Category) *
+                  வணிகப் பிரிவு *
                 </label>
                 <select
                   value={moduleKey}
@@ -744,7 +795,7 @@ export default function PartnerPortal() {
                   required
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  placeholder="எ.கா: ஸ்ரீ முருகன் ரியல் எஸ்டேட் / ஹார்டுவேர்ஸ்"
+                  placeholder="எ.கா: ஸ்ரீ முருகன் ரியல் எஸ்டேட்"
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-emerald-500"
                 />
               </div>
@@ -752,7 +803,7 @@ export default function PartnerPortal() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                விளம்பரத் தலைப்பு (Ad Title) *
+                விளம்பரத் தலைப்பு *
               </label>
               <input
                 type="text"
@@ -766,14 +817,14 @@ export default function PartnerPortal() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                முழு விவரம் (Description) *
+                முழு விவரம் *
               </label>
               <textarea
                 rows={3}
                 required
                 value={adDescription}
                 onChange={(e) => setAdDescription(e.target.value)}
-                placeholder="இடம், அளவு, சிறப்பு அம்சங்கள், முகவரி போன்ற முழு விவரங்களை எழுதவும்..."
+                placeholder="இடம், அளவு, சிறப்பு அம்சங்கள், முகவரி போன்ற விவரங்களை எழுதவும்..."
                 className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-emerald-500"
               />
             </div>
@@ -781,20 +832,20 @@ export default function PartnerPortal() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  தொடர்பு நபர் பெயர் (விருப்பம்)
+                  தொடர்பு நபர் பெயர்
                 </label>
                 <input
                   type="text"
                   value={contactPerson}
                   onChange={(e) => setContactPerson(e.target.value)}
-                  placeholder={`இயல்புநிலை: ${partner.partner_name}`}
+                  placeholder={partner.partner_name}
                   className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  விலை / சம்பளம் (விருப்பம்)
+                  விலை / சம்பளம்
                 </label>
                 <input
                   type="text"
@@ -809,7 +860,7 @@ export default function PartnerPortal() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  தொடர்பு எண் (Phone) *
+                  தொடர்பு எண் *
                 </label>
                 <input
                   type="tel"
@@ -846,7 +897,7 @@ export default function PartnerPortal() {
               disabled={submitting}
               className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg"
             >
-              {submitting ? 'சமர்ப்பிக்கப்படுகிறது...' : '🚀 விளம்பரத்தை அட்மின் ஒப்புதலுக்கு அனுப்புக'}
+              {submitting ? 'சமர்ப்பிக்கப்படுகிறது...' : 'விளம்பரத்தை ஒப்புதலுக்கு அனுப்புக'}
             </button>
           </form>
         )}
@@ -856,7 +907,7 @@ export default function PartnerPortal() {
           <div className="max-w-md mx-auto bg-gradient-to-br from-slate-900 via-slate-950 to-amber-950/30 border-2 border-amber-400/60 rounded-2xl p-6 text-center shadow-2xl space-y-4">
             <div>
               <p className="text-[11px] font-extrabold tracking-widest text-amber-400 uppercase">
-                நம்ம பூமி 360° — TAMIL NADU DIGITAL NETWORK
+                நம்ம பூமி 360 — TAMIL NADU DIGITAL NETWORK
               </p>
               <h2 className="text-lg font-black text-white mt-1">
                 OFFICIAL TALUK PARTNER
@@ -866,16 +917,14 @@ export default function PartnerPortal() {
             <div className="py-4 px-3 bg-slate-900/90 border border-slate-700 rounded-xl space-y-2">
               <p className="text-base font-bold text-emerald-400">{partner.partner_name}</p>
               <p className="text-xs font-semibold text-white">
-                📍 {partner.taluk} தாலுகா, {partner.district} மாவட்டம்
+                {partner.taluk} தாலுகா, {partner.district} மாவட்டம்
               </p>
               <p className="text-xs font-mono text-amber-300">
                 Partner ID: {partner.partner_code}
               </p>
               <div className="pt-2 flex justify-center">
                 <img
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${encodeURIComponent(
-                    `https://nammaboomi360.com/?partner=${partner.partner_code}`
-                  )}`}
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(referralUrl)}`}
                   alt="Partner QR Code"
                   className="rounded-lg border-2 border-white bg-white p-1"
                 />
@@ -883,7 +932,7 @@ export default function PartnerPortal() {
             </div>
 
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              இவர் <strong>{partner.taluk}</strong> தாலுகாவின் அங்கீகரிக்கப்பட்ட நம்ம பூமி 360° வர்த்தக மற்றும் சொத்துப் பரிவர்த்தனை பார்ட்னர் ஆவார்.
+              <strong>{partner.taluk}</strong> தாலுகாவின் அங்கீகரிக்கப்பட்ட நம்ம பூமி 360 தாலுகா பார்ட்னர் அடையாள அட்டை.
             </p>
 
             <button
@@ -891,7 +940,7 @@ export default function PartnerPortal() {
               onClick={handleShareReferralWhatsApp}
               className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl transition cursor-pointer"
             >
-              📲 WhatsApp-ல் ID விவரத்தைப் பகிர்
+              WhatsApp-ல் ID விவரத்தைப் பகிர்
             </button>
           </div>
         )}

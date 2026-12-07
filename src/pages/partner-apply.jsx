@@ -74,6 +74,12 @@ export default function PartnerApplyPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const digitsOnly = form.whatsapp.replace(/\D/g, '');
+    if (digitsOnly.length < 10) {
+      setErrorMsg('சரியான 10 இலக்க WhatsApp / மொபைல் எண்ணை உள்ளிடவும்.');
+      return;
+    }
+
     if (!termsAccepted) {
       setErrorMsg('விண்ணப்பத்தைச் சமர்ப்பிக்க சட்டப்பூர்வ விதிமுறைகள் மற்றும் நிபந்தனைகளை ஏற்றுக்கொள்ளவும்.');
       return;
@@ -89,7 +95,8 @@ export default function PartnerApplyPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
-          offerType: 'Founding Taluk Partner (75% First Month Offer)',
+          whatsapp: digitsOnly.slice(-10),
+          offerType: 'Founding Taluk Partner (₹2,999 | 75% Month 1 / 50% Recurring)',
           submittedAt: nowIso,
           termsAccepted: true,
           termsAcceptedAt: nowIso,
@@ -111,10 +118,10 @@ export default function PartnerApplyPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-white py-8 px-4 sm:px-6">
       <Head>
-        <title>Founding Taluk Partner விண்ணப்பம் - நம்ம பூமி 360°</title>
+        <title>Founding Taluk Partner விண்ணப்பம் - நம்ம பூமி 360</title>
         <meta
           name="description"
-          content="தமிழ்நாட்டின் 38 மாவட்டங்கள் மற்றும் அனைத்து தாலுகாக்களுக்கும் Founding Taluk Partner விண்ணப்பம். முதல் மாதம் 75% விளம்பர வருமானப் பங்கு."
+          content="தமிழ்நாட்டின் 38 மாவட்டங்கள் மற்றும் தாலுகாக்களுக்கான Founding Taluk Partner விண்ணப்பம். முதல் மாதம் 75% மற்றும் இரண்டாம் மாதம் முதல் 50% வருமானப் பங்கு."
         />
       </Head>
 
@@ -129,14 +136,15 @@ export default function PartnerApplyPage() {
         {/* Hero Offer Banner */}
         <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-amber-950/40 border border-emerald-500/30 rounded-2xl p-5 sm:p-6 shadow-xl space-y-3">
           <div className="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">
-            <Sparkles className="w-3.5 h-3.5" /> முதல் மாதம் 75% விளம்பர வருமானப் பங்கு
+            <Sparkles className="w-3.5 h-3.5" /> Founding உரிமம்: ₹2,999 • 1-ஆம் மாதம் 75% பங்கு
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-white leading-snug">
             Founding Taluk Partner – 38 மாவட்ட விண்ணப்பம்
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             உங்கள் தாலுகாவில் உள்ள உள்ளூர் வணிகங்கள், ரியல் எஸ்டேட் மற்றும் சேவை விளம்பரங்களை இணைத்து, முதல் மாதத்திலேயே{' '}
-            <span className="text-amber-300 font-bold">₹25,000 முதல் ₹60,000+</span> வரை சம்பாதிக்கலாம். ஒவ்வொரு தாலுகாவுக்கும் முதலில் தகுதி பெறும் ஒருவருக்கே Exclusive வாய்ப்பு.
+            <span className="text-emerald-300 font-bold">75%</span> மற்றும் இரண்டாம் மாதம் முதல்{' '}
+            <span className="text-amber-300 font-bold">50%</span> தொடர் வருமானப் பங்கைப் பெறுங்கள். ஒவ்வொரு தாலுகாவுக்கும் தகுதி அடிப்படையில் Exclusive வாய்ப்பு வழங்கப்படும்.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
@@ -144,12 +152,12 @@ export default function PartnerApplyPage() {
               <p className="text-slate-400 mt-0.5">2-வது மாதம் முதல் 50% தொடர் பங்கு</p>
             </div>
             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-              <p className="font-bold text-amber-300">Exclusive தாலுகா</p>
-              <p className="text-slate-400 mt-0.5">ஒரு தாலுகாவுக்கு ஒரு பார்ட்னர் மட்டுமே</p>
+              <p className="font-bold text-amber-300">Founding உரிமம்: ₹2,999</p>
+              <p className="text-slate-400 mt-0.5">தாலுகா அடையாளம் & வழிகாட்டுதல்</p>
             </div>
             <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-              <p className="font-bold text-indigo-300">ID & Badge</p>
-              <p className="text-slate-400 mt-0.5">QR ID கார்டு & Verified Profile</p>
+              <p className="font-bold text-indigo-300">Partner ID & QR</p>
+              <p className="text-slate-400 mt-0.5">அதிகாரப்பூர்வ போர்ட்டல் & ID கார்டு</p>
             </div>
           </div>
         </div>
@@ -167,26 +175,34 @@ export default function PartnerApplyPage() {
                 <span className="text-emerald-400 font-semibold">
                   {form.district} – {form.taluk}
                 </span>{' '}
-                தாலுகா பார்ட்னர் விண்ணப்பம் மற்றும் சட்ட விதிமுறை ஒப்புதல் ({LEGAL_TERMS_VERSION}) பெறப்பட்டது. 1-on-1 பரிசீலனைக்குப் பிறகு விரைவில் தொடர்பு கொள்வோம்.
+                தாலுகா பார்ட்னர் விண்ணப்பம் மற்றும் சட்ட விதிமுறை ஒப்புதல் ({LEGAL_TERMS_VERSION}) பெறப்பட்டது. பரிசீலனைக்குப் பிறகு விரைவில் தொடர்பு கொள்வோம்.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitted(false);
-                  setTermsAccepted(false);
-                  setForm({
-                    name: '',
-                    whatsapp: '',
-                    district: '',
-                    taluk: '',
-                    occupation: '',
-                    notes: '',
-                  });
-                }}
-                className="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer"
-              >
-                மற்றொரு விண்ணப்பம் பதிவு செய்க
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <Link
+                  href="/partner-portal"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition"
+                >
+                  பார்ட்னர் போர்ட்டலுக்குச் செல்ல
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setTermsAccepted(false);
+                    setForm({
+                      name: '',
+                      whatsapp: '',
+                      district: '',
+                      taluk: '',
+                      occupation: '',
+                      notes: '',
+                    });
+                  }}
+                  className="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer"
+                >
+                  மற்றொரு விண்ணப்பம் பதிவு செய்க
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -295,13 +311,13 @@ export default function PartnerApplyPage() {
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                   <span className="flex items-center gap-1.5 text-xs font-bold text-amber-300">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    நம்ம பூமி 360° — தாலுகா பார்ட்னர் சட்ட விதிமுறைகள் ({LEGAL_TERMS_VERSION})
+                    நம்ம பூமி 360 — தாலுகா பார்ட்னர் சட்ட விதிமுறைகள் ({LEGAL_TERMS_VERSION})
                   </span>
                 </div>
 
                 <div className="h-44 overflow-y-auto pr-2 space-y-2.5 text-[11px] text-slate-300 leading-relaxed">
                   <p>
-                    <strong className="text-white">1. சுயாதீன வணிகப் பிரதிநிதி (Indian Contract Act, 1872):</strong> தாலுகா பார்ட்னர் நம்ம பூமி 360° நிறுவனத்தின் சுயாதீன வணிகப் பிரதிநிதி (Independent Channel Partner) மட்டுமே. இது வேலைவாய்ப்பு அல்லது கூட்டுப் பங்குதாரர் ஒப்பந்தம் அல்ல.
+                    <strong className="text-white">1. சுயாதீன வணிகப் பிரதிநிதி (Indian Contract Act, 1872):</strong> தாலுகா பார்ட்னர் நம்ம பூமி 360 நிறுவனத்தின் சுயாதீன வணிகப் பிரதிநிதி (Independent Channel Partner) மட்டுமே. இது வேலைவாய்ப்பு அல்லது கூட்டுப் பங்குதாரர் ஒப்பந்தம் அல்ல.
                   </p>
                   <p>
                     <strong className="text-white">2. தாலுகா வரம்பு (Territory Lock):</strong> ஒதுக்கப்பட்ட குறிப்பிட்ட மாவட்டம் மற்றும் தாலுகா எல்லையிற்குள் மட்டுமே விளம்பரங்களைச் சேகரிக்கவும் பதிவிடவும் அனுமதி உண்டு.
@@ -313,19 +329,19 @@ export default function PartnerApplyPage() {
                     <strong className="text-white">4. இழப்பீட்டுப் பாதுகாப்பு (Indemnity Clause):</strong> பார்ட்னர் பதிவிட்ட தவறான விளம்பரம் அல்லது சட்ட விதிமீறல் காரணமாக நிறுவனத்திற்கு ஏற்படும் அனைத்துச் சட்டச் செலவுகளையும் இழப்பீடுகளையும் பார்ட்னரே முழுமையாக ஏற்க வேண்டும்.
                   </p>
                   <p>
-                    <strong className="text-white">5. கட்டணம் & வருவாய் விதிமுறைகள்:</strong> பார்ட்னர் இணைப்புக் கட்டணம் (Onboarding Fee) திரும்பப் பெற முடியாதது (Strictly Non-Refundable). நிறுவனத்தின் அதிகாரப்பூர்வக் கட்டணப் பட்டியலின்படி மட்டுமே வசூலிக்க வேண்டும்.
+                    <strong className="text-white">5. கட்டணம் & வருவாய் விதிமுறைகள்:</strong> Founding தாலுகா பார்ட்னர் உரிமக் கட்டணம் (₹2,999) திரும்பப் பெற முடியாதது. முதல் மாதம் 75% மற்றும் இரண்டாம் மாதம் முதல் 50% கமிஷன் விதிகள் அதிகாரப்பூர்வ விதிமுறைகளுக்கு உட்பட்டவை.
                   </p>
                   <p>
-                    <strong className="text-white">6. தரவுப் பாதுகாப்பு (DPDP Act 2023):</strong> வாடிக்கையாளர்களின் தனிப்பட்ட விவரங்களை மூன்றாம் நபர்களுக்கு விற்கவோ தவறாகப் பயன்படுத்தவோ கூடாது. போர்டல் Login விவரங்களை ரகசியமாகப் பாதுகாக்க வேண்டும்.
+                    <strong className="text-white">6. தரவுப் பாதுகாப்பு (DPDP Act):</strong> வாடிக்கையாளர்களின் தனிப்பட்ட விவரங்களை மூன்றாம் நபர்களுக்கு விற்கவோ தவறாகப் பயன்படுத்தவோ கூடாது. போர்டல் Login விவரங்களை ரகசியமாகப் பாதுகாக்க வேண்டும்.
                   </p>
                   <p>
-                    <strong className="text-white">7. அறிவுசார் சொத்துரிமை (IP Rights):</strong> நம்ம பூமி 360° லோகோ, மென்பொருள் மற்றும் ID Card ஆகியவை நிறுவனத்தின் தனிப்பட்ட சொத்துக்களாகும்.
+                    <strong className="text-white">7. அறிவுசார் சொத்துரிமை (IP Rights):</strong> நம்ம பூமி 360 லோகோ, மென்பொருள் மற்றும் ID Card ஆகியவை நிறுவனத்தின் தனிப்பட்ட சொத்துக்களாகும்.
                   </p>
                   <p>
                     <strong className="text-white">8. கணக்கு ரத்து செய்யும் அதிகாரம் (Termination):</strong> விதிமுறை மீறல் அல்லது புகார்கள் நிரூபிக்கப்பட்டால் முன்னறிவிப்பின்றி பார்ட்னர் கணக்கை ரத்து செய்யும் முழு அதிகாரம் நிர்வாகத்திற்கு உண்டு.
                   </p>
                   <p>
-                    <strong className="text-white">9. சட்ட வரம்பு (Jurisdiction):</strong> இந்த ஒப்பந்தம் இந்தியச் சட்டங்களுக்கு உட்பட்டது; அனைத்துச் சட்ட நடவடிக்கைகளும் தமிழ்நாடு, காஞ்சிபுரம் / செங்கல்பட்டு மாவட்ட நீதிமன்றங்களின் அதிகார வரம்பிற்கு மட்டுமே உட்பட்டதாகும்.
+                    <strong className="text-white">9. சட்ட வரம்பு (Jurisdiction):</strong> இந்த ஒப்பந்தம் இந்தியச் சட்டங்களுக்கு உட்பட்டது; அனைத்துச் சட்ட நடவடிக்கைகளும் தமிழ்நாடு நீதிமன்றங்களின் அதிகார வரம்பிற்கு மட்டுமே உட்பட்டதாகும்.
                   </p>
                 </div>
 
