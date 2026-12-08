@@ -228,10 +228,10 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
           <button
             type="button"
             onClick={() => (onOpenMediaStudio ? onOpenMediaStudio() : setActiveTab('ads'))}
-            className="text-left group bg-slate-900 border border-slate-700 hover:border-purple-400 rounded-2xl p-5 text-white shadow-lg flex flex-col justify-between transition"
+            className="text-left group bg-white border border-slate-200 hover:border-purple-500 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
           >
             <div>
-              <span className="inline-flex p-2.5 rounded-xl bg-purple-500/20 text-purple-300 mb-3">
+              <span className="inline-flex p-2.5 rounded-xl bg-purple-50 text-purple-700 mb-3">
                 <Palette className="w-5 h-5" />
               </span>
               <h3 className="text-sm font-extrabold">AI விளம்பர போஸ்டர் & மீடியா ஸ்டுடியோ</h3>
@@ -239,7 +239,7 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
                 ரியல் எஸ்டேட், கடைகள் & தொழில்களுக்கு நொடியில் HD தமிழ் போஸ்டர் & WhatsApp வாசகம்.
               </p>
             </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-purple-300 group-hover:translate-x-1 transition">
+            <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-purple-700 group-hover:translate-x-1 transition">
               இப்போதே திறக்கவும் <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </button>
@@ -248,9 +248,9 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
 
       {/* டேப் 3: 12 துறைகளுக்கான நேரடி அரசு இணையதள இணைப்புகள் */}
       {activeTab === 'govt' && (
-        <div className="bg-slate-900 border border-slate-700 rounded-3xl p-4 sm:p-6 text-white shadow-xl">
+        <div className="bg-white border border-slate-200/90 rounded-3xl p-4 sm:p-6 text-slate-900 shadow-sm">
           <div className="mb-4">
-            <span className="text-[11px] font-bold text-amber-300">
+            <span className="text-[11px] font-extrabold text-emerald-700 tracking-wide">
               VERIFIED OFFICIAL PORTALS • நம்பகமான அரசு இணையதளங்கள்
             </span>
             <h3 className="text-base sm:text-lg font-extrabold mt-0.5">
@@ -262,9 +262,9 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
             {GOVT_PORTAL_GROUPS.map((group, idx) => (
               <div
                 key={idx}
-                className="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2.5"
+                className="bg-slate-50/90 border border-slate-200/80 hover:border-emerald-300 rounded-2xl p-4 space-y-2.5 transition"
               >
-                <h4 className="text-xs font-extrabold text-emerald-300 border-b border-slate-800 pb-2">
+                <h4 className="text-xs font-extrabold text-emerald-800 border-b border-slate-200 pb-2">
                   {group.title}
                 </h4>
                 <ul className="space-y-2">
@@ -274,10 +274,10 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between text-xs text-slate-200 hover:text-amber-300 transition py-1"
+                        className="flex items-center justify-between text-xs font-medium text-slate-700 hover:text-emerald-700 transition py-1"
                       >
                         <span>{item.label}</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-emerald-400 shrink-0 ml-2" />
+                        <ExternalLink className="w-3.5 h-3.5 text-emerald-600 shrink-0 ml-2" />
                       </a>
                     </li>
                   ))}
