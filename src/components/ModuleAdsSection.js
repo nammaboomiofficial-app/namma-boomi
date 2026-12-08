@@ -138,6 +138,7 @@ const ALL_DISTRICT_NAMES = Object.keys(DISTRICT_TALUKS);
 export default function ModuleAdsSection({ 
   selectedDistrict: propDistrict, 
   moduleKey = 'all', 
+  title = "உள்ளூர் வர்த்தக விளம்பரங்கள்",
   onPostAdClick 
 }) {
   const [ads, setAds] = useState([]);
@@ -227,6 +228,7 @@ export default function ModuleAdsSection({
         const apiAds = (result && result.success && Array.isArray(result.data)) ? result.data : [];
         setAds([...filteredLocal, ...apiAds]);
       } catch (err) {
+        console.warn('விளம்பரங்கள் API தற்காலிகமாக இல்லை, உள்ளூர் விளம்பரங்கள் காட்டப்படுகின்றன.');
         setAds(filteredLocal);
       } finally {
         setLoading(false);
@@ -273,7 +275,7 @@ export default function ModuleAdsSection({
                   : 'தமிழ்நாடு - அனைத்து மாவட்ட வர்த்தக விளம்பரங்கள்'}
               </span>
             </h4>
-            <p className="text-[11px] text-slate-700 font-medium mt-0.5">
+            <p className="text-[11px] text-slate-400 mt-0.5">
             </p>
           </div>
         </div>
@@ -287,7 +289,7 @@ export default function ModuleAdsSection({
           
           {/* மாவட்டத் தேர்வு (38 மாவட்டங்கள்) */}
           <div className="flex items-center gap-1.5">
-            <label htmlFor="district-select" className="text-xs font-bold text-slate-800 font-bold whitespace-nowrap">
+            <label htmlFor="district-select" className="text-xs font-bold text-slate-300 whitespace-nowrap">
               🏛️ மாவட்டம்:
             </label>
             <select
@@ -298,11 +300,11 @@ export default function ModuleAdsSection({
                 setCurrentDistrict(newDist);
                 setSelectedTaluk('அனைத்தும்');
               }}
-              className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-900 font-semibold text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
+              className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
             >
               <option value="அனைத்தும்">அனைத்து மாவட்டங்கள் (All 38)</option>
               {ALL_DISTRICT_NAMES.map((dist, idx) => (
-                <option key={idx} value={dist} className="bg-slate-900 text-slate-900 font-semibold">
+                <option key={idx} value={dist} className="bg-slate-900 text-slate-200">
                   {dist}
                 </option>
               ))}
@@ -325,7 +327,7 @@ export default function ModuleAdsSection({
                     className={`px-2.5 py-0.5 rounded-full text-xs font-bold transition-all duration-200 ${
                       selectedRadius === r
                         ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                        : 'text-slate-800 font-bold hover:text-white hover:bg-slate-800'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-800'
                     }`}
                   >
                     {r} கி.மீ
@@ -338,18 +340,18 @@ export default function ModuleAdsSection({
           {/* தாலுகா தேர்வு - மாவட்டம் தேர்வானால் மட்டுமே அதன் தாலுகாக்கள் வரும் */}
           {currentDistrict && currentDistrict !== 'அனைத்தும்' && availableTaluks.length > 0 && (
             <div className="flex items-center gap-1.5">
-              <label htmlFor="taluk-filter" className="text-xs font-bold text-slate-800 font-bold whitespace-nowrap">
+              <label htmlFor="taluk-filter" className="text-xs font-bold text-slate-300 whitespace-nowrap">
                 📍 தாலுகா:
               </label>
               <select
                 id="taluk-filter"
                 value={selectedTaluk}
                 onChange={(e) => setSelectedTaluk(e.target.value)}
-                className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-900 font-semibold text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
+                className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
               >
                 <option value="அனைத்தும்">அனைத்து தாலுகாக்களும் (All)</option>
                 {availableTaluks.map((item, idx) => (
-                  <option key={idx} value={item.ta} className="bg-slate-900 text-slate-900 font-semibold">
+                  <option key={idx} value={item.ta} className="bg-slate-900 text-slate-200">
                     {item.ta} ({item.en})
                   </option>
                 ))}
@@ -382,7 +384,7 @@ export default function ModuleAdsSection({
             className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium transition flex items-center gap-1 ${
               activeCategory === cat.key
                 ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-slate-800 text-slate-800 font-bold hover:bg-slate-700 border border-slate-700'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
             }`}
           >
             <span>{cat.icon}</span>
@@ -453,7 +455,7 @@ export default function ModuleAdsSection({
     <span className="text-[11px] font-semibold text-emerald-400/90 tracking-wide">
       நம்ம பூமி 360
     </span>
-    <span className="text-[10px] text-slate-700 font-medium">
+    <span className="text-[10px] text-slate-400">
       சரிபார்க்கப்பட்ட விளம்பரம்
     </span>
   </div>
@@ -463,7 +465,7 @@ export default function ModuleAdsSection({
                   <div className="flex items-center space-x-2 mb-1.5 flex-wrap gap-1">
                     <span className="text-[10px] bg-slate-700 text-emerald-300 font-semibold px-2 py-0.5 rounded flex items-center space-x-1">
                       <span>📍 {ad.taluk || ad.district}</span>
-                      {ad.pincode && <span className="text-slate-800 font-bold font-mono">({ad.pincode})</span>}
+                      {ad.pincode && <span className="text-slate-300 font-mono">({ad.pincode})</span>}
                     </span>
                   </div>
 
@@ -483,7 +485,7 @@ export default function ModuleAdsSection({
                         </span>
                       )}
                       {ad.extra_details.unitOrRole && (
-                        <span className="px-2 py-0.5 text-[10px] bg-slate-800 border border-slate-600 text-slate-800 font-bold rounded">
+                        <span className="px-2 py-0.5 text-[10px] bg-slate-800 border border-slate-600 text-slate-300 rounded">
                           📐 {ad.extra_details.unitOrRole}
                         </span>
                       )}
@@ -495,14 +497,14 @@ export default function ModuleAdsSection({
                     </div>
                   )}
 
-                  <p className="text-[11px] text-slate-800 font-bold mb-3 line-clamp-2 leading-relaxed">
+                  <p className="text-[11px] text-slate-300 mb-3 line-clamp-2 leading-relaxed">
                     {ad.ad_description}
                   </p>
                 </div>
 
                 <div className="p-4 pt-2 border-t border-slate-700/80 flex items-center justify-between text-xs mt-auto">
                   <div className="flex flex-col">
-                    <span className="text-[11px] text-slate-700 font-medium">
+                    <span className="text-[11px] text-slate-400">
                       {ad.contact_person || 'தொடர்புக்கு'}
                     </span>
                     <span className="text-[11px] font-mono text-emerald-400 font-semibold">
