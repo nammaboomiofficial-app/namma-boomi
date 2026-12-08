@@ -962,9 +962,9 @@ window.open(url, '_blank');
                     <div
                       key={land.id}
                       onClick={() => setSelectedLandDetail(land)}
-                      className="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer shadow-lg group"
+                      className="bg-white border border-slate-200 hover:border-emerald-500/50 transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer shadow-lg group"
                     >
-                      <div className="relative h-44 w-full overflow-hidden bg-slate-950">
+                      <div className="relative h-44 w-full overflow-hidden bg-slate-50">
                         <img
                           src={
   (land.images && land.images[0]) || 
@@ -983,13 +983,13 @@ window.open(url, '_blank');
       e.stopPropagation();
       setActiveVideo({ url: land.videoUrl, title: land.title });
     }}
-    className="absolute bottom-2 right-2 z-10 bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5 shadow-lg transition-transform hover:scale-105"
+    className="absolute bottom-2 right-2 z-10 bg-red-600 hover:bg-red-500 text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1.5 shadow-lg transition-transform hover:scale-105"
   >
     <span>▶</span> நேரலை வீடியோ
   </button>
 )}
                         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
-                          <span className="bg-slate-950/90 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded">
+                          <span className="bg-slate-50/90 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded">
                             {land.seller_type || land.badge || 'நேரடி உரிமையாளர்'}
                           </span>
                           {land.verifiedBoundary && (
@@ -1013,7 +1013,7 @@ window.open(url, '_blank');
 
                       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div>
-                          <h3 className="font-bold text-sm text-white line-clamp-1 mb-1.5">
+                          <h3 className="font-bold text-sm text-slate-900 line-clamp-1 mb-1.5">
                             {land.title}
                           </h3>
 
@@ -1024,7 +1024,7 @@ window.open(url, '_blank');
                             </div>
                             <div className="flex items-center gap-1">
                               <span className="text-emerald-400">📜</span>
-                              <span>சர்வே எண்: <strong className="text-slate-200">#{land.survey_number || land.surveyNo || '-'}</strong></span>
+                              <span>சர்வே எண்: <strong className="text-slate-800">#{land.survey_number || land.surveyNo || '-'}</strong></span>
                             </div>
                             <div className="flex items-center gap-1">
                               <span className="text-sky-400">💧</span>
@@ -1033,7 +1033,7 @@ window.open(url, '_blank');
                           </div>
                         </div>
 
-                        <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800/80 flex items-center justify-between">
+                        <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 flex items-center justify-between">
                           <div>
                             <div className="text-[9px] text-slate-100">கேட்கும் விலை:</div>
                            <div className="text-base font-black text-emerald-400">{land.askingPrice || (land.total_price ? `₹${Number(land.total_price).toLocaleString('en-IN')}` : 'விலை விவரம் இல்லை')}</div>
@@ -1059,14 +1059,14 @@ window.open(url, '_blank');
   target="_blank"
   rel="noopener noreferrer"
   onClick={(e) => e.stopPropagation()}
-  className="bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-md transition-all no-underline"
+  className="bg-blue-600 hover:bg-blue-500 text-slate-900 text-[10px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-md transition-all no-underline"
 >
   <span>📍</span> மேப் பார்வை
 </a>
                           </div>
                         </div>
 
-                        <div className="space-y-2 pt-2 border-t border-slate-800/80">
+                        <div className="space-y-2 pt-2 border-t border-slate-200/80">
                           <button
                             onClick={() => setSelectedVisitPassLand(typeof land !== 'undefined' ? land : l)}
                             className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all text-xs sm:text-sm"
@@ -1077,7 +1077,7 @@ window.open(url, '_blank');
                          <button
                 type="button"
                 onClick={() => setSelectedLoanLand(land)}
-                className="w-full py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow cursor-pointer select-none active:scale-95 transition bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30"
+                className="w-full py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow cursor-pointer select-none active:scale-95 transition bg-slate-100 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30"
               >
                 <span>🏦</span> <span>கடன், EMI & ஆவண வழிகாட்டல் (DAB)</span>
               </button>
@@ -1102,7 +1102,7 @@ window.open(url, '_blank');
 
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 animate-fadeIn">
-            <div className="relative w-full max-w-2xl rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-emerald-500/40 p-4 shadow-2xl text-white">
+            <div className="relative w-full max-w-2xl rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-emerald-500/40 p-4 shadow-2xl text-slate-900">
               {/* க்ளோஸ் பட்டன் */}
               <button
                 type="button"
@@ -2709,17 +2709,17 @@ window.open(getWhatsAppUrl(msg), '_blank');
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl"
+              className="relative w-full max-w-2xl bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-2xl"
             >
-              <div className="flex items-center justify-between p-3.5 border-b border-slate-800 bg-slate-900">
-                <div className="flex items-center gap-2 text-white text-xs font-bold truncate">
+              <div className="flex items-center justify-between p-3.5 border-b border-slate-200 bg-white">
+                <div className="flex items-center gap-2 text-slate-900 text-xs font-bold truncate">
                   <span className="text-red-500">🎥</span>
                   <span className="truncate">{activeVideo.title}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveVideo(null)}
-                  className="text-slate-400 hover:text-white font-bold text-base px-2 cursor-pointer"
+                  className="text-slate-600 hover:text-slate-900 font-bold text-base px-2 cursor-pointer"
                 >
                   ✕
                 </button>
