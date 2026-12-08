@@ -363,7 +363,7 @@ window.open(url, '_blank');
                 </h1>
                 <button
                   onClick={() => setIsSellModalOpen(true)}
-                  className="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition-all shadow-sm hover:shadow-md cursor-pointer ml-2"
+                  className="bg-emerald-700 hover:bg-emerald-800 text-slate-900 text-xs font-bold px-3.5 py-1.5 rounded-full transition-all shadow-sm hover:shadow-md cursor-pointer ml-2"
                 >
                   + நிலம் விற்க
                 </button>
@@ -599,7 +599,7 @@ window.open(url, '_blank');
                   {/* + விளம்பரம் சேர்க்க பட்டன் */}
                   <button
                     onClick={() => setIsPostAdModalOpen(true)}
-                    className={`px-4 py-2 ${active.btn} text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-lg whitespace-nowrap self-end md:self-center`}
+                    className={`px-4 py-2 ${active.btn} text-slate-900 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-lg whitespace-nowrap self-end md:self-center`}
                   >
                     <span>+</span> விளம்பரம் சேர்க்க
                   </button>
@@ -632,7 +632,7 @@ window.open(url, '_blank');
                 <div className="flex items-center justify-between mb-3 px-1">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <h2 className="text-sm sm:text-base font-bold text-white tracking-wide">
+                    <h2 className="text-sm sm:text-base font-bold text-slate-900 tracking-wide">
                       நம்ம பூமி 360 டிஜிட்டல் ஆவண & சேவை மையங்கள் (Digital Studios Hub)
                     </h2>
                   </div>
@@ -656,7 +656,7 @@ window.open(url, '_blank');
                             {studio.badge}
                           </span>
                         </div>
-                        <h3 className="text-sm sm:text-base font-bold text-white mb-1">
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1">
                           {studio.title}
                         </h3>
                         <p className="text-[11.5px] text-slate-300 leading-relaxed line-clamp-2">
@@ -666,7 +666,7 @@ window.open(url, '_blank');
                       <div className="mt-3.5 pt-2.5 border-t border-slate-200/80">
                         <Link
                           href={studio.link}
-                          className={`w-full inline-flex items-center justify-center gap-1.5 ${studio.btnBg} text-white text-xs font-bold py-2 px-3 rounded-xl shadow transition`}
+                          className={`w-full inline-flex items-center justify-center gap-1.5 ${studio.btnBg} text-slate-900 text-xs font-bold py-2 px-3 rounded-xl shadow transition`}
                         >
                           <span>{studio.btnText}</span>
                           <span>→</span>
@@ -705,7 +705,7 @@ window.open(url, '_blank');
             {/* கீழே தமிழ்நாடு வணிகக் கூட்டமைப்பு கார்டு */}
             <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-950/40 to-slate-900 border border-emerald-500/30 p-6 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
               <div className="space-y-1.5 text-center md:text-left">
-                <h3 className="text-lg md:text-xl font-bold text-white flex items-center justify-center md:justify-start gap-2">
+                <h3 className="text-lg md:text-xl font-bold text-slate-900 flex items-center justify-center md:justify-start gap-2">
                   <span className="text-2xl">🤝</span> நம்ம பூமி வணிகக் கூட்டமைப்பு (Partner with Us)
                 </h3>
                 <p className="text-xs md:text-sm text-slate-300 max-w-xl">
@@ -713,7 +713,7 @@ window.open(url, '_blank');
               </div>
               <button
                 onClick={() => window.open(getWhatsAppUrl('வணக்கம் நம்ம பூமி 360 வணிகக் கூட்டமைப்பு (Partner with Us) பற்றி விவரம் அறிய விரும்புகிறேன்.'), '_blank')}
-                className="whitespace-nowrap px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg hover:shadow-emerald-500/30 transition-all flex items-center gap-2 border border-emerald-400/30"
+                className="whitespace-nowrap px-7 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-slate-900 font-bold text-sm shadow-lg hover:shadow-emerald-500/30 transition-all flex items-center gap-2 border border-emerald-400/30"
               >
                 <span>வாட்ஸ்அப் மூலம் இணைய</span>
                 <span className="text-base">💬</span>
@@ -732,7 +732,7 @@ window.open(url, '_blank');
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-2xl">🧮</span>
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
                     பத்திரப் பதிவு & முத்திரைத் தாள் கால்குலேட்டர்
                     <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">TN 2026 விதிகள்</span>
                   </h3>
@@ -751,7 +751,7 @@ window.open(url, '_blank');
                   value={calcLandValue}
                   onChange={(e) => setCalcLandValue(Number(e.target.value))}
                   placeholder="நிலத்தின் மதிப்பை உள்ளிடவும்"
-                  className="w-full px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 text-xs sm:text-sm font-semibold focus:outline-none focus:border-emerald-500"
                 />
 
                 {/* Quick Value Chips */}
@@ -766,7 +766,7 @@ window.open(url, '_blank');
                       key={chip.val}
                       type="button"
                       onClick={() => setCalcLandValue(chip.val)}
-                      className="px-2.5 py-1 rounded-lg text-[11px] bg-slate-100/90 text-slate-300 border border-slate-200 hover:border-emerald-500 hover:text-white whitespace-nowrap active:scale-95 transition-all"
+                      className="px-2.5 py-1 rounded-lg text-[11px] bg-slate-100/90 text-slate-300 border border-slate-200 hover:border-emerald-500 hover:text-slate-900 whitespace-nowrap active:scale-95 transition-all"
                     >
                       {chip.label}
                     </button>
@@ -786,11 +786,11 @@ window.open(url, '_blank');
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="bg-slate-100/60 p-2.5 rounded-xl border border-slate-200">
                         <p className="text-slate-100">📜 முத்திரைத் தாள் (7%)</p>
-                        <p className="text-white font-bold text-sm mt-0.5">₹ {stampDuty.toLocaleString('en-IN')}</p>
+                        <p className="text-slate-900 font-bold text-sm mt-0.5">₹ {stampDuty.toLocaleString('en-IN')}</p>
                       </div>
                       <div className="bg-slate-100/60 p-2.5 rounded-xl border border-slate-200">
                         <p className="text-slate-100">🏛️ பத்திரப் பதிவு (2%)</p>
-                        <p className="text-white font-bold text-sm mt-0.5">₹ {regFee.toLocaleString('en-IN')}</p>
+                        <p className="text-slate-900 font-bold text-sm mt-0.5">₹ {regFee.toLocaleString('en-IN')}</p>
                       </div>
                     </div>
 
@@ -825,7 +825,7 @@ window.open(url, '_blank');
                   <button
                     type="button"
                     onClick={() => setActiveMainTab('audit')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white border border-amber-700 shadow-sm hover:bg-amber-700 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-slate-900 border border-amber-700 shadow-sm hover:bg-amber-700 transition cursor-pointer"
                   >
                     <span>📜</span>
                     <span>ஆவணத் தணிக்கை</span>
@@ -850,7 +850,7 @@ window.open(url, '_blank');
                 </button>
                 <button
   onClick={() => setIsBuyerModalOpen(true)}
-  className="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white rounded-lg text-xs font-bold shadow flex items-center gap-1 transition"
+  className="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-slate-900 rounded-lg text-xs font-bold shadow flex items-center gap-1 transition"
 >
   + தேவை பதிவு
 </button>
@@ -876,7 +876,7 @@ window.open(url, '_blank');
                       onClick={() => setQuickFilter(chip.id)}
                       className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs transition-all shadow-sm active:scale-95 flex items-center gap-1.5 border ${quickFilter === chip.id
                           ? 'bg-emerald-500 text-slate-950 font-bold border-emerald-400 shadow-emerald-500/20'
-                          : 'bg-white/90 border-slate-200/80 text-slate-300 hover:border-slate-500 hover:text-white'
+                          : 'bg-white/90 border-slate-200/80 text-slate-300 hover:border-slate-500 hover:text-slate-900'
                         }`}
                     >
                       {chip.label}
@@ -1107,7 +1107,7 @@ window.open(url, '_blank');
               <button
                 type="button"
                 onClick={() => setSelectedLoanLand(null)}
-                className="absolute top-2.5 right-2.5 text-slate-400 hover:text-white p-1 rounded-full hover:bg-slate-100 transition"
+                className="absolute top-2.5 right-2.5 text-slate-400 hover:text-slate-900 p-1 rounded-full hover:bg-slate-100 transition"
               >
                 ✕
               </button>
@@ -1132,7 +1132,7 @@ window.open(url, '_blank');
                     <div className="space-y-1 text-[11px] mb-2.5">
                       <div className="flex justify-between text-slate-300">
                         <span>நில மதிப்பு:</span>
-                        <span className="font-semibold text-white">₹{rawPrice.toLocaleString('en-IN')}</span>
+                        <span className="font-semibold text-slate-900">₹{rawPrice.toLocaleString('en-IN')}</span>
                       </div>
                       <div className="flex justify-between text-slate-300">
                         <span>80% கடன்:</span>
@@ -1292,7 +1292,7 @@ window.open(url, '_blank');
             {activeMainTab === 'audit' && (
               <div className="space-y-6">
                 <section className="bg-white border border-emerald-700/40 rounded-3xl p-6 md:p-8 shadow-xl">
-                  <h3 className="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
                     <span>📜</span> சர்வே எண் உடனடி A to Z நில ஜாதகம் & சட்டத் தணிக்கை
                   </h3>
                   <p className="text-xs text-slate-100 mb-5">
@@ -1306,7 +1306,7 @@ window.open(url, '_blank');
                         <select
                           value={selectedDistrict}
                           onChange={handleDistrictChange}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-white"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
                         >
                           {Object.keys(locationData).map((d) => (
                             <option key={d} value={d}>{d}</option>
@@ -1318,7 +1318,7 @@ window.open(url, '_blank');
                         <select
                           value={selectedTaluk}
                           onChange={handleTalukChange}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-white"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
                         >
                           {Object.keys(locationData[selectedDistrict] || {}).map((t) => (
                             <option key={t} value={t}>{t}</option>
@@ -1330,7 +1330,7 @@ window.open(url, '_blank');
                         <select
                           value={selectedVillage}
                           onChange={(e) => setSelectedVillage(e.target.value)}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-white"
+                          className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
                         >
                           {(locationData[selectedDistrict]?.[selectedTaluk] || []).map((v) => (
                             <option key={v} value={v}>{v}</option>
@@ -1346,7 +1346,7 @@ window.open(url, '_blank');
                             value={searchSurveyNo}
                             onChange={(e) => setSearchSurveyNo(e.target.value)}
                             placeholder="எ.கா. 142/1B"
-                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-white"
+                            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900"
                           />
                           <button
                             type="submit"
@@ -1367,7 +1367,7 @@ window.open(url, '_blank');
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="text-xl">📜</span>
-                          <h4 className="font-extrabold text-lg text-white">
+                          <h4 className="font-extrabold text-lg text-slate-900">
                             சர்வே எண் #{surveyResult.surveyNo} - அதிகாரப்பூர்வ A to Z ஜாதகம்
                           </h4>
                         </div>
@@ -1401,7 +1401,7 @@ window.open(url, '_blank');
                                 window.open(getWhatsAppUrl(shareText, ''), '_blank');
                               }
                             }}
-                            className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-1 px-2.5 rounded-lg flex items-center gap-1 shadow-md active:scale-95 transition-all"
+                            className="bg-emerald-600 hover:bg-emerald-500 text-slate-900 text-xs font-bold py-1 px-2.5 rounded-lg flex items-center gap-1 shadow-md active:scale-95 transition-all"
                           >
                             <span>📲</span> பகிர்க
                           </button>
@@ -1432,11 +1432,11 @@ window.open(url, '_blank');
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                           <span className="text-slate-100 block text-[10px]">பட்டா எண்</span>
-                          <strong className="text-white text-sm">{surveyResult.pattaNo}</strong>
+                          <strong className="text-slate-900 text-sm">{surveyResult.pattaNo}</strong>
                         </div>
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                           <span className="text-slate-100 block text-[10px]">உரிமையாளர்</span>
-                          <strong className="text-white text-sm">{surveyResult.ownerName}</strong>
+                          <strong className="text-slate-900 text-sm">{surveyResult.ownerName}</strong>
                         </div>
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                           <span className="text-slate-100 block text-[10px]">வகைப்பாடு</span>
@@ -1444,7 +1444,7 @@ window.open(url, '_blank');
                         </div>
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                           <span className="text-slate-100 block text-[10px]">பரப்பளவு</span>
-                          <strong className="text-white text-sm">{surveyResult.extent}</strong>
+                          <strong className="text-slate-900 text-sm">{surveyResult.extent}</strong>
                         </div>
                       </div>
                     </div>
@@ -1530,7 +1530,7 @@ window.open(url, '_blank');
                     <div className="flex items-center gap-3">
                       <span className="text-3xl">📜</span>
                       <div>
-                        <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
                           நிலம் வாங்கும் முன் சரிபார்க்க வேண்டிய 7 ஆவணங்கள்
                           <span className="text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full">A to Z வழிகாட்டி</span>
                         </h3>
@@ -1588,7 +1588,7 @@ window.open(url, '_blank');
                       <div key={item.step} className="bg-white/90 border border-slate-200 hover:border-emerald-500/40 rounded-xl p-4 transition-all flex gap-3">
                         <span className="text-emerald-400 font-mono font-black text-lg">{item.step}</span>
                         <div>
-                          <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+                          <h4 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
                             <span>{item.icon}</span> {item.title}
                           </h4>
                           <p className="text-xs text-slate-100 mt-1 leading-relaxed">{item.desc}</p>
@@ -1623,7 +1623,7 @@ window.open(url, '_blank');
               <div className="mt-4 bg-white border border-slate-200 rounded-3xl p-6 md:p-8 max-w-2xl mx-auto shadow-2xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">📢</span>
-                  <h3 className="text-xl font-bold text-white">உங்கள் நிலத்தை நேரடி விற்பனைக்கு பட்டியலிடுங்கள்</h3>
+                  <h3 className="text-xl font-bold text-slate-900">உங்கள் நிலத்தை நேரடி விற்பனைக்கு பட்டியலிடுங்கள்</h3>
                 </div>
                 <p className="text-xs text-slate-100 mb-6">
                   இடைத்தரகர்கள் இன்றி, உண்மையான வாங்குபவர்களிடம் இருந்து நேரடியாக அழைப்புகள் மற்றும் விசிட் பாஸ்களைப் பெறுங்கள்.
@@ -1645,7 +1645,7 @@ window.open(url, '_blank');
                         value={sellForm.ownerName}
                         onChange={(e) => setSellForm({ ...sellForm, ownerName: e.target.value })}
                         placeholder="முழுப் பெயர் (பட்டாப்படி)"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1656,7 +1656,7 @@ window.open(url, '_blank');
                         value={sellForm.phone}
                         onChange={(e) => setSellForm({ ...sellForm, phone: e.target.value })}
                         placeholder="10 இலக்க மொபைல் எண்"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1667,7 +1667,7 @@ window.open(url, '_blank');
                       <select
                         value={sellForm.district}
                         onChange={(e) => setSellForm({ ...sellForm, district: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-900 focus:outline-none"
                       >
                         <option value="செங்கல்பட்டு">செங்கல்பட்டு</option>
                         <option value="காஞ்சிபுரம்">காஞ்சிபுரம்</option>
@@ -1681,7 +1681,7 @@ window.open(url, '_blank');
                         value={sellForm.village}
                         onChange={(e) => setSellForm({ ...sellForm, village: e.target.value })}
                         placeholder="எ.கா. திருப்போரூர்"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1692,7 +1692,7 @@ window.open(url, '_blank');
                         value={sellForm.surveyNo}
                         onChange={(e) => setSellForm({ ...sellForm, surveyNo: e.target.value })}
                         placeholder="எ.கா. 142/1B"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1706,7 +1706,7 @@ window.open(url, '_blank');
                         value={sellForm.extent}
                         onChange={(e) => setSellForm({ ...sellForm, extent: e.target.value })}
                         placeholder="எ.கா. 2,400 ச.அடி"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1717,7 +1717,7 @@ window.open(url, '_blank');
                         value={sellForm.askingPrice}
                         onChange={(e) => setSellForm({ ...sellForm, askingPrice: e.target.value })}
                         placeholder="எ.கா. 1,800"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1779,7 +1779,7 @@ window.open(url, '_blank');
                   <span className="inline-block px-3 py-1 bg-blue-500/20 text-blue-300 text-xs font-semibold rounded-full mb-2 border border-blue-500/40">
                     🎓 கல்வி & எதிர்கால வழிகாட்டி மையம்
                   </span>
-                  <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+                  <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
                     <span>நம்ம பூமி கல்வி 360</span>
                   </h2>
                   <p className="text-sm text-slate-300 mt-1">
@@ -1791,21 +1791,21 @@ window.open(url, '_blank');
                 <div className="flex flex-wrap gap-2 bg-white/90 p-1.5 rounded-xl border border-slate-200">
                   <button
                     onClick={() => setEducationSubTab('pathway')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'pathway' ? 'bg-blue-600 text-white shadow' : 'text-slate-100 hover:text-white'
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'pathway' ? 'bg-blue-600 text-slate-900 shadow' : 'text-slate-100 hover:text-slate-900'
                       }`}
                   >
                     🎯 என்ன படித்தால் என்ன ஆகலாம்?
                   </button>
                   <button
                     onClick={() => setEducationSubTab('scholarships')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'scholarships' ? 'bg-blue-600 text-white shadow' : 'text-slate-100 hover:text-white'
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'scholarships' ? 'bg-blue-600 text-slate-900 shadow' : 'text-slate-100 hover:text-slate-900'
                       }`}
                   >
                     💰 உதவித்தொகைகள் (Scholarships)
                   </button>
                   <button
                     onClick={() => setEducationSubTab('welfare')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'welfare' ? 'bg-blue-600 text-white shadow' : 'text-slate-100 hover:text-white'
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'welfare' ? 'bg-blue-600 text-slate-900 shadow' : 'text-slate-100 hover:text-slate-900'
                       }`}
                   >
                     🏢 மாணவர் விடுதிகள் & கல்விக் கடன்
@@ -1834,7 +1834,7 @@ window.open(url, '_blank');
             {educationSubTab === 'pathway' && (
               <div className="space-y-4">
                 <div className="bg-white/80 border border-slate-200 rounded-xl p-4">
-                  <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
                     <span>🎯 உங்கள் எதிர்காலக் கனவைத் தேர்ந்தெடுங்கள் (Select Career Goal):</span>
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -2136,7 +2136,7 @@ window.open(url, '_blank');
                   <div key={idx} className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-blue-500/50 transition">
                     <div>
                       <div className="flex justify-between items-start gap-2 mb-2">
-                        <h4 className="text-sm font-bold text-white leading-tight">{item.title}</h4>
+                        <h4 className="text-sm font-bold text-slate-900 leading-tight">{item.title}</h4>
                         <span className="text-[10px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded border border-blue-500/30 whitespace-nowrap">
                           {item.badge}
                         </span>
@@ -2148,7 +2148,7 @@ window.open(url, '_blank');
                     </div>
                     <button
                       onClick={item.action}
-                      className="w-full py-2 bg-slate-100 hover:bg-blue-600 text-slate-200 hover:text-white rounded-lg text-xs font-semibold transition border border-slate-200 hover:border-blue-500"
+                      className="w-full py-2 bg-slate-100 hover:bg-blue-600 text-slate-200 hover:text-slate-900 rounded-lg text-xs font-semibold transition border border-slate-200 hover:border-blue-500"
                     >
                       விவரம் & தொடர்பு எண்கள் ↗
                     </button>
@@ -2162,7 +2162,7 @@ window.open(url, '_blank');
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
                   <span className="text-2xl">🏢</span>
-                  <h4 className="text-base font-bold text-white">இலவச அரசு மாணவர் விடுதிகள்</h4>
+                  <h4 className="text-base font-bold text-slate-900">இலவச அரசு மாணவர் விடுதிகள்</h4>
                   <p className="text-xs text-slate-300 leading-relaxed">
                     பிற்படுத்தப்பட்டோர் (BC/MBC) மற்றும் ஆதிதிராவிடர் நலத்துறை மூலமாக அனைத்து மாவட்டத் தலைநகரங்களிலும் இலவச உணவு மற்றும் தங்குமிட விடுதிகள் இயங்குகின்றன.
                   </p>
@@ -2180,7 +2180,7 @@ window.open(url, '_blank');
 
                 <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
                   <span className="text-2xl">💳</span>
-                  <h4 className="text-base font-bold text-white">CSIS வட்டியில்லாக் கல்விக் கடன்</h4>
+                  <h4 className="text-base font-bold text-slate-900">CSIS வட்டியில்லாக் கல்விக் கடன்</h4>
                   <p className="text-xs text-slate-300 leading-relaxed">
                     மத்திய அரசின் CSIS திட்டத்தின் கீழ், குடும்ப ஆண்டு வருமானம் ₹4.5 லட்சத்திற்குள் உள்ள மாணவர்களுக்கு கல்லூரி படிக்கும் காலம் வரை முழுக் கடன் வட்டியை அரசே ஏற்கும்.
                   </p>
@@ -2198,7 +2198,7 @@ window.open(url, '_blank');
 
                 <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
                   <span className="text-2xl">💼</span>
-                  <h4 className="text-base font-bold text-white">NATS படிக்கும்போதே உதவித்தொகை வேலை</h4>
+                  <h4 className="text-base font-bold text-slate-900">NATS படிக்கும்போதே உதவித்தொகை வேலை</h4>
                   <p className="text-xs text-slate-300 leading-relaxed">
                     மத்திய அரசின் தேசிய அப்ரண்டிஸ்ஷிப் (NATS) மூலம் டிப்ளமோ மற்றும் டிகிரி முடித்த/படிக்கும் மாணவர்களுக்கு முன்னணி நிறுவனங்களில் ஊக்கத்தொகையுடன் தொழிற்பயிற்சி.
                   </p>
@@ -2232,7 +2232,7 @@ window.open(url, '_blank');
             <span className="text-[11px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-0.5 rounded-full font-bold">
               PMEGP • UYEGP • MUDRA • NEEDS
             </span>
-            <h3 className="text-base sm:text-lg font-bold text-white mt-1.5">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1.5">
               வங்கி கடன் திட்ட அறிக்கை (Bank Project Report DPR Studio)
             </h3>
             <p className="text-xs text-slate-300 mt-0.5">
@@ -2241,7 +2241,7 @@ window.open(url, '_blank');
           </div>
           <Link 
             href="/msme-project" 
-            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg whitespace-nowrap shadow transition"
+            className="bg-emerald-600 hover:bg-emerald-500 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-lg whitespace-nowrap shadow transition"
           >
             அறிக்கை உருவாக்க →
           </Link>
@@ -2286,7 +2286,7 @@ window.open(url, '_blank');
               role="button"
               tabIndex={0}
               onClick={() => setSelectedLandDetail(null)}
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-50/80 hover:bg-slate-100 text-white flex items-center justify-center transition shadow z-20 border border-slate-200 cursor-pointer"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-50/80 hover:bg-slate-100 text-slate-900 flex items-center justify-center transition shadow z-20 border border-slate-200 cursor-pointer"
             >
               ✕
             </div>
@@ -2314,7 +2314,7 @@ window.open(url, '_blank');
                     </div>
                   </div>
 
-                  <h3 className="text-sm font-bold text-white line-clamp-2 leading-snug">
+                  <h3 className="text-sm font-bold text-slate-900 line-clamp-2 leading-snug">
                     {selectedLandDetail.title}
                   </h3>
 
@@ -2328,7 +2328,7 @@ window.open(url, '_blank');
                     </div>
                     <div className="text-right">
                       <span className="text-[10px] text-slate-400 block">பரப்பளவு</span>
-                      <span className="text-xs font-bold text-white">
+                      <span className="text-xs font-bold text-slate-900">
                         {selectedLandDetail.extent || selectedLandDetail.area || 'விவரம் இல்லை'}
                       </span>
                     </div>
@@ -2344,7 +2344,7 @@ window.open(url, '_blank');
                           {selectedLandDetail.ownerName[0]}
                         </div>
                         <div>
-                          <p className="font-bold text-white text-[11px] leading-tight">
+                          <p className="font-bold text-slate-900 text-[11px] leading-tight">
                             {selectedLandDetail.ownerName}
                           </p>
                           <span className="text-emerald-400 text-[9px] font-semibold">
@@ -2416,7 +2416,7 @@ window.open(url, '_blank');
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="bg-slate-50/70 p-2 rounded-xl border border-slate-200 flex justify-between items-center">
                       <span className="text-slate-400 text-[10px]">கடன் வசதி:</span>
-                      <span className="font-bold text-white text-[11px]">
+                      <span className="font-bold text-slate-900 text-[11px]">
                         {selectedLandDetail.loanEligible || '80% வங்கி கடன் வசதி'}
                       </span>
                     </div>
@@ -2482,7 +2482,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
               role="button"
               tabIndex={0}
               onClick={() => setSelectedVisitPassLand(null)}
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer z-10 border border-slate-200 select-none"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-300 hover:text-slate-900 flex items-center justify-center transition cursor-pointer z-10 border border-slate-200 select-none"
             >
               ✕
             </div>
@@ -2490,14 +2490,14 @@ window.open(getWhatsAppUrl(msg), '_blank');
             {/* Header */}
             <div className="text-center mb-3 mt-1">
               <span className="text-2xl">🎫</span>
-              <h3 className="text-base font-bold text-white mt-0.5">VIP விசிட் பாஸ் & நேரடி வழிகாட்டல்</h3>
+              <h3 className="text-base font-bold text-slate-900 mt-0.5">VIP விசிட் பாஸ் & நேரடி வழிகாட்டல்</h3>
               <p className="text-[11px] text-emerald-400 font-medium">நேரடி உரிமையாளர் எண் & GPS நேரடி வரைபடம்</p>
             </div>
 
             {/* Selected Land Summary Card */}
             <div className="bg-slate-50/80 border border-slate-200 rounded-xl p-3 mb-3 text-xs">
               <p className="text-slate-400 text-[10px] font-medium">தேர்ந்தெடுக்கப்பட்ட நிலம்:</p>
-              <p className="text-white font-bold text-xs line-clamp-1 mt-0.5">
+              <p className="text-slate-900 font-bold text-xs line-clamp-1 mt-0.5">
                 {selectedVisitPassLand.title || 'பிரீமியம் நிலம்'}
               </p>
               
@@ -2533,7 +2533,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
                   placeholder="எ.கா: குமார்"
                   value={visitorName}
                   onChange={(e) => setVisitorName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-100/90 border border-slate-200 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-100/90 border border-slate-200 text-slate-900 text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -2544,7 +2544,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
                   placeholder="10 இலக்க வாட்ஸ்அப் எண்"
                   value={visitorPhone}
                   onChange={(e) => setVisitorPhone(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-100/90 border border-slate-200 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-100/90 border border-slate-200 text-slate-900 text-xs placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
             </div>
