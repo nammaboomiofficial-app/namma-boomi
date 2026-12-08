@@ -1158,7 +1158,7 @@ window.open(url, '_blank');
                         onChange={(e) => setLoanTenure && setLoanTenure(Number(e.target.value))}
                         className="w-full accent-emerald-500 cursor-pointer h-1 bg-slate-700 rounded-lg"
                       />
-                      <div className="flex justify-between text-[9px] text-slate-500 mt-0.5">
+                      <div className="flex justify-between text-[9px] text-white font-medium mt-0.5">
                         <span>5 வருடம்</span>
                         <span>10 வருடம்</span>
                         <span>20 வருடம்</span>
