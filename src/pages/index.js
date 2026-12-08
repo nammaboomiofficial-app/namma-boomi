@@ -473,7 +473,7 @@ window.open(url, '_blank');
               border: 'border-emerald-500/30',
               accent: 'text-emerald-400',
               btn: 'bg-emerald-600 hover:bg-emerald-500',
-              badge: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
+              badge: 'bg-emerald-500/10 text-emerald-800 border-emerald-500/20',
               tags: ['இயற்கை உரம்', 'டிராக்டர் வாடகை', 'விளைபொருட்கள்', 'கால்நடைகள்']
             },
             jobs: {
@@ -561,7 +561,7 @@ window.open(url, '_blank');
               border: 'border-amber-600/30',
               accent: 'text-amber-300',
               btn: 'bg-amber-700 hover:bg-amber-600',
-              badge: 'bg-amber-600/10 text-amber-200 border-amber-600/20',
+              badge: 'bg-amber-600/10 text-amber-800 border-amber-600/20',
               tags: ['கைவினைப் பொருட்கள்', 'பாரம்பரிய நெல்', 'மண்பாண்டங்கள்', 'மரபு உணவுகள்']
             }
           };
@@ -582,14 +582,14 @@ window.open(url, '_blank');
                         நேரடி வர்த்தகம்
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 mt-1">
+                    <p className="text-xs text-slate-800 mt-1">
                       {active.desc}
                     </p>
                     
                     {/* துறை சார்ந்த குறிச்சொற்கள் (Tags) */}
                     <div className="flex flex-wrap gap-1.5 mt-2.5">
                       {active.tags.map((tag, idx) => (
-                        <span key={idx} className="text-[10px] bg-slate-100/80 text-slate-300 px-2 py-0.5 rounded-md border border-slate-200/60">
+                        <span key={idx} className="text-[10px] bg-slate-100/80 text-slate-800 px-2 py-0.5 rounded-md border border-slate-200/60">
                           #{tag}
                         </span>
                       ))}
@@ -659,7 +659,7 @@ window.open(url, '_blank');
                         <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-1">
                           {studio.title}
                         </h3>
-                        <p className="text-[11.5px] text-slate-300 leading-relaxed line-clamp-2">
+                        <p className="text-[11.5px] text-slate-800 leading-relaxed line-clamp-2">
                           {studio.desc}
                         </p>
                       </div>
@@ -708,7 +708,7 @@ window.open(url, '_blank');
                 <h3 className="text-lg md:text-xl font-bold text-slate-900 flex items-center justify-center md:justify-start gap-2">
                   <span className="text-2xl">🤝</span> நம்ம பூமி வணிகக் கூட்டமைப்பு (Partner with Us)
                 </h3>
-                <p className="text-xs md:text-sm text-slate-300 max-w-xl">
+                <p className="text-xs md:text-sm text-slate-800 max-w-xl">
                 </p>
               </div>
               <button
@@ -742,7 +742,7 @@ window.open(url, '_blank');
 
               {/* மதிப்பு உள்ளீட்டுப் பகுதி */}
               <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-3 mb-4">
-                <div className="flex justify-between items-center mb-1.5 text-xs text-slate-300">
+                <div className="flex justify-between items-center mb-1.5 text-xs text-slate-800">
                   <span>நிலத்தின் மதிப்பு (வழிகாட்டி அல்லது விற்பனை):</span>
                   <span className="text-emerald-400 font-bold text-sm">₹ {Number(calcLandValue || 0).toLocaleString('en-IN')}</span>
                 </div>
@@ -766,7 +766,7 @@ window.open(url, '_blank');
                       key={chip.val}
                       type="button"
                       onClick={() => setCalcLandValue(chip.val)}
-                      className="px-2.5 py-1 rounded-lg text-[11px] bg-slate-100/90 text-slate-300 border border-slate-200 hover:border-emerald-500 hover:text-slate-900 whitespace-nowrap active:scale-95 transition-all"
+                      className="px-2.5 py-1 rounded-lg text-[11px] bg-slate-100/90 text-slate-800 border border-slate-200 hover:border-emerald-500 hover:text-slate-900 whitespace-nowrap active:scale-95 transition-all"
                     >
                       {chip.label}
                     </button>
@@ -796,7 +796,7 @@ window.open(url, '_blank');
 
                     <div className="bg-emerald-500/10 border border-emerald-500/30 p-3 rounded-xl flex justify-between items-center">
                       <div>
-                        <p className="text-xs text-emerald-300 font-medium">💰 மொத்த அரசு கட்டணம் (9%)</p>
+                        <p className="text-xs text-emerald-800 font-medium">💰 மொத்த அரசு கட்டணம் (9%)</p>
                         <p className="text-[10px] text-slate-100 mt-0.5">*கணினி கட்டணம் & முத்திரைக் கட்டணம் தவிர்த்து</p>
                       </div>
                       <div className="text-right">
@@ -876,7 +876,7 @@ window.open(url, '_blank');
                       onClick={() => setQuickFilter(chip.id)}
                       className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs transition-all shadow-sm active:scale-95 flex items-center gap-1.5 border ${quickFilter === chip.id
                           ? 'bg-emerald-500 text-slate-950 font-bold border-emerald-400 shadow-emerald-500/20'
-                          : 'bg-white/90 border-slate-200/80 text-slate-300 hover:border-slate-500 hover:text-slate-900'
+                          : 'bg-white/90 border-slate-200/80 text-slate-800 hover:border-slate-500 hover:text-slate-900'
                         }`}
                     >
                       {chip.label}
@@ -885,7 +885,7 @@ window.open(url, '_blank');
                 </div>
                 
                 <div className="bg-white/90 border border-slate-200 p-3.5 rounded-2xl overflow-hidden">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-300 overflow-x-auto whitespace-nowrap pb-1 scrollbar-none">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-800 overflow-x-auto whitespace-nowrap pb-1 scrollbar-none">
                     <span className="shrink-0">🔍 மாவட்ட வடிகட்டி:</span>
                     {['அனைத்தும்', 'செங்கல்பட்டு', 'காஞ்சிபுரம்'].map((dist) => (
               <button
@@ -894,7 +894,7 @@ window.open(url, '_blank');
                 className={`shrink-0 px-3 py-1 rounded-lg transition ${
                   filterDistrict === dist
                     ? 'bg-emerald-500 text-slate-950 font-bold'
-                    : 'bg-slate-100 text-slate-300 hover:bg-slate-700'
+                    : 'bg-slate-100 text-slate-800 hover:bg-slate-700'
                 }`}
               >
                 {dist}
@@ -923,7 +923,7 @@ window.open(url, '_blank');
                 className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   filterCategory === cat.id
                     ? 'bg-emerald-500 text-slate-950 shadow-md'
-                    : 'bg-slate-100 text-slate-300 hover:bg-slate-700'
+                    : 'bg-slate-100 text-slate-800 hover:bg-slate-700'
                 }`}
               >
                 {cat.label}
@@ -947,7 +947,7 @@ window.open(url, '_blank');
                 className={`px-2.5 py-0.5 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
                   filterListingType === t.id
                     ? 'bg-emerald-600 text-white font-bold'
-                    : 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-400 hover:text-slate-800'
                 }`}
               >
                 {t.label}
@@ -1117,7 +1117,7 @@ window.open(url, '_blank');
                 <h3 className="text-sm font-bold text-emerald-400 flex items-center justify-center gap-1.5">
                   <span>🏛️</span> பூமி 360 - மனை சேவை மையம்
                 </h3>
-                <p className="text-[11px] text-slate-200 font-medium truncate mt-0.5">
+                <p className="text-[11px] text-slate-800 font-medium truncate mt-0.5">
                   {selectedLoanLand.title} <span className="text-slate-400">({selectedLoanLand.surveyNo || 'சரிபார்க்கப்பட்டது'})</span>
                 </p>
               </div>
@@ -1127,19 +1127,19 @@ window.open(url, '_blank');
                 {/* இடது பக்கம்: கடன் & EMI */}
                 <div className="bg-slate-100/60 rounded-xl p-3 border border-slate-200/50 flex flex-col justify-between">
                   <div>
-                    <span className="text-[11px] font-bold text-emerald-300 block mb-2">🏦 80% வங்கி கடன் & EMI</span>
+                    <span className="text-[11px] font-bold text-emerald-800 block mb-2">🏦 80% வங்கி கடன் & EMI</span>
                     
                     <div className="space-y-1 text-[11px] mb-2.5">
-                      <div className="flex justify-between text-slate-300">
+                      <div className="flex justify-between text-slate-800">
                         <span>நில மதிப்பு:</span>
                         <span className="font-semibold text-slate-900">₹{rawPrice.toLocaleString('en-IN')}</span>
                       </div>
-                      <div className="flex justify-between text-slate-300">
+                      <div className="flex justify-between text-slate-800">
                         <span>80% கடன்:</span>
                         <span className="font-bold text-emerald-400">₹{loanAmount.toLocaleString('en-IN')}</span>
                       </div>
                       <div className="flex justify-between items-center pt-1 border-t border-slate-200/60">
-                        <span className="text-slate-200 font-medium">மாத EMI:</span>
+                        <span className="text-slate-800 font-medium">மாத EMI:</span>
                         <span className="text-sm font-extrabold text-emerald-400">
                           ₹{emi.toLocaleString('en-IN')}<span className="text-[9px] text-slate-400">/மா</span>
                         </span>
@@ -1150,7 +1150,7 @@ window.open(url, '_blank');
                     <div className="mb-3">
                       <div className="flex justify-between text-[10px] text-slate-400 mb-0.5">
                         <span>கால அளவு:</span>
-                        <span className="font-bold text-emerald-300">{loanTenure || 10} ஆண்டுகள்</span>
+                        <span className="font-bold text-emerald-800">{loanTenure || 10} ஆண்டுகள்</span>
                       </div>
                       <input
                         type="range"
@@ -1221,7 +1221,7 @@ window.open(url, '_blank');
                             `✅ இந்த நிலத்தை அளவீடு செய்ய சர்வேயர் வழிகாட்டல் தர வேண்டுகிறேன்.`;
                           window.open(getWhatsAppUrl(msg), '_blank');
                         }}
-                        className="p-2 bg-slate-100 hover:bg-slate-700/80 border border-emerald-500/30 rounded-lg text-left text-emerald-300 transition"
+                        className="p-2 bg-slate-100 hover:bg-slate-700/80 border border-emerald-500/30 rounded-lg text-left text-emerald-800 transition"
                       >
                         <div className="text-[11px] font-bold leading-tight">📐 DGPS சர்வேயர்</div>
                         <div className="text-[9px] text-slate-400 mt-0.5">எல்லை நிர்ணயம்</div>
@@ -1410,7 +1410,7 @@ window.open(url, '_blank');
                           <button
                             type="button"
                             onClick={() => window.print()}
-                            className="bg-slate-100 hover:bg-slate-700 text-slate-200 border border-slate-200 text-xs font-semibold py-1 px-2.5 rounded-lg flex items-center gap-1 active:scale-95 transition-all"
+                            className="bg-slate-100 hover:bg-slate-700 text-slate-800 border border-slate-200 text-xs font-semibold py-1 px-2.5 rounded-lg flex items-center gap-1 active:scale-95 transition-all"
                           >
                             <span>🖨️</span> PDF
                           </button>
@@ -1464,7 +1464,7 @@ window.open(url, '_blank');
                         </div>
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                           <span className="text-slate-100 block text-[10px]">எதிர்கால வளர்ச்சி</span>
-                          <span className="text-slate-300 text-[11px] block mt-0.5">{surveyResult.futureGrowth}</span>
+                          <span className="text-slate-800 text-[11px] block mt-0.5">{surveyResult.futureGrowth}</span>
                         </div>
                       </div>
                     </div>
@@ -1478,14 +1478,14 @@ window.open(url, '_blank');
                           <span className="text-xl">💧</span>
                           <div>
                             <strong className="text-sky-400 block mb-0.5">நிலத்தடி நீர் மட்டம்</strong>
-                            <p className="text-slate-300 text-[11px]">{surveyResult.waterLevel}</p>
+                            <p className="text-slate-800 text-[11px]">{surveyResult.waterLevel}</p>
                           </div>
                         </div>
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2.5">
                           <span className="text-xl">🧱</span>
                           <div>
                             <strong className="text-amber-400 block mb-0.5">மண்ணின் கட்டிடத் தாங்குதிறன்</strong>
-                            <p className="text-slate-300 text-[11px]">{surveyResult.soilType}</p>
+                            <p className="text-slate-800 text-[11px]">{surveyResult.soilType}</p>
                           </div>
                         </div>
                       </div>
@@ -1498,7 +1498,7 @@ window.open(url, '_blank');
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                         {surveyResult.legalChecks.map((chk, idx) => (
                           <div key={idx} className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
-                            <span className="text-slate-300 font-medium">{chk.label}</span>
+                            <span className="text-slate-800 font-medium">{chk.label}</span>
                             <span className="text-emerald-400 font-bold bg-emerald-950/60 border border-emerald-800/80 px-2 py-0.5 rounded text-[11px]">
                               {chk.status} ✓
                             </span>
@@ -1600,7 +1600,7 @@ window.open(url, '_blank');
                   {/* Legal Help Call to Action */}
                   <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs text-emerald-300 font-bold">சட்ட ஆவணங்களை நிபுணர்களைக் கொண்டு சரிபார்க்க வேண்டுமா?</p>
+                      <p className="text-xs text-emerald-800 font-bold">சட்ட ஆவணங்களை நிபுணர்களைக் கொண்டு சரிபார்க்க வேண்டுமா?</p>
                       <p className="text-[11px] text-slate-100">எங்கள் சட்ட ஆலோசகர்கள் மூலம் உங்கள் ஆவணங்களை முழுமையாகத் தணிக்கை செய்து அறிக்கை பெறலாம்.</p>
                     </div>
                     <button
@@ -1638,7 +1638,7 @@ window.open(url, '_blank');
                 <form onSubmit={handleSellSubmit} className="space-y-4 text-xs">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-slate-300 font-semibold mb-1 block">உரிமையாளர் பெயர் *</label>
+                      <label className="text-slate-800 font-semibold mb-1 block">உரிமையாளர் பெயர் *</label>
                       <input
                         type="text"
                         required
@@ -1649,7 +1649,7 @@ window.open(url, '_blank');
                       />
                     </div>
                     <div>
-                      <label className="text-slate-300 font-semibold mb-1 block">தொடர்பு எண் *</label>
+                      <label className="text-slate-800 font-semibold mb-1 block">தொடர்பு எண் *</label>
                       <input
                         type="tel"
                         required
@@ -1663,7 +1663,7 @@ window.open(url, '_blank');
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                      <label className="text-slate-300 font-semibold mb-1 block">மாவட்டம் *</label>
+                      <label className="text-slate-800 font-semibold mb-1 block">மாவட்டம் *</label>
                       <select
                         value={sellForm.district}
                         onChange={(e) => setSellForm({ ...sellForm, district: e.target.value })}
@@ -1674,7 +1674,7 @@ window.open(url, '_blank');
                       </select>
                     </div>
                     <div>
-                      <label className="text-slate-300 font-semibold mb-1 block">கிராமம் / பகுதி *</label>
+                      <label className="text-slate-800 font-semibold mb-1 block">கிராமம் / பகுதி *</label>
                       <input
                         type="text"
                         required
@@ -1685,7 +1685,7 @@ window.open(url, '_blank');
                       />
                     </div>
                     <div>
-                      <label className="text-slate-300 font-semibold mb-1 block">சர்வே எண் *</label>
+                      <label className="text-slate-800 font-semibold mb-1 block">சர்வே எண் *</label>
                       <input
                         type="text"
                         required
@@ -1699,7 +1699,7 @@ window.open(url, '_blank');
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-slate-300 font-semibold mb-1 block">பரப்பளவு *</label>
+                      <label className="text-slate-800 font-semibold mb-1 block">பரப்பளவு *</label>
                       <input
                         type="text"
                         required
@@ -1710,7 +1710,7 @@ window.open(url, '_blank');
                       />
                     </div>
                     <div>
-                      <label className="text-slate-300 font-semibold mb-1 block">எதிர்பார்க்கும் விலை (சதுர அடிக்கு ₹) *</label>
+                      <label className="text-slate-800 font-semibold mb-1 block">எதிர்பார்க்கும் விலை (சதுர அடிக்கு ₹) *</label>
                       <input
                         type="text"
                         required
@@ -1782,7 +1782,7 @@ window.open(url, '_blank');
                   <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
                     <span>நம்ம பூமி கல்வி 360</span>
                   </h2>
-                  <p className="text-sm text-slate-300 mt-1">
+                  <p className="text-sm text-slate-800 mt-1">
                     "என்ன படித்தால் என்ன ஆகலாம்?" வழிகாட்டி • அரசு & தனியார் உதவித்தொகைகள் • இலவச விடுதிகள் & கல்விக் கடன்
                   </p>
                 </div>
@@ -1817,15 +1817,15 @@ window.open(url, '_blank');
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 pt-4 border-t border-slate-200 text-xs">
                 <div className="bg-white/60 p-2.5 rounded-lg border border-blue-500/20 flex items-center gap-2">
                   <span className="text-pink-400 font-bold">👩 புதுமைப் பெண்:</span>
-                  <span className="text-slate-300">கல்லூரி மாணவிகளுக்கு மாதம் ₹1,000</span>
+                  <span className="text-slate-800">கல்லூரி மாணவிகளுக்கு மாதம் ₹1,000</span>
                 </div>
                 <div className="bg-white/60 p-2.5 rounded-lg border border-blue-500/20 flex items-center gap-2">
                   <span className="text-blue-400 font-bold">👨 தமிழ்ப் புதல்வன்:</span>
-                  <span className="text-slate-300">கல்லூரி மாணவர்களுக்கு மாதம் ₹1,000</span>
+                  <span className="text-slate-800">கல்லூரி மாணவர்களுக்கு மாதம் ₹1,000</span>
                 </div>
                 <div className="bg-white/60 p-2.5 rounded-lg border border-blue-500/20 flex items-center gap-2">
                   <span className="text-emerald-400 font-bold">🏛️ 7.5% இடஒதுக்கீடு:</span>
-                  <span className="text-slate-300">அரசுப் பள்ளி மாணவர்களுக்கு முழுக் கட்டண விலக்கு</span>
+                  <span className="text-slate-800">அரசுப் பள்ளி மாணவர்களுக்கு முழுக் கட்டண விலக்கு</span>
                 </div>
               </div>
             </div>
@@ -1851,7 +1851,7 @@ window.open(url, '_blank');
                         onClick={() => setSelectedCareer(item.id)}
                         className={`p-2.5 rounded-xl text-center border transition flex flex-col items-center gap-1 ${selectedCareer === item.id
                             ? 'bg-blue-600/30 border-blue-500 text-blue-200'
-                            : 'bg-slate-100/60 border-slate-200 text-slate-300 hover:bg-slate-100'
+                            : 'bg-slate-100/60 border-slate-200 text-slate-800 hover:bg-slate-100'
                           }`}
                       >
                         <span className="text-2xl">{item.icon}</span>
@@ -1868,31 +1868,31 @@ window.open(url, '_blank');
                       <h4 className="text-lg font-bold text-emerald-400 flex items-center gap-2">
                         🌾 வேளாண் அலுவலர் (Agricultural Officer / Bank AFO) ஆவதற்கான பாதை
                       </h4>
-                      <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-md border border-emerald-500/30">
+                      <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-800 text-xs font-semibold rounded-md border border-emerald-500/30">
                         ஆரம்ப ஊதியம்: ₹40,000 - ₹65,000/மாதம்
                       </span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">1. பள்ளிப் படிப்பு (11 & 12)</p>
-                        <p className="text-slate-300 leading-relaxed">பயாலஜி-மேக்ஸ் அல்லது தூய அறிவியல் (Pure Science) அல்லது வேளாண் தொழிற்கல்வி பிரிவு.</p>
+                        <p className="text-slate-800 leading-relaxed">பயாலஜி-மேக்ஸ் அல்லது தூய அறிவியல் (Pure Science) அல்லது வேளாண் தொழிற்கல்வி பிரிவு.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">2. கல்லூரி பட்டப்படிப்பு</p>
-                        <p className="text-slate-300 leading-relaxed">B.Sc (Hons) Agriculture / Horticulture / Agricultural Engineering (TNAU & அங்கீகரிக்கப்பட்ட கல்லூரிகள்).</p>
+                        <p className="text-slate-800 leading-relaxed">B.Sc (Hons) Agriculture / Horticulture / Agricultural Engineering (TNAU & அங்கீகரிக்கப்பட்ட கல்லூரிகள்).</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">3. எழுத வேண்டிய தேர்வுகள்</p>
-                        <p className="text-slate-300 leading-relaxed">TNPSC Agricultural Officer தேர்வு, வங்கி IBPS SO (Agriculture Field Officer) தேர்வு, அல்லது ICAR JRF.</p>
+                        <p className="text-slate-800 leading-relaxed">TNPSC Agricultural Officer தேர்வு, வங்கி IBPS SO (Agriculture Field Officer) தேர்வு, அல்லது ICAR JRF.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">4. பணி வாய்ப்புகள்</p>
-                        <p className="text-slate-300 leading-relaxed">தமிழக வேளாண் விரிவாக்கத் துறை, தேசியமயமாக்கப்பட்ட வங்கிகள், விதை & உரம் உற்பத்தி நிறுவனங்கள்.</p>
+                        <p className="text-slate-800 leading-relaxed">தமிழக வேளாண் விரிவாக்கத் துறை, தேசியமயமாக்கப்பட்ட வங்கிகள், விதை & உரம் உற்பத்தி நிறுவனங்கள்.</p>
                       </div>
                     </div>
                     <button
                       onClick={() => alert("TNAU அதிகாரப்பூர்வ இணையதளம்: tnau.ac.in \nவிண்ணப்ப விவரங்கள் மற்றும் கட்-ஆப் மதிப்பெண்களை அங்கே சரிபார்க்கலாம்.")}
-                      className="w-full py-2 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-emerald-200 rounded-xl text-xs font-semibold transition"
+                      className="w-full py-2 bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-emerald-800 rounded-xl text-xs font-semibold transition"
                     >
                       TNAU வேளாண் சேர்க்கை வழிகாட்டல் பார்க்க ↗
                     </button>
@@ -1912,19 +1912,19 @@ window.open(url, '_blank');
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">1. பள்ளிப் படிப்பு (11 & 12)</p>
-                        <p className="text-slate-300 leading-relaxed">வணிகவியல் (Commerce), கணக்கியல், கணிதம் அல்லது ஏதேனும் ஒரு விருப்பப் பாடம்.</p>
+                        <p className="text-slate-800 leading-relaxed">வணிகவியல் (Commerce), கணக்கியல், கணிதம் அல்லது ஏதேனும் ஒரு விருப்பப் பாடம்.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">2. கல்லூரி பட்டப்படிப்பு</p>
-                        <p className="text-slate-300 leading-relaxed">B.Com, BBA, B.Sc, B.E அல்லது ஏதேனும் ஒரு பட்டப்படிப்பு (Any Degree with 50-60% marks).</p>
+                        <p className="text-slate-800 leading-relaxed">B.Com, BBA, B.Sc, B.E அல்லது ஏதேனும் ஒரு பட்டப்படிப்பு (Any Degree with 50-60% marks).</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">3. எழுத வேண்டிய தேர்வுகள்</p>
-                        <p className="text-slate-300 leading-relaxed">IBPS PO, SBI PO, RBI Grade B, கூட்டுறவு வங்கி உதவியாளர் தேர்வுகள்.</p>
+                        <p className="text-slate-800 leading-relaxed">IBPS PO, SBI PO, RBI Grade B, கூட்டுறவு வங்கி உதவியாளர் தேர்வுகள்.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">4. பணி வாய்ப்புகள்</p>
-                        <p className="text-slate-300 leading-relaxed">SBI, இந்தியன் வங்கி, கனரா வங்கி, கிராமப்புற வங்கிகள் மற்றும் முன்னணி தனியார் வங்கிகள்.</p>
+                        <p className="text-slate-800 leading-relaxed">SBI, இந்தியன் வங்கி, கனரா வங்கி, கிராமப்புற வங்கிகள் மற்றும் முன்னணி தனியார் வங்கிகள்.</p>
                       </div>
                     </div>
                     <button
@@ -1949,24 +1949,24 @@ window.open(url, '_blank');
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">1. பள்ளிப் படிப்பு (11 & 12)</p>
-                        <p className="text-slate-300 leading-relaxed">கணிதம் மற்றும் கணினி அறிவியல் அல்லது அறிவியல் பிரிவு (Maths mandatory).</p>
+                        <p className="text-slate-800 leading-relaxed">கணிதம் மற்றும் கணினி அறிவியல் அல்லது அறிவியல் பிரிவு (Maths mandatory).</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">2. கல்லூரி பட்டப்படிப்பு</p>
-                        <p className="text-slate-300 leading-relaxed">B.E/B.Tech (CSE, IT, AI & Data Science) அல்லது BCA, B.Sc Computer Science.</p>
+                        <p className="text-slate-800 leading-relaxed">B.E/B.Tech (CSE, IT, AI & Data Science) அல்லது BCA, B.Sc Computer Science.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">3. அவசியமான திறன்கள்</p>
-                        <p className="text-slate-300 leading-relaxed">Python, SQL, Web Full Stack, AI & Cloud அடிப்படைகள் மற்றும் புராஜெக்ட் போர்ட்ஃபோலியோ.</p>
+                        <p className="text-slate-800 leading-relaxed">Python, SQL, Web Full Stack, AI & Cloud அடிப்படைகள் மற்றும் புராஜெக்ட் போர்ட்ஃபோலியோ.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">4. பணி வாய்ப்புகள்</p>
-                        <p className="text-slate-300 leading-relaxed">சர்வதேச IT நிறுவனங்கள், ஸ்டார்ட்-அப்கள் மற்றும் வீட்டிலிருந்தே பணிபுரியும் தொலைதூர வேலைகள்.</p>
+                        <p className="text-slate-800 leading-relaxed">சர்வதேச IT நிறுவனங்கள், ஸ்டார்ட்-அப்கள் மற்றும் வீட்டிலிருந்தே பணிபுரியும் தொலைதூர வேலைகள்.</p>
                       </div>
                     </div>
                     <button
                       onClick={() => alert("நான் முதல்வன் போர்டல்: naanmudhalvan.tn.gov.in \nகல்லூரி மாணவர்களுக்கான இலவச மென்பொருள் மற்றும் AI பயிற்சி வகுப்புகள்.")}
-                      className="w-full py-2 bg-cyan-600/30 hover:bg-cyan-600/50 border border-cyan-500/50 text-cyan-200 rounded-xl text-xs font-semibold transition"
+                      className="w-full py-2 bg-cyan-600/30 hover:bg-cyan-600/50 border border-cyan-500/50 text-cyan-800 rounded-xl text-xs font-semibold transition"
                     >
                       நான் முதல்வன் இலவச தொழில்நுட்பப் பயிற்சிகள் ↗
                     </button>
@@ -1986,24 +1986,24 @@ window.open(url, '_blank');
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">1. பள்ளிப் படிப்பு (11 & 12)</p>
-                        <p className="text-slate-300 leading-relaxed">ஏதேனும் ஒரு பிரிவு (வரலாறு, தமிழ், வணிகவியல் அல்லது அறிவியல்).</p>
+                        <p className="text-slate-800 leading-relaxed">ஏதேனும் ஒரு பிரிவு (வரலாறு, தமிழ், வணிகவியல் அல்லது அறிவியல்).</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">2. கல்லூரி பட்டப்படிப்பு</p>
-                        <p className="text-slate-300 leading-relaxed">அங்கீகரிக்கப்பட்ட ஏதேனும் ஒரு பட்டப்படிப்பு (Any UG Degree - B.A, B.Sc, B.Com, B.E).</p>
+                        <p className="text-slate-800 leading-relaxed">அங்கீகரிக்கப்பட்ட ஏதேனும் ஒரு பட்டப்படிப்பு (Any UG Degree - B.A, B.Sc, B.Com, B.E).</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">3. எழுத வேண்டிய தேர்வுகள்</p>
-                        <p className="text-slate-300 leading-relaxed">UPSC Civil Services (IAS/IPS) அல்லது TNPSC Group 1 (துணை ஆட்சியர், DSP) தேர்வுகள்.</p>
+                        <p className="text-slate-800 leading-relaxed">UPSC Civil Services (IAS/IPS) அல்லது TNPSC Group 1 (துணை ஆட்சியர், DSP) தேர்வுகள்.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">4. தயாரிப்பு முறை</p>
-                        <p className="text-slate-300 leading-relaxed">NCERT & சமச்சீர் கல்வி புத்தகங்கள், தினசரி நாளிதழ் வாசிப்பு, பொது அறிவு மற்றும் நடப்பு நிகழ்வுகள்.</p>
+                        <p className="text-slate-800 leading-relaxed">NCERT & சமச்சீர் கல்வி புத்தகங்கள், தினசரி நாளிதழ் வாசிப்பு, பொது அறிவு மற்றும் நடப்பு நிகழ்வுகள்.</p>
                       </div>
                     </div>
                     <button
                       onClick={() => alert("TNPSC அதிகாரப்பூர்வ தளம்: tnpsc.gov.in \nகுரூப் 1, 2, மற்றும் 4 தேர்வு அறிவிப்புகளுக்கு இதில் விண்ணப்பிக்கலாம்.")}
-                      className="w-full py-2 bg-amber-600/30 hover:bg-amber-600/50 border border-amber-500/50 text-amber-200 rounded-xl text-xs font-semibold transition"
+                      className="w-full py-2 bg-amber-600/30 hover:bg-amber-600/50 border border-amber-500/50 text-amber-800 rounded-xl text-xs font-semibold transition"
                     >
                       TNPSC அதிகாரப்பூர்வ தேர்வு போர்டல் ↗
                     </button>
@@ -2023,19 +2023,19 @@ window.open(url, '_blank');
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">1. பள்ளிப் படிப்பு (11 & 12)</p>
-                        <p className="text-slate-300 leading-relaxed">இயற்பியல், வேதியியல், உயிரியல் (Biology / Maths mandatory).</p>
+                        <p className="text-slate-800 leading-relaxed">இயற்பியல், வேதியியல், உயிரியல் (Biology / Maths mandatory).</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">2. கல்லூரி பட்டப்படிப்பு</p>
-                        <p className="text-slate-300 leading-relaxed">MBBS, BDS, B.Sc Nursing, B.Pharm, கார்டியாக் டெக்னாலஜி, ரேடியாலஜி.</p>
+                        <p className="text-slate-800 leading-relaxed">MBBS, BDS, B.Sc Nursing, B.Pharm, கார்டியாக் டெக்னாலஜி, ரேடியாலஜி.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">3. நுழைவுத் தேர்வுகள்</p>
-                        <p className="text-slate-300 leading-relaxed">மருத்துவத்திற்கு NEET UG கட்டாயம்; நர்சிங் மற்றும் பாராமெடிக்கலுக்கு 12-ஆம் வகுப்பு கட்-ஆப் மதிப்பெண்.</p>
+                        <p className="text-slate-800 leading-relaxed">மருத்துவத்திற்கு NEET UG கட்டாயம்; நர்சிங் மற்றும் பாராமெடிக்கலுக்கு 12-ஆம் வகுப்பு கட்-ஆப் மதிப்பெண்.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">4. சிறப்புச் சலுகை</p>
-                        <p className="text-slate-300 leading-relaxed">தமிழக அரசுப் பள்ளி மாணவர்களுக்கு 7.5% மருத்துவ உள்ஒதுக்கீடு மற்றும் முழு கட்டணச் சலுகை உண்டு.</p>
+                        <p className="text-slate-800 leading-relaxed">தமிழக அரசுப் பள்ளி மாணவர்களுக்கு 7.5% மருத்துவ உள்ஒதுக்கீடு மற்றும் முழு கட்டணச் சலுகை உண்டு.</p>
                       </div>
                     </div>
                     <button
@@ -2060,19 +2060,19 @@ window.open(url, '_blank');
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">1. கல்வித் தகுதி</p>
-                        <p className="text-slate-300 leading-relaxed">10th, 12th, ITI, அக்ரி டிப்ளமோ அல்லது ஏதேனும் ஒரு பட்டப்படிப்பு போதுமானது.</p>
+                        <p className="text-slate-800 leading-relaxed">10th, 12th, ITI, அக்ரி டிப்ளமோ அல்லது ஏதேனும் ஒரு பட்டப்படிப்பு போதுமானது.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">2. தொழில் வாய்ப்புகள்</p>
-                        <p className="text-slate-300 leading-relaxed">நாட்டுக்கோழி பண்ணை, பால் பண்ணை, சொட்டுநீர் பாசனம், இயற்கை உரம், உணவு பதப்படுத்துதல்.</p>
+                        <p className="text-slate-800 leading-relaxed">நாட்டுக்கோழி பண்ணை, பால் பண்ணை, சொட்டுநீர் பாசனம், இயற்கை உரம், உணவு பதப்படுத்துதல்.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">3. அரசு மானியங்கள்</p>
-                        <p className="text-slate-300 leading-relaxed">PMEGP திட்டம் (35% வரை மானியம்), அக்ரி கிளினிக் (ACABC) திட்டம், மற்றும் NEEDS திட்டம்.</p>
+                        <p className="text-slate-800 leading-relaxed">PMEGP திட்டம் (35% வரை மானியம்), அக்ரி கிளினிக் (ACABC) திட்டம், மற்றும் NEEDS திட்டம்.</p>
                       </div>
                       <div className="bg-slate-100/60 p-3.5 rounded-xl border border-slate-200">
                         <p className="text-blue-400 font-bold mb-1">4. பயிற்சி மையங்கள்</p>
-                        <p className="text-slate-300 leading-relaxed">மாவட்ட வேளாண்மை அறிவியல் மையம் (KVK) மற்றும் நபார்டு (NABARD) பயிற்சி மையங்கள்.</p>
+                        <p className="text-slate-800 leading-relaxed">மாவட்ட வேளாண்மை அறிவியல் மையம் (KVK) மற்றும் நபார்டு (NABARD) பயிற்சி மையங்கள்.</p>
                       </div>
                     </div>
                     <button
@@ -2141,14 +2141,14 @@ window.open(url, '_blank');
                           {item.badge}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed mb-3">{item.desc}</p>
+                      <p className="text-xs text-slate-800 leading-relaxed mb-3">{item.desc}</p>
                       <div className="bg-slate-100/60 p-2 rounded-lg text-[11px] text-slate-100 mb-4 border border-slate-200/60">
-                        <strong className="text-slate-300">தகுதி: </strong>{item.target}
+                        <strong className="text-slate-800">தகுதி: </strong>{item.target}
                       </div>
                     </div>
                     <button
                       onClick={item.action}
-                      className="w-full py-2 bg-slate-100 hover:bg-blue-600 text-slate-200 hover:text-slate-900 rounded-lg text-xs font-semibold transition border border-slate-200 hover:border-blue-500"
+                      className="w-full py-2 bg-slate-100 hover:bg-blue-600 text-slate-800 hover:text-slate-900 rounded-lg text-xs font-semibold transition border border-slate-200 hover:border-blue-500"
                     >
                       விவரம் & தொடர்பு எண்கள் ↗
                     </button>
@@ -2163,7 +2163,7 @@ window.open(url, '_blank');
                 <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
                   <span className="text-2xl">🏢</span>
                   <h4 className="text-base font-bold text-slate-900">இலவச அரசு மாணவர் விடுதிகள்</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-800 leading-relaxed">
                     பிற்படுத்தப்பட்டோர் (BC/MBC) மற்றும் ஆதிதிராவிடர் நலத்துறை மூலமாக அனைத்து மாவட்டத் தலைநகரங்களிலும் இலவச உணவு மற்றும் தங்குமிட விடுதிகள் இயங்குகின்றன.
                   </p>
                   <div className="bg-slate-100/60 p-2.5 rounded-lg text-xs text-emerald-400 space-y-1">
@@ -2181,7 +2181,7 @@ window.open(url, '_blank');
                 <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
                   <span className="text-2xl">💳</span>
                   <h4 className="text-base font-bold text-slate-900">CSIS வட்டியில்லாக் கல்விக் கடன்</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-800 leading-relaxed">
                     மத்திய அரசின் CSIS திட்டத்தின் கீழ், குடும்ப ஆண்டு வருமானம் ₹4.5 லட்சத்திற்குள் உள்ள மாணவர்களுக்கு கல்லூரி படிக்கும் காலம் வரை முழுக் கடன் வட்டியை அரசே ஏற்கும்.
                   </p>
                   <div className="bg-slate-100/60 p-2.5 rounded-lg text-xs text-emerald-400 space-y-1">
@@ -2199,7 +2199,7 @@ window.open(url, '_blank');
                 <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
                   <span className="text-2xl">💼</span>
                   <h4 className="text-base font-bold text-slate-900">NATS படிக்கும்போதே உதவித்தொகை வேலை</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-800 leading-relaxed">
                     மத்திய அரசின் தேசிய அப்ரண்டிஸ்ஷிப் (NATS) மூலம் டிப்ளமோ மற்றும் டிகிரி முடித்த/படிக்கும் மாணவர்களுக்கு முன்னணி நிறுவனங்களில் ஊக்கத்தொகையுடன் தொழிற்பயிற்சி.
                   </p>
                   <div className="bg-slate-100/60 p-2.5 rounded-lg text-xs text-emerald-400 space-y-1">
@@ -2235,7 +2235,7 @@ window.open(url, '_blank');
             <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-1.5">
               வங்கி கடன் திட்ட அறிக்கை (Bank Project Report DPR Studio)
             </h3>
-            <p className="text-xs text-slate-300 mt-0.5">
+            <p className="text-xs text-slate-800 mt-0.5">
               அரசு மானியத் திட்டங்களுக்குத் தகுதியான விரிவான திட்ட அறிக்கையை (DPR) நொடியில் உருவாக்குங்கள்.
             </p>
           </div>
@@ -2305,10 +2305,10 @@ window.open(url, '_blank');
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
                     <div className="absolute bottom-2 left-2 right-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-800 border border-emerald-500/40">
                         {selectedLandDetail.category || selectedLandDetail.type || 'மனை / நிலம்'}
                       </span>
-                      <p className="text-xs text-slate-300 mt-1 truncate">
+                      <p className="text-xs text-slate-800 mt-1 truncate">
                         📍 {selectedLandDetail.village ? `${selectedLandDetail.village}, ` : ''}{selectedLandDetail.district || ''}
                       </p>
                     </div>
@@ -2340,7 +2340,7 @@ window.open(url, '_blank');
                   <div className="bg-white border border-emerald-500/40 rounded-xl p-2.5 mt-3 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-300 font-bold text-xs">
+                        <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-800 font-bold text-xs">
                           {selectedLandDetail.ownerName[0]}
                         </div>
                         <div>
@@ -2387,13 +2387,13 @@ window.open(url, '_blank');
                   
                   {/* கள விவரங்கள் */}
                   <div className="bg-slate-50/70 p-2.5 rounded-xl border border-slate-200 space-y-1.5">
-                    <div className="text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
+                    <div className="text-[11px] font-bold text-slate-800 flex items-center gap-1.5">
                       <span>📐</span> கள விவரங்கள் (Physical 360)
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="p-2 rounded-lg bg-white border border-slate-200/80">
                         <span className="text-slate-400 block text-[10px]">சர்வே எண்:</span>
-                        <span className="font-semibold text-slate-200 text-[11px]">
+                        <span className="font-semibold text-slate-800 text-[11px]">
                           {selectedLandDetail.surveyNo || 'சரிபார்க்கப்படுகிறது'}
                         </span>
                       </div>
@@ -2405,7 +2405,7 @@ window.open(url, '_blank');
                       </div>
                       <div className="col-span-2 p-2 rounded-lg bg-white border border-slate-200/80">
                         <span className="text-slate-400 block text-[10px]">நிலத்தடி நீர் ஆதாரம்:</span>
-                        <span className="font-semibold text-slate-200 text-[11px]">
+                        <span className="font-semibold text-slate-800 text-[11px]">
                           {selectedLandDetail.waterSource || selectedLandDetail.water || 'சரிபார்க்கப்படுகிறது'}
                         </span>
                       </div>
@@ -2456,7 +2456,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
                     role="button"
                     tabIndex={0}
                     onClick={() => setSelectedLandDetail(null)}
-                    className="py-2.5 px-4 rounded-xl font-semibold bg-slate-100 hover:bg-slate-700 text-slate-300 text-xs transition cursor-pointer"
+                    className="py-2.5 px-4 rounded-xl font-semibold bg-slate-100 hover:bg-slate-700 text-slate-800 text-xs transition cursor-pointer"
                   >
                     மூடு
                   </div>
@@ -2482,7 +2482,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
               role="button"
               tabIndex={0}
               onClick={() => setSelectedVisitPassLand(null)}
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-300 hover:text-slate-900 flex items-center justify-center transition cursor-pointer z-10 border border-slate-200 select-none"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-800 hover:text-slate-900 flex items-center justify-center transition cursor-pointer z-10 border border-slate-200 select-none"
             >
               ✕
             </div>
@@ -2504,7 +2504,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
               <div className="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-slate-200 text-[11px]">
                 <div>
                   <span className="text-slate-400 block text-[9px]">அமைவிடம்</span>
-                  <span className="text-slate-200 font-semibold truncate block">
+                  <span className="text-slate-800 font-semibold truncate block">
                     📍 {selectedVisitPassLand.village ? `${selectedVisitPassLand.village}, ` : ''}{selectedVisitPassLand.district || 'தமிழ்நாடு'}
                   </span>
                 </div>
@@ -2527,7 +2527,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
             {/* Inputs */}
             <div className="space-y-2.5 mb-3.5">
               <div>
-                <label className="block text-[11px] text-slate-300 mb-1 font-medium">உங்கள் பெயர்:</label>
+                <label className="block text-[11px] text-slate-800 mb-1 font-medium">உங்கள் பெயர்:</label>
                 <input
                   type="text"
                   placeholder="எ.கா: குமார்"
@@ -2538,7 +2538,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
               </div>
 
               <div>
-                <label className="block text-[11px] text-slate-300 mb-1 font-medium">வாட்ஸ்அப் எண்:</label>
+                <label className="block text-[11px] text-slate-800 mb-1 font-medium">வாட்ஸ்அப் எண்:</label>
                 <input
                   type="tel"
                   placeholder="10 இலக்க வாட்ஸ்அப் எண்"
@@ -2633,7 +2633,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
             onClick={() => setCurrentModule('land')}
             className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${currentModule === 'land'
                 ? 'text-emerald-400 font-bold scale-105'
-                : 'text-slate-100 hover:text-slate-200'
+                : 'text-slate-100 hover:text-slate-800'
               }`}
           >
             <span className="text-lg">🏡</span>
@@ -2645,7 +2645,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
             onClick={() => setCurrentModule('agri')}
             className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${currentModule === 'agri'
                 ? 'text-emerald-400 font-bold scale-105'
-                : 'text-slate-100 hover:text-slate-200'
+                : 'text-slate-100 hover:text-slate-800'
               }`}
           >
             <span className="text-lg">🌾</span>
@@ -2657,7 +2657,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
             onClick={() => setCurrentModule('finance')}
             className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${currentModule === 'finance'
                 ? 'text-emerald-400 font-bold scale-105'
-                : 'text-slate-100 hover:text-slate-200'
+                : 'text-slate-100 hover:text-slate-800'
               }`}
           >
             <span className="text-lg">🏦</span>
@@ -2669,7 +2669,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
             onClick={() => setCurrentModule('insurance')}
             className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${currentModule === 'insurance'
                 ? 'text-emerald-400 font-bold scale-105'
-                : 'text-slate-100 hover:text-slate-200'
+                : 'text-slate-100 hover:text-slate-800'
               }`}
           >
             <span className="text-lg">🛡️</span>
