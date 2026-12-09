@@ -279,7 +279,7 @@ export default function FinanceModule() {
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-2 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-500/40 px-3 py-2.5 rounded-xl text-[11px] text-slate-700 hover:text-emerald-800 transition"
+                  className="flex items-center justify-between gap-2 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 px-3 py-2.5 rounded-xl text-[11px] text-slate-700 hover:text-emerald-800 transition"
                 >
                   <span>{portal.label}</span>
                   <span className="text-emerald-700 font-bold shrink-0">↗</span>
@@ -372,22 +372,22 @@ export default function FinanceModule() {
               {NBFC_RATES.map((n, idx) => (
                 <div
                   key={idx}
-                  className="bg-white shadow-sm border border-slate-200 hover:border-purple-500/40 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
+                  className="bg-white shadow-sm border border-slate-200 hover:border-emerald-200 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
                 >
                   <div>
-                    <span className="text-[10px] font-semibold text-purple-300 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800/50 inline-block">
+                    <span className="text-[10px] font-semibold text-emerald-800 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800/50 inline-block">
                       {n.tag}
                     </span>
                     <h4 className="text-sm font-bold text-slate-900 mt-2">{n.name}</h4>
                     <p className="text-xs text-slate-600 mt-1">{n.type}</p>
-                    <p className="text-[11px] text-amber-300 mt-1.5">★ {n.highlight}</p>
+                    <p className="text-[11px] text-emerald-800 mt-1.5">★ {n.highlight}</p>
                   </div>
                   <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between">
                     <span className="text-xs font-extrabold text-emerald-700">{n.rate}</span>
                     <button
                       type="button"
                       onClick={() => handleLoanEnquiry(`${n.name} (NBFC கடன்)`)}
-                      className="text-[11px] text-purple-300 hover:underline font-semibold cursor-pointer"
+                      className="text-[11px] text-emerald-800 hover:underline font-semibold cursor-pointer"
                     >
                       விசாரிக்க ↗
                     </button>
@@ -407,7 +407,7 @@ export default function FinanceModule() {
                 {DIGITAL_APPS.map((app, idx) => (
                   <div
                     key={idx}
-                    className="bg-white shadow-sm border border-slate-200 hover:border-amber-500/40 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
+                    className="bg-white shadow-sm border border-slate-200 hover:border-emerald-200 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -420,7 +420,7 @@ export default function FinanceModule() {
                       <p className="text-xs text-slate-700 mt-1.5">{app.loanType}</p>
                     </div>
                     <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px]">
-                      <span className="text-amber-300 font-bold">{app.amountRange}</span>
+                      <span className="text-emerald-800 font-bold">{app.amountRange}</span>
                       <button
                         type="button"
                         onClick={() => handleLoanEnquiry(`${app.name} (RBI App கடன்)`)}
@@ -543,7 +543,7 @@ export default function FinanceModule() {
 
             <div className="bg-gradient-to-br from-emerald-950/50 to-slate-950 border border-emerald-200 p-5 rounded-2xl flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                   {uiLabels.resultTitle || 'கடன் தகுதி முடிவு'}
                 </span>
                 <div className="mt-4">
