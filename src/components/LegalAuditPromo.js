@@ -271,14 +271,14 @@ export default function LegalAuditPromo() {
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* 4-பிரிவு 360° சட்ட நேவிகேஷன் டேப்கள் */}
-        <div className="relative z-10 flex flex-wrap gap-2 pb-6 mb-6 border-b border-slate-800">
+        <div className="relative z-10 flex flex-wrap gap-2 pb-6 mb-6 border-b border-slate-200">
           <button
             type="button"
             onClick={() => setActiveTab('audit')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'audit'
                 ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25'
-                : 'bg-slate-800/80 text-slate-200 hover:text-white border border-slate-700'
+                : 'bg-emerald-50 text-slate-800 hover:text-slate-900 border border-slate-200'
             }`}
           >
             🛡️ 1. ₹{config.priceDiscounted} நில ஆவண தணிக்கை (8-Layer Audit)
@@ -288,8 +288,8 @@ export default function LegalAuditPromo() {
             onClick={() => setActiveTab('petition_studio')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'petition_studio'
-                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-950/50'
-                : 'bg-slate-800/80 text-slate-200 hover:text-white border border-slate-700'
+                ? 'bg-indigo-600 text-slate-900 shadow-lg shadow-indigo-950/50'
+                : 'bg-emerald-50 text-slate-800 hover:text-slate-900 border border-slate-200'
             }`}
           >
             📝 2. AI அரசு மனு & RTI உருவாக்கி (A4 PDF)
@@ -300,7 +300,7 @@ export default function LegalAuditPromo() {
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'stamp_calc'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-950/50'
-                : 'bg-slate-800/80 text-slate-200 hover:text-white border border-slate-700'
+                : 'bg-emerald-50 text-slate-800 hover:text-slate-900 border border-slate-200'
             }`}
           >
             🧮 3. பத்திரப் பதிவு & முத்திரைத் தாள் கணிப்பான்
@@ -310,8 +310,8 @@ export default function LegalAuditPromo() {
             onClick={() => setActiveTab('legal_portals')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'legal_portals'
-                ? 'bg-blue-600 text-white shadow-lg shadow-blue-950/50'
-                : 'bg-slate-800/80 text-slate-200 hover:text-white border border-slate-700'
+                ? 'bg-blue-600 text-slate-900 shadow-lg shadow-blue-950/50'
+                : 'bg-emerald-50 text-slate-800 hover:text-slate-900 border border-slate-200'
             }`}
           >
             🏛️ 4. TNREGINET, பட்டா & சட்ட போர்ட்டல்கள் (8)
@@ -327,11 +327,11 @@ export default function LegalAuditPromo() {
                 {uiLabels.badge}
               </div>
 
-              <h2 className="text-2xl sm:text-4xl font-black text-white leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
                 {uiLabels.mainTitle} <span className="text-emerald-400">{uiLabels.mainTitleHighlight}</span>
               </h2>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
                 பத்திரம் பதிவு செய்வதற்கு முன் வெறும் <strong>₹{config.priceDiscounted}-ல்</strong> {uiLabels.subtitle}
               </p>
 
@@ -339,7 +339,7 @@ export default function LegalAuditPromo() {
                 {features.map((feature, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2.5 text-xs text-slate-200 bg-slate-800/60 p-3 rounded-xl border border-slate-700/50"
+                    className="flex items-center gap-2.5 text-xs text-slate-800 bg-slate-50/60 p-3 rounded-xl border border-slate-200/50"
                   >
                     <span className="text-emerald-400 font-black text-base">✓</span>
                     <span>{feature}</span>
@@ -351,7 +351,7 @@ export default function LegalAuditPromo() {
                 <button
                   type="button"
                   onClick={() => setShowSample(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/40 text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-700 text-emerald-400 border border-emerald-500/40 text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer"
                 >
                   {uiLabels.viewSampleBtn}
                 </button>
@@ -359,33 +359,33 @@ export default function LegalAuditPromo() {
             </div>
 
             {/* வலதுபுறம்: முன்பதிவு படிவம் */}
-            <div className="lg:col-span-5 bg-slate-950/80 border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
-              <div className="border-b border-slate-800 pb-3 flex justify-between items-center">
+            <div className="lg:col-span-5 bg-white border border-slate-200 p-6 rounded-2xl shadow-xl space-y-4">
+              <div className="border-b border-slate-200 pb-3 flex justify-between items-center">
                 <div>
-                  <h3 className="text-base font-bold text-white">{uiLabels.formTitle}</h3>
-                  <p className="text-xs text-slate-400">{uiLabels.formSubtitle}</p>
+                  <h3 className="text-base font-bold text-slate-900">{uiLabels.formTitle}</h3>
+                  <p className="text-xs text-slate-600">{uiLabels.formSubtitle}</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-xs text-slate-400 line-through block">₹{config.priceOriginal}</span>
+                  <span className="text-xs text-slate-600 line-through block">₹{config.priceOriginal}</span>
                   <span className="text-xl font-extrabold text-emerald-400">₹{config.priceDiscounted}</span>
                 </div>
               </div>
 
               <form onSubmit={handleOrder} className="space-y-3 text-xs">
                 <div>
-                  <label className="text-slate-300 block mb-1">{uiLabels.nameLabel}</label>
+                  <label className="text-slate-700 block mb-1">{uiLabels.nameLabel}</label>
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder={uiLabels.namePlaceholder}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="text-slate-300 block mb-1">{uiLabels.phoneLabel}</label>
+                  <label className="text-slate-700 block mb-1">{uiLabels.phoneLabel}</label>
                   <input
                     type="tel"
                     name="phone"
@@ -393,13 +393,13 @@ export default function LegalAuditPromo() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder={uiLabels.phonePlaceholder}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-slate-300 block mb-1 text-xs">{uiLabels.districtLabel}</label>
+                    <label className="text-slate-700 block mb-1 text-xs">{uiLabels.districtLabel}</label>
                     <select
                       name="district"
                       required
@@ -408,7 +408,7 @@ export default function LegalAuditPromo() {
                         handleChange(e);
                         setFormData((prev) => ({ ...prev, district: e.target.value, taluk: '' }));
                       }}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:border-emerald-500 focus:outline-none"
                     >
                       <option value="">{uiLabels.districtPlaceholder}</option>
                       {tamilNaduDistricts.map((dist) => (
@@ -420,14 +420,14 @@ export default function LegalAuditPromo() {
                   </div>
 
                   <div>
-                    <label className="text-slate-300 block mb-1 text-xs">{uiLabels.talukLabel}</label>
+                    <label className="text-slate-700 block mb-1 text-xs">{uiLabels.talukLabel}</label>
                     <select
                       name="taluk"
                       required
                       disabled={!formData.district}
                       value={formData.taluk}
                       onChange={handleChange}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:border-emerald-500 focus:outline-none disabled:opacity-50"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:border-emerald-500 focus:outline-none disabled:opacity-50"
                     >
                       <option value="">{uiLabels.talukPlaceholder}</option>
                       {tamilNaduDistricts
@@ -442,7 +442,7 @@ export default function LegalAuditPromo() {
                 </div>
 
                 <div>
-                  <label className="text-slate-300 block mb-1 text-xs">{uiLabels.villageLabel}</label>
+                  <label className="text-slate-700 block mb-1 text-xs">{uiLabels.villageLabel}</label>
                   <input
                     type="text"
                     name="village"
@@ -450,13 +450,13 @@ export default function LegalAuditPromo() {
                     value={formData.village}
                     onChange={handleChange}
                     placeholder={uiLabels.villagePlaceholder}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-slate-300 block mb-1 text-xs">{uiLabels.surveyNoLabel}</label>
+                    <label className="text-slate-700 block mb-1 text-xs">{uiLabels.surveyNoLabel}</label>
                     <input
                       type="text"
                       name="surveyNo"
@@ -464,18 +464,18 @@ export default function LegalAuditPromo() {
                       value={formData.surveyNo}
                       onChange={handleChange}
                       placeholder={uiLabels.surveyNoPlaceholder}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="text-slate-300 block mb-1 text-xs">{uiLabels.subDivLabel}</label>
+                    <label className="text-slate-700 block mb-1 text-xs">{uiLabels.subDivLabel}</label>
                     <input
                       type="text"
                       name="subDivision"
                       value={formData.subDivision}
                       onChange={handleChange}
                       placeholder={uiLabels.subDivPlaceholder}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -487,7 +487,7 @@ export default function LegalAuditPromo() {
                   {submitButtonText}
                 </button>
 
-                <p className="text-[10px] text-center text-slate-400">{uiLabels.securityNote}</p>
+                <p className="text-[10px] text-center text-slate-600">{uiLabels.securityNote}</p>
               </form>
             </div>
           </div>
@@ -496,19 +496,19 @@ export default function LegalAuditPromo() {
         {/* TAB 2: AI அரசு மனு & RTI சட்ட ஆவண உருவாக்கி */}
         {activeTab === 'petition_studio' && (
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-5 bg-slate-950/90 p-5 rounded-2xl border border-slate-800 space-y-3 text-xs">
+            <div className="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 space-y-3 text-xs">
               <h3 className="text-sm font-bold text-indigo-300">
                 📝 1. அரசு மனு / RTI / சட்ட நோட்டீஸ் விவரங்கள்
               </h3>
               <div>
-                <label className="text-slate-300 block mb-1">மனு வகையைத் தேர்ந்தெடுக்கவும்:</label>
+                <label className="text-slate-700 block mb-1">மனு வகையைத் தேர்ந்தெடுக்கவும்:</label>
                 <select
                   value={selectedPetitionId}
                   onChange={(e) => {
                     setSelectedPetitionId(e.target.value);
                     setAiPolishedParagraph('');
                   }}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                 >
                   {PETITION_TEMPLATES.map((tpl) => (
                     <option key={tpl.id} value={tpl.id}>
@@ -520,67 +520,67 @@ export default function LegalAuditPromo() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-slate-300 block mb-1">மனுதாரர் பெயர்:</label>
+                  <label className="text-slate-700 block mb-1">மனுதாரர் பெயர்:</label>
                   <input
                     type="text"
                     placeholder="உங்கள் பெயர்"
                     value={petitionForm.applicantName}
                     onChange={(e) => setPetitionForm({ ...petitionForm, applicantName: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-300 block mb-1">தந்தை / கணவர் பெயர்:</label>
+                  <label className="text-slate-700 block mb-1">தந்தை / கணவர் பெயர்:</label>
                   <input
                     type="text"
                     placeholder="தந்தை / கணவர் பெயர்"
                     value={petitionForm.fatherOrSpouse}
                     onChange={(e) => setPetitionForm({ ...petitionForm, fatherOrSpouse: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-slate-300 block mb-1">தாலுகா:</label>
+                  <label className="text-slate-700 block mb-1">தாலுகா:</label>
                   <input
                     type="text"
                     value={petitionForm.taluk}
                     onChange={(e) => setPetitionForm({ ...petitionForm, taluk: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-300 block mb-1">மாவட்டம்:</label>
+                  <label className="text-slate-700 block mb-1">மாவட்டம்:</label>
                   <input
                     type="text"
                     value={petitionForm.district}
                     onChange={(e) => setPetitionForm({ ...petitionForm, district: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-slate-300 block mb-1">சர்வே எண் / பத்திர எண் / EB எண்:</label>
+                <label className="text-slate-700 block mb-1">சர்வே எண் / பத்திர எண் / EB எண்:</label>
                 <input
                   type="text"
                   placeholder="எ.கா: சர்வே எண் 124/2B, பத்திர எண் 3450/2024"
                   value={petitionForm.surveyOrRef}
                   onChange={(e) => setPetitionForm({ ...petitionForm, surveyOrRef: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                 />
               </div>
 
               <div>
-                <label className="text-slate-300 block mb-1">உங்கள் சூழ்நிலை / கூடுதல் குறிப்பு:</label>
+                <label className="text-slate-700 block mb-1">உங்கள் சூழ்நிலை / கூடுதல் குறிப்பு:</label>
                 <textarea
                   rows={2}
                   placeholder="எ.கா: 3 மாதங்களுக்கு முன் ஆன்லைனில் விண்ணப்பித்தும் இன்னும் நடவடிக்கை எடுக்கப்படவில்லை..."
                   value={petitionForm.customNote}
                   onChange={(e) => setPetitionForm({ ...petitionForm, customNote: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                 />
               </div>
 
@@ -588,7 +588,7 @@ export default function LegalAuditPromo() {
                 type="button"
                 onClick={handleGenerateLegalDraft}
                 disabled={isAiLoading}
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow-lg cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-slate-900 font-bold shadow-lg cursor-pointer"
               >
                 {isAiLoading ? 'AI சட்ட வாசகம் தயாராகிறது... ⚡' : '✨ AI அதிகாரப்பூர்வ சட்ட வாசகம் சேர்'}
               </button>
@@ -661,7 +661,7 @@ export default function LegalAuditPromo() {
                 <button
                   type="button"
                   onClick={() => handlePrintElement('printable-legal-petition', activePetition.title)}
-                  className="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs cursor-pointer"
+                  className="flex-1 bg-white hover:bg-slate-50 text-slate-900 font-bold py-2.5 px-4 rounded-xl text-xs cursor-pointer"
                 >
                   🖨️ A4 PDF மனுவாக பிரிண்ட் எடு
                 </button>
@@ -673,16 +673,16 @@ export default function LegalAuditPromo() {
         {/* TAB 3: தமிழ்நாடு பத்திரப் பதிவு & முத்திரைத் தாள் கட்டணக் கணிப்பான் */}
         {activeTab === 'stamp_calc' && (
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-6 bg-slate-950/90 p-5 rounded-2xl border border-slate-800 space-y-4 text-xs">
+            <div className="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 space-y-4 text-xs">
               <h3 className="text-sm font-bold text-amber-400">
                 🧮 தமிழ்நாடு பத்திரப் பதிவு & முத்திரைத் தாள் கட்டணக் கணிப்பான்
               </h3>
               <div>
-                <label className="text-slate-300 block mb-1">பத்திரத்தின் வகை (Deed Type):</label>
+                <label className="text-slate-700 block mb-1">பத்திரத்தின் வகை (Deed Type):</label>
                 <select
                   value={deedType}
                   onChange={(e) => setDeedType(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                 >
                   <option value="sale">விற்பனைப் பத்திரம் (Sale Deed — 7% + 2%)</option>
                   <option value="family_settlement">குடும்ப உறுப்பினர்களுக்குள் தான செட்டில்மென்ட் (1% Cap ₹25k+₹4k)</option>
@@ -692,34 +692,34 @@ export default function LegalAuditPromo() {
               </div>
 
               <div>
-                <label className="text-slate-300 block mb-1">சொத்தின் வழிகாட்டி / சந்தை மதிப்பு (₹):</label>
+                <label className="text-slate-700 block mb-1">சொத்தின் வழிகாட்டி / சந்தை மதிப்பு (₹):</label>
                 <input
                   type="number"
                   step={50000}
                   value={propertyValue}
                   onChange={(e) => setPropertyValue(Number(e.target.value))}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-amber-300 font-bold text-sm"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-amber-300 font-bold text-sm"
                 />
               </div>
-              <p className="text-[11px] text-slate-400">{stampDutyStats.note}</p>
+              <p className="text-[11px] text-slate-600">{stampDutyStats.note}</p>
             </div>
 
-            <div className="lg:col-span-6 bg-slate-950/90 p-5 rounded-2xl border border-amber-500/30 space-y-3 text-xs">
+            <div className="lg:col-span-6 bg-white p-5 rounded-2xl border border-amber-500/30 space-y-3 text-xs">
               <span className="text-xs font-bold text-amber-400">அரசு பத்திரப் பதிவுக் கட்டண விவரம்</span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-                <div className="bg-slate-900 p-3 rounded-xl border border-slate-800">
-                  <span className="text-slate-400 block text-[10px]">முத்திரைத் தாள் (Stamp Duty):</span>
-                  <span className="text-base font-black text-white">
+                <div className="bg-white p-3 rounded-xl border border-slate-200">
+                  <span className="text-slate-600 block text-[10px]">முத்திரைத் தாள் (Stamp Duty):</span>
+                  <span className="text-base font-black text-slate-900">
                     ₹{stampDutyStats.stampDuty.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="bg-slate-900 p-3 rounded-xl border border-slate-800">
-                  <span className="text-slate-400 block text-[10px]">பதிவுக் கட்டணம் (Reg Fee):</span>
+                <div className="bg-white p-3 rounded-xl border border-slate-200">
+                  <span className="text-slate-600 block text-[10px]">பதிவுக் கட்டணம் (Reg Fee):</span>
                   <span className="text-base font-black text-blue-300">
                     ₹{stampDutyStats.regFee.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="bg-slate-900 p-3 rounded-xl border border-emerald-500/30">
+                <div className="bg-white p-3 rounded-xl border border-emerald-500/30">
                   <span className="text-emerald-400 block text-[10px]">மொத்த அரசு கட்டணம்:</span>
                   <span className="text-lg font-black text-emerald-400">
                     ₹{stampDutyStats.total.toLocaleString('en-IN')}
@@ -736,20 +736,20 @@ export default function LegalAuditPromo() {
             {GOVT_LEGAL_PORTALS.map((portal) => (
               <div
                 key={portal.url}
-                className="bg-slate-950/90 p-4 rounded-2xl border border-slate-800 hover:border-blue-500/40 flex flex-col justify-between space-y-3 transition"
+                className="bg-white p-4 rounded-2xl border border-slate-200 hover:border-blue-500/40 flex flex-col justify-between space-y-3 transition"
               >
                 <div className="space-y-1.5">
                   <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-950 text-blue-300 border border-blue-500/30 inline-block">
                     {portal.code}
                   </span>
-                  <h4 className="text-xs font-bold text-white leading-snug">{portal.name}</h4>
+                  <h4 className="text-xs font-bold text-slate-900 leading-snug">{portal.name}</h4>
                   <p className="text-[11px] text-emerald-400">{portal.tag}</p>
                 </div>
                 <a
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 px-3 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 text-xs font-bold text-center transition"
+                  className="w-full py-2 px-3 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-slate-900 border border-blue-500/30 text-xs font-bold text-center transition"
                 >
                   தளம் செல்ல ↗
                 </a>
@@ -777,7 +777,7 @@ export default function LegalAuditPromo() {
                 onClick={() =>
                   handlePrintElement('printable-audit-report', `${sampleReport.brandName || 'நம்ம பூமி 360'} - மாதிரி அறிக்கை`)
                 }
-                className="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] px-2.5 py-1 rounded-md flex items-center gap-1 shadow font-medium transition-all cursor-pointer"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] px-2.5 py-1 rounded-md flex items-center gap-1 shadow font-medium transition-all cursor-pointer"
                 title="PDF பதிவிறக்கம் செய்க"
               >
                 <span>📥</span> PDF டவுன்லோட்
@@ -785,7 +785,7 @@ export default function LegalAuditPromo() {
               <button
                 type="button"
                 onClick={() => setShowSample(false)}
-                className="text-slate-400 hover:text-slate-700 text-lg font-bold px-1 cursor-pointer"
+                className="text-slate-600 hover:text-slate-700 text-lg font-bold px-1 cursor-pointer"
               >
                 ✕
               </button>
@@ -794,7 +794,7 @@ export default function LegalAuditPromo() {
             {/* சான்றிதழ் தலைப்பு */}
             <div className="flex items-center justify-between border-b pb-4 border-slate-200">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-black text-sm">
+                <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-slate-900 font-black text-sm">
                   360
                 </div>
                 <div>
@@ -864,7 +864,7 @@ export default function LegalAuditPromo() {
                 எனது நிலத்திற்கும் சரிபார்ப்பு செய்க (₹{config.priceDiscounted})
               </button>
 
-              <p className="text-[9px] text-slate-400 text-center leading-tight mt-2">{sampleReport.disclaimer}</p>
+              <p className="text-[9px] text-slate-600 text-center leading-tight mt-2">{sampleReport.disclaimer}</p>
             </div>
           </div>
         </div>
