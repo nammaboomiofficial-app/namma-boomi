@@ -199,7 +199,7 @@ export default function FinanceModule() {
             onClick={() => setActiveTab('documents')}
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'documents'
-                ? 'bg-emerald-700 text-slate-950 shadow-lg shadow-amber-950/50'
+                ? 'bg-emerald-700 text-white shadow-lg shadow-amber-950/50'
                 : 'bg-white text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
@@ -323,7 +323,7 @@ export default function FinanceModule() {
                 onClick={() => setProviderFilter('apps')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'apps'
-                    ? 'bg-emerald-700 text-slate-950 shadow'
+                    ? 'bg-emerald-700 text-white shadow'
                     : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-emerald-800 hover:bg-emerald-50'
                 }`}
               >
@@ -375,7 +375,7 @@ export default function FinanceModule() {
                   className="bg-white shadow-sm border border-slate-200 hover:border-emerald-200 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
                 >
                   <div>
-                    <span className="text-[10px] font-semibold text-emerald-800 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800/50 inline-block">
+                    <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block">
                       {n.tag}
                     </span>
                     <h4 className="text-sm font-bold text-slate-900 mt-2">{n.name}</h4>
