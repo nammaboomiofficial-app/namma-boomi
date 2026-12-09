@@ -102,7 +102,7 @@ export default function AiStudioHub({ onSelectModule }) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-5 left-4 z-40 bg-gradient-to-r from-slate-900 via-emerald-900 to-slate-900 hover:scale-105 border border-amber-400/70 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-extrabold transition"
+        className="fixed bottom-5 left-4 z-40 bg-gradient-to-r from-white via-emerald-900 to-slate-50 hover:scale-105 border border-amber-400/70 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-extrabold transition"
       >
         <Sparkles className="w-4 h-4 text-amber-400" />
         <span>AI ஸ்டூடியோ & லிங்க்ஸ்</span>
