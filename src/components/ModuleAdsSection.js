@@ -327,7 +327,7 @@ export default function ModuleAdsSection({
                     className={`px-2.5 py-0.5 rounded-full text-xs font-bold transition-all duration-200 ${
                       selectedRadius === r
                         ? 'bg-emerald-700 text-white shadow-sm'
-                        : 'text-slate-700 hover:text-white hover:bg-slate-100'
+                        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                   >
                     {r} கி.மீ
@@ -384,7 +384,7 @@ export default function ModuleAdsSection({
             className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium transition flex items-center gap-1 ${
               activeCategory === cat.key
                 ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-700 border border-slate-300'
+                : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 border border-slate-300'
             }`}
           >
             <span>{cat.icon}</span>
@@ -448,7 +448,7 @@ export default function ModuleAdsSection({
     />
   </div>
 ) : (
-  <div className="w-full h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border-b border-slate-300/60 flex flex-col items-center justify-center p-3 text-center relative select-none">
+  <div className="w-full h-36 bg-gradient-to-br from-slate-100 via-emerald-50/40 to-slate-50 border-b border-slate-300/60 flex flex-col items-center justify-center p-3 text-center relative select-none">
     <div className="w-10 h-10 rounded-full bg-slate-50 border border-slate-300 flex items-center justify-center text-xl mb-1 shadow-inner">
       🏷️
     </div>
@@ -463,7 +463,7 @@ export default function ModuleAdsSection({
 
                 <div className={`p-4 flex-1 flex flex-col justify-between ${!ad.image_url ? 'pt-10' : ''}`}>
                   <div className="flex items-center space-x-2 mb-1.5 flex-wrap gap-1">
-                    <span className="text-[10px] bg-slate-700 text-emerald-700 font-semibold px-2 py-0.5 rounded flex items-center space-x-1">
+                    <span className="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold px-2 py-0.5 rounded flex items-center space-x-1">
                       <span>📍 {ad.taluk || ad.district}</span>
                       {ad.pincode && <span className="text-slate-700 font-mono">({ad.pincode})</span>}
                     </span>
@@ -480,7 +480,7 @@ export default function ModuleAdsSection({
                   {ad.extra_details && (
                     <div className="flex flex-wrap gap-1.5 my-2">
                       {ad.extra_details.subCategory && (
-                        <span className="px-2 py-0.5 text-[10px] bg-emerald-900/60 border border-emerald-500/40 text-emerald-700 rounded font-medium">
+                        <span className="px-2 py-0.5 text-[10px] bg-emerald-50 border border-emerald-200 text-emerald-800 rounded font-medium">
                           🏷️ {ad.extra_details.subCategory}
                         </span>
                       )}
