@@ -588,7 +588,7 @@ export default function LegalAuditPromo() {
                 type="button"
                 onClick={handleGenerateLegalDraft}
                 disabled={isAiLoading}
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-slate-900 font-bold shadow-lg cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-lg cursor-pointer"
               >
                 {isAiLoading ? 'AI சட்ட வாசகம் தயாராகிறது... ⚡' : '✨ AI அதிகாரப்பூர்வ சட்ட வாசகம் சேர்'}
               </button>
