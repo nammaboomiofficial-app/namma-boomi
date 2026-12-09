@@ -1791,21 +1791,21 @@ window.open(url, '_blank');
                 <div className="flex flex-wrap gap-2 bg-white/90 p-1.5 rounded-xl border border-slate-200">
                   <button
                     onClick={() => setEducationSubTab('pathway')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'pathway' ? 'bg-blue-600 text-slate-900 shadow' : 'text-slate-900 hover:text-slate-900'
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'pathway' ? 'bg-emerald-700 text-white shadow' : 'text-slate-900 hover:text-slate-900'
                       }`}
                   >
                     🎯 என்ன படித்தால் என்ன ஆகலாம்?
                   </button>
                   <button
                     onClick={() => setEducationSubTab('scholarships')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'scholarships' ? 'bg-blue-600 text-slate-900 shadow' : 'text-slate-900 hover:text-slate-900'
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'scholarships' ? 'bg-emerald-700 text-white shadow' : 'text-slate-900 hover:text-slate-900'
                       }`}
                   >
                     💰 உதவித்தொகைகள் (Scholarships)
                   </button>
                   <button
                     onClick={() => setEducationSubTab('welfare')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'welfare' ? 'bg-blue-600 text-slate-900 shadow' : 'text-slate-900 hover:text-slate-900'
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${educationSubTab === 'welfare' ? 'bg-emerald-700 text-white shadow' : 'text-slate-900 hover:text-slate-900'
                       }`}
                   >
                     🏢 மாணவர் விடுதிகள் & கல்விக் கடன்
