@@ -106,7 +106,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
               {readyDocs} / {totalDocs} ({progressPercent}%)
             </span>
           </div>
-          <div className="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
             <div
               className="bg-emerald-500 h-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
@@ -139,7 +139,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full border mb-1.5 inline-block ${
                   isActive
                     ? 'bg-emerald-500/20 border-emerald-300 text-emerald-800'
-                    : 'bg-slate-700/40 border-slate-200 text-slate-500'
+                    : 'bg-slate-200/40 border-slate-200 text-slate-500'
                 }`}
               >
                 {category.badge}
@@ -162,7 +162,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
               onClick={() => toggleDoc(doc.id)}
               className={`p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer select-none ${
                 isDone
-                  ? 'bg-emerald-950/30 border-emerald-300 text-slate-900'
+                  ? 'bg-emerald-50 border-emerald-300 text-slate-900'
                   : 'bg-slate-100/50 border-slate-200 text-slate-600 hover:border-slate-200'
               }`}
             >
@@ -187,7 +187,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
                       <span className="text-[10px] text-slate-500">கூடுதல் ஆவணம்</span>
                     )}
                     {fileName && (
-                      <span className="text-[10px] text-emerald-700 bg-emerald-900/50 border border-emerald-700/50 px-2 py-0.5 rounded truncate max-w-[160px]">
+                      <span className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-700/50 px-2 py-0.5 rounded truncate max-w-[160px]">
                         📎 {fileName}
                       </span>
                     )}
@@ -207,7 +207,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
                 <button
                   type="button"
                   onClick={(e) => triggerFileInput(e, doc.id)}
-                  className="text-[11px] font-medium bg-slate-100 hover:bg-slate-700 text-slate-700 border border-slate-600 px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow cursor-pointer"
+                  className="text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-600 px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow cursor-pointer"
                 >
                   📤 {fileName ? 'மாற்றுக' : 'பதிவேற்றுக'}
                 </button>
@@ -251,7 +251,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
         <button
           type="button"
           onClick={() => window.print()}
-          className="bg-slate-100 hover:bg-slate-700 text-slate-100 border border-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
+          className="bg-slate-100 hover:bg-slate-200 text-slate-100 border border-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
         >
           <span>🖨️</span> A4 PDF பிரிண்ட்
         </button>
