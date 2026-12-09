@@ -260,14 +260,14 @@ export default function ModuleAdsSection({
   return (
     <div className="my-6 w-full">
       {/* மேல் பகுதி: தலைப்பு & விளம்பரம் சேர்க்கும் பட்டன் */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-700 gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-300 gap-3">
         <div className="flex items-center space-x-2">
           <span className="flex h-2.5 w-2.5 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
           <div>
-            <h4 className="text-sm md:text-base font-bold text-slate-100 flex items-center gap-1.5">
+            <h4 className="text-sm md:text-base font-bold text-slate-900 flex items-center gap-1.5">
               <span>📍</span>
               <span>
                 {currentDistrict && currentDistrict !== 'அனைத்தும்'
@@ -284,12 +284,12 @@ export default function ModuleAdsSection({
       </div>
       
       {/* 🏛️ 38 மாவட்டங்கள் & 📍 தொடர்புடைய தாலுகா வடிகட்டி பகுதி */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-3 pt-3 border-t border-slate-700/60">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3 pt-3 border-t border-slate-300/60">
         <div className="flex flex-wrap items-center gap-3">
           
           {/* மாவட்டத் தேர்வு (38 மாவட்டங்கள்) */}
           <div className="flex items-center gap-1.5">
-            <label htmlFor="district-select" className="text-xs font-bold text-slate-300 whitespace-nowrap">
+            <label htmlFor="district-select" className="text-xs font-bold text-slate-700 whitespace-nowrap">
               🏛️ மாவட்டம்:
             </label>
             <select
@@ -300,18 +300,18 @@ export default function ModuleAdsSection({
                 setCurrentDistrict(newDist);
                 setSelectedTaluk('அனைத்தும்');
               }}
-              className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
+              className="bg-white border border-slate-300 focus:border-emerald-500 text-slate-800 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
             >
               <option value="அனைத்தும்">அனைத்து மாவட்டங்கள் (All 38)</option>
               {ALL_DISTRICT_NAMES.map((dist, idx) => (
-                <option key={idx} value={dist} className="bg-slate-900 text-slate-200">
+                <option key={idx} value={dist} className="bg-white text-slate-800">
                   {dist}
                 </option>
               ))}
             </select>
             {locationEnabled && userLocation && (
-              <div className="inline-flex items-center gap-1.5 ml-2 bg-slate-900/90 border border-slate-700/80 rounded-full px-2.5 py-1 shadow-sm">
-                <span className="flex items-center gap-1 text-emerald-400 text-xs font-semibold pl-1">
+              <div className="inline-flex items-center gap-1.5 ml-2 bg-white border border-slate-200 rounded-full px-2.5 py-1 shadow-sm">
+                <span className="flex items-center gap-1 text-emerald-700 text-xs font-semibold pl-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                   📍 சுற்றளவு:
                 </span>
@@ -326,8 +326,8 @@ export default function ModuleAdsSection({
 }}
                     className={`px-2.5 py-0.5 rounded-full text-xs font-bold transition-all duration-200 ${
                       selectedRadius === r
-                        ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                        ? 'bg-emerald-700 text-white shadow-sm'
+                        : 'text-slate-700 hover:text-white hover:bg-slate-100'
                     }`}
                   >
                     {r} கி.மீ
@@ -340,18 +340,18 @@ export default function ModuleAdsSection({
           {/* தாலுகா தேர்வு - மாவட்டம் தேர்வானால் மட்டுமே அதன் தாலுகாக்கள் வரும் */}
           {currentDistrict && currentDistrict !== 'அனைத்தும்' && availableTaluks.length > 0 && (
             <div className="flex items-center gap-1.5">
-              <label htmlFor="taluk-filter" className="text-xs font-bold text-slate-300 whitespace-nowrap">
+              <label htmlFor="taluk-filter" className="text-xs font-bold text-slate-700 whitespace-nowrap">
                 📍 தாலுகா:
               </label>
               <select
                 id="taluk-filter"
                 value={selectedTaluk}
                 onChange={(e) => setSelectedTaluk(e.target.value)}
-                className="bg-slate-900 border border-slate-700 focus:border-emerald-500 text-slate-200 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
+                className="bg-white border border-slate-300 focus:border-emerald-500 text-slate-800 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
               >
                 <option value="அனைத்தும்">அனைத்து தாலுகாக்களும் (All)</option>
                 {availableTaluks.map((item, idx) => (
-                  <option key={idx} value={item.ta} className="bg-slate-900 text-slate-200">
+                  <option key={idx} value={item.ta} className="bg-white text-slate-800">
                     {item.ta} ({item.en})
                   </option>
                 ))}
@@ -384,7 +384,7 @@ export default function ModuleAdsSection({
             className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium transition flex items-center gap-1 ${
               activeCategory === cat.key
                 ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-700 border border-slate-300'
             }`}
           >
             <span>{cat.icon}</span>
@@ -395,11 +395,11 @@ export default function ModuleAdsSection({
 
       {/* விளம்பரப் பட்டியல் */}
       {loading ? (
-        <div className="my-8 text-center text-xs text-emerald-300 animate-pulse">
+        <div className="my-8 text-center text-xs text-emerald-700 animate-pulse">
           விளம்பரங்கள் ஏற்றப்படுகின்றன...
         </div>
       ) : ads.length === 0 ? (
-        <div className="bg-slate-800/40 border border-slate-700/60 rounded-xl p-6 text-center my-4">
+        <div className="bg-slate-100/40 border border-slate-300/60 rounded-xl p-6 text-center my-4">
           <span className="text-3xl block mb-2">📢</span>
           <p className="text-slate-800 text-xs font-bold">
             இப்பிரிவில் தற்போது விளம்பரங்கள் ஏதுமில்லை.
@@ -417,12 +417,12 @@ export default function ModuleAdsSection({
             return (
               <div
   key={ad.id}
-  className="relative bg-slate-800/90 hover:bg-slate-800 rounded-xl overflow-hidden flex flex-col h-full border border-slate-700/60 transition-all duration-200"
+  className="relative bg-slate-100/90 hover:bg-slate-100 rounded-xl overflow-hidden flex flex-col h-full border border-slate-300/60 transition-all duration-200"
               >
                 {/* டைனமிக் தூரக் குறிப்பான் (Featured மோதல் தவிர்ப்பு) */}
         {(ad.distance_km != null || ad.distance != null) && (
           <div 
-           className="absolute top-2 left-2 z-20 px-2 py-0.5 bg-slate-950/90 backdrop-blur-md border border-emerald-500/70 text-emerald-300 text-[11px] font-bold rounded-md shadow-md flex items-center gap-1"
+           className="absolute top-2 left-2 z-20 px-2 py-0.5 bg-white/90 backdrop-blur-md border border-emerald-500/70 text-emerald-700 text-[11px] font-bold rounded-md shadow-md flex items-center gap-1"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>📍 {Number(ad.distance_km ?? ad.distance).toFixed(1)} கி.மீ</span>
@@ -440,7 +440,7 @@ export default function ModuleAdsSection({
                 )}
 
                 {ad.image_url ? (
-  <div className="w-full h-40 bg-slate-900 border-b border-slate-700 overflow-hidden relative">
+  <div className="w-full h-40 bg-white border-b border-slate-300 overflow-hidden relative">
     <img
       src={ad.image_url}
       alt={ad.ad_title || ad.business_name}
@@ -448,11 +448,11 @@ export default function ModuleAdsSection({
     />
   </div>
 ) : (
-  <div className="w-full h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border-b border-slate-700/60 flex flex-col items-center justify-center p-3 text-center relative select-none">
-    <div className="w-10 h-10 rounded-full bg-slate-800/80 border border-slate-700 flex items-center justify-center text-xl mb-1 shadow-inner">
+  <div className="w-full h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border-b border-slate-300/60 flex flex-col items-center justify-center p-3 text-center relative select-none">
+    <div className="w-10 h-10 rounded-full bg-slate-50 border border-slate-300 flex items-center justify-center text-xl mb-1 shadow-inner">
       🏷️
     </div>
-    <span className="text-[11px] font-semibold text-emerald-400/90 tracking-wide">
+    <span className="text-[11px] font-semibold text-emerald-700/90 tracking-wide">
       நம்ம பூமி 360
     </span>
     <span className="text-[10px] text-slate-400">
@@ -463,9 +463,9 @@ export default function ModuleAdsSection({
 
                 <div className={`p-4 flex-1 flex flex-col justify-between ${!ad.image_url ? 'pt-10' : ''}`}>
                   <div className="flex items-center space-x-2 mb-1.5 flex-wrap gap-1">
-                    <span className="text-[10px] bg-slate-700 text-emerald-300 font-semibold px-2 py-0.5 rounded flex items-center space-x-1">
+                    <span className="text-[10px] bg-slate-700 text-emerald-700 font-semibold px-2 py-0.5 rounded flex items-center space-x-1">
                       <span>📍 {ad.taluk || ad.district}</span>
-                      {ad.pincode && <span className="text-slate-300 font-mono">({ad.pincode})</span>}
+                      {ad.pincode && <span className="text-slate-700 font-mono">({ad.pincode})</span>}
                     </span>
                   </div>
 
@@ -473,41 +473,41 @@ export default function ModuleAdsSection({
                     {ad.business_name}
                   </h5>
                   
-                  <p className="text-xs font-semibold text-emerald-400 mb-1">
+                  <p className="text-xs font-semibold text-emerald-700 mb-1">
                     {ad.ad_title}
                   </p>
 
                   {ad.extra_details && (
                     <div className="flex flex-wrap gap-1.5 my-2">
                       {ad.extra_details.subCategory && (
-                        <span className="px-2 py-0.5 text-[10px] bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 rounded font-medium">
+                        <span className="px-2 py-0.5 text-[10px] bg-emerald-900/60 border border-emerald-500/40 text-emerald-700 rounded font-medium">
                           🏷️ {ad.extra_details.subCategory}
                         </span>
                       )}
                       {ad.extra_details.unitOrRole && (
-                        <span className="px-2 py-0.5 text-[10px] bg-slate-800 border border-slate-600 text-slate-300 rounded">
+                        <span className="px-2 py-0.5 text-[10px] bg-slate-100 border border-slate-600 text-slate-700 rounded">
                           📐 {ad.extra_details.unitOrRole}
                         </span>
                       )}
                       {ad.extra_details.priceOrSalary && (
-                        <span className="px-2 py-0.5 text-[10px] bg-amber-900/60 border border-amber-500/40 text-amber-300 rounded font-semibold">
+                        <span className="px-2 py-0.5 text-[10px] bg-amber-900/60 border border-amber-500/40 text-emerald-800 rounded font-semibold">
                           💰 {ad.extra_details.priceOrSalary}
                         </span>
                       )}
                     </div>
                   )}
 
-                  <p className="text-[11px] text-slate-300 mb-3 line-clamp-2 leading-relaxed">
+                  <p className="text-[11px] text-slate-700 mb-3 line-clamp-2 leading-relaxed">
                     {ad.ad_description}
                   </p>
                 </div>
 
-                <div className="p-4 pt-2 border-t border-slate-700/80 flex items-center justify-between text-xs mt-auto">
+                <div className="p-4 pt-2 border-t border-slate-200 flex items-center justify-between text-xs mt-auto">
                   <div className="flex flex-col">
                     <span className="text-[11px] text-slate-400">
                       {ad.contact_person || 'தொடர்புக்கு'}
                     </span>
-                    <span className="text-[11px] font-mono text-emerald-400 font-semibold">
+                    <span className="text-[11px] font-mono text-emerald-700 font-semibold">
                       {isRevealed ? (ad.phone_number || ad.whatsapp_number) : maskPhoneNumber(ad.phone_number || ad.whatsapp_number)}
                     </span>
                   </div>
@@ -522,7 +522,7 @@ export default function ModuleAdsSection({
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 px-2 py-1 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-[11px] rounded transition-all duration-200 shadow-sm"
+                    className="flex items-center gap-1 px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] rounded transition-all duration-200 shadow-sm"
                     title="கூகுள் மேப்பில் வழித்தடம் பார்க்க"
                   >
                     <span>🧭</span>
