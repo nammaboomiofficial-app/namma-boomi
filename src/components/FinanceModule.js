@@ -456,7 +456,7 @@ export default function FinanceModule() {
                     }}
                     className={`p-3 rounded-xl border transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-emerald-500/15 border-emerald-500 text-white'
+                        ? 'bg-emerald-50 border-emerald-500 text-white'
                         : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:border-slate-300'
                     }`}
                   >
@@ -495,7 +495,7 @@ export default function FinanceModule() {
               <div>
                 <div className="flex justify-between items-center text-xs mb-1.5">
                   <span className="text-slate-600">{uiLabels.emiLabel || 'தற்போதைய மாத EMI'}</span>
-                  <span className="text-amber-400 font-bold">₹{Number(existingEmi).toLocaleString('en-IN')}</span>
+                  <span className="text-emerald-800 font-bold">₹{Number(existingEmi).toLocaleString('en-IN')}</span>
                 </div>
                 <input
                   type="range"
@@ -527,7 +527,7 @@ export default function FinanceModule() {
               <div>
                 <div className="flex justify-between text-xs mb-1">
                   <span className="text-slate-600">{uiLabels.tenureLabel || 'கால அளவு'}</span>
-                  <span className="font-bold text-purple-400">{tenureYears} ஆண்டுகள்</span>
+                  <span className="font-bold text-emerald-800">{tenureYears} ஆண்டுகள்</span>
                 </div>
                 <input
                   type="range"
@@ -558,7 +558,7 @@ export default function FinanceModule() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-600">{uiLabels.approvalStatusLabel || 'ஒப்புதல் நிலை'}</span>
-                    <span className={`font-bold ${eligibility?.eligible ? 'text-emerald-700' : 'text-amber-400'}`}>
+                    <span className={`font-bold ${eligibility?.eligible ? 'text-emerald-700' : 'text-emerald-800'}`}>
                       {eligibility?.eligible ? '✓ தகுதியானது' : 'ஆலோசனை தேவை'}
                     </span>
                   </div>
