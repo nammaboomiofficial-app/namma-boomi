@@ -47,21 +47,21 @@ export function AppInstallBanner() {
   if (!showBanner) return null;
 
   return (
-    <div className="w-full bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 border-b border-amber-500/40 text-white px-3 py-2 shadow-md relative z-50">
+    <div className="w-full bg-gradient-to-r from-white via-emerald-50/40 to-white border-b border-emerald-200 text-slate-900 px-3 py-2 shadow-md relative z-50">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-left overflow-hidden">
-          <span className="bg-amber-500 text-slate-950 text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded shrink-0">
+          <span className="bg-emerald-700 text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded shrink-0">
             FREE APP
           </span>
-          <p className="text-[11px] sm:text-xs font-medium text-amber-200 truncate">
-            📱 <strong className="text-white">நம்ம பூமி 360° App</strong> — ஆப் இன்ஸ்டால் & அடிப்படைச் சேவைகள் இலவசம் • 2 நொடியில் இன்ஸ்டால்!
+          <p className="text-[11px] sm:text-xs font-medium text-emerald-800 truncate">
+            📱 <strong className="text-slate-900">நம்ம பூமி 360° App</strong> — ஆப் இன்ஸ்டால் & அடிப்படைச் சேவைகள் இலவசம் • 2 நொடியில் இன்ஸ்டால்!
           </p>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             onClick={handleInstallClick}
-            className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] px-3 py-1 rounded-full shadow transition flex items-center gap-1 cursor-pointer"
+            className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] px-3 py-1 rounded-full shadow transition flex items-center gap-1 cursor-pointer"
           >
             <Download className="w-3 h-3" /> Install
           </button>
@@ -70,7 +70,7 @@ export function AppInstallBanner() {
               setShowBanner(false);
               sessionStorage.setItem('nb360_banner_dismissed', '1');
             }}
-            className="text-slate-400 hover:text-white p-1 cursor-pointer"
+            className="text-slate-500 hover:text-slate-900 p-1 cursor-pointer"
             aria-label="Close"
           >
             <X className="w-3.5 h-3.5" />
@@ -264,28 +264,28 @@ export default function PwaInstallTracker() {
       {/* ஆப் இன்ஸ்டால் செய்தவுடன் தோன்றும் DPDP சட்டப்பூர்வ உள்ளூர் அறிவிப்பு வரவேற்புப் படிவம் */}
       {showWelcomeLead && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-emerald-500/40 rounded-2xl max-w-md w-full p-5 text-white shadow-2xl relative">
+          <div className="bg-white shadow-sm border border-emerald-200 rounded-2xl max-w-md w-full p-5 text-slate-900 shadow-2xl relative">
             <button
               onClick={() => setShowWelcomeLead(false)}
-              className="absolute top-3 right-3 text-slate-400 hover:text-white"
+              className="absolute top-3 right-3 text-slate-500 hover:text-slate-900"
             >
               <X className="w-5 h-5" />
             </button>
 
             {submitted ? (
               <div className="text-center py-6 space-y-2">
-                <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
-                <h3 className="text-lg font-bold text-emerald-300">நன்றி! உங்கள் உள்ளூர் பதிவு முடிந்தது 🎉</h3>
-                <p className="text-xs text-slate-300">ஆப் இன்ஸ்டால் மற்றும் அடிப்படைச் சேவைகள் எப்போதும் இலவசம். உங்கள் மாவட்டத் தகவல்களை எளிதாகப் பெறலாம்.</p>
+                <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
+                <h3 className="text-lg font-bold text-emerald-700">நன்றி! உங்கள் உள்ளூர் பதிவு முடிந்தது 🎉</h3>
+                <p className="text-xs text-slate-600">ஆப் இன்ஸ்டால் மற்றும் அடிப்படைச் சேவைகள் எப்போதும் இலவசம். உங்கள் மாவட்டத் தகவல்களை எளிதாகப் பெறலாம்.</p>
               </div>
             ) : (
               <form onSubmit={handleLeadSubmit} className="space-y-3">
-                <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold">
+                <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold">
                   <ShieldCheck className="w-4 h-4" /> நம்ம பூமி 360° — இலவச உள்ளூர் அறிவிப்புகள்
                 </div>
-                <h3 className="text-base font-bold text-white">ஆப் இன்ஸ்டால் செய்ததற்கு நன்றி! 🎉</h3>
-                <p className="text-xs text-slate-300">
-                  ஆப் பயன்பாடு மற்றும் அடிப்படைச் சேவைகள் <strong className="text-amber-300">எப்போதும் இலவசம்</strong>. உங்கள் மாவட்டத்தின் புதிய நிலம் & உள்ளூர் அறிவிப்புகளைப் பெறப் பதிவு செய்யவும்:
+                <h3 className="text-base font-bold text-slate-900">ஆப் இன்ஸ்டால் செய்ததற்கு நன்றி! 🎉</h3>
+                <p className="text-xs text-slate-600">
+                  ஆப் பயன்பாடு மற்றும் அடிப்படைச் சேவைகள் <strong className="text-emerald-800">எப்போதும் இலவசம்</strong>. உங்கள் மாவட்டத்தின் புதிய நிலம் & உள்ளூர் அறிவிப்புகளைப் பெறப் பதிவு செய்யவும்:
                 </p>
 
                 <input
@@ -294,14 +294,14 @@ export default function PwaInstallTracker() {
                   placeholder="உங்கள் பெயர்"
                   value={leadData.name}
                   onChange={(e) => setLeadData({ ...leadData, name: e.target.value })}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
                 />
 
                 <select
                   required
                   value={leadData.district}
                   onChange={(e) => setLeadData({ ...leadData, district: e.target.value })}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
                 >
                   {TN_DISTRICTS.map((dist) => (
                     <option key={dist} value={dist}>{dist} மாவட்டம்</option>
@@ -314,10 +314,10 @@ export default function PwaInstallTracker() {
                   placeholder="WhatsApp எண் (10 இலக்கம்)"
                   value={leadData.whatsapp}
                   onChange={(e) => setLeadData({ ...leadData, whatsapp: e.target.value })}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
                 />
 
-                <label className="flex items-start gap-2 text-[11px] text-slate-300 cursor-pointer pt-1">
+                <label className="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer pt-1">
                   <input
                     type="checkbox"
                     required
@@ -340,7 +340,7 @@ export default function PwaInstallTracker() {
                   <button
                     type="button"
                     onClick={() => setShowWelcomeLead(false)}
-                    className="px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-xl"
+                    className="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs rounded-xl"
                   >
                     பிறகு
                   </button>
@@ -353,29 +353,29 @@ export default function PwaInstallTracker() {
 
       {/* கீழே உள்ள நிரந்தர PWA இன்ஸ்டால் & மாவட்ட அறிவிப்பு கார்டு */}
       <div className="w-full max-w-5xl mx-auto my-6 px-3 space-y-3">
-        <div className="bg-gradient-to-r from-emerald-950 to-slate-900 border border-emerald-500/40 rounded-2xl p-4 sm:p-6 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-white to-white border border-emerald-200 rounded-2xl p-4 sm:p-6 text-slate-900 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-2 text-center sm:text-left">
-            <div className="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+            <div className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
               <Sparkles className="w-3.5 h-3.5" /> ஆப் இன்ஸ்டால் & அடிப்படைச் சேவைகள் எப்போதும் இலவசம்!
             </div>
-            <h4 className="text-sm sm:text-base font-bold text-white">
+            <h4 className="text-sm sm:text-base font-bold text-slate-900">
               📲 நம்ம பூமி 360° ஆப் — Play Store போக வேண்டாம்!
             </h4>
-            <div className="flex flex-wrap justify-center sm:justify-start gap-2 text-[11px] text-emerald-200 font-medium pt-0.5">
-              <span className="bg-slate-900/80 border border-emerald-500/30 px-2 py-0.5 rounded-md">✅ முற்றிலும் இலவசம்</span>
-              <span className="bg-slate-900/80 border border-emerald-500/30 px-2 py-0.5 rounded-md">⚡ 2 நொடியில் இன்ஸ்டால்</span>
-              <span className="bg-slate-900/80 border border-emerald-500/30 px-2 py-0.5 rounded-md">🪶 மெமரி மிகக் கம்மி</span>
+            <div className="flex flex-wrap justify-center sm:justify-start gap-2 text-[11px] text-emerald-700 font-medium pt-0.5">
+              <span className="bg-white shadow-sm border border-emerald-200 px-2 py-0.5 rounded-md">✅ முற்றிலும் இலவசம்</span>
+              <span className="bg-white shadow-sm border border-emerald-200 px-2 py-0.5 rounded-md">⚡ 2 நொடியில் இன்ஸ்டால்</span>
+              <span className="bg-white shadow-sm border border-emerald-200 px-2 py-0.5 rounded-md">🪶 மெமரி மிகக் கம்மி</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto justify-center shrink-0">
-            <div className="bg-slate-900/90 border border-slate-700 px-3 py-2 rounded-xl text-center">
-              <p className="text-[10px] text-slate-400">ஆப் இன்ஸ்டால் எண்ணிக்கை</p>
-              <p className="text-sm font-extrabold text-amber-400">👥 {installCount}+ பயனர்கள்</p>
+            <div className="bg-white shadow-sm border border-slate-200 px-3 py-2 rounded-xl text-center">
+              <p className="text-[10px] text-slate-500">ஆப் இன்ஸ்டால் எண்ணிக்கை</p>
+              <p className="text-sm font-extrabold text-emerald-800">👥 {installCount}+ பயனர்கள்</p>
             </div>
             <button
               onClick={handleInstallClick}
-              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition cursor-pointer"
+              className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transition cursor-pointer"
             >
               <Download className="w-4 h-4" /> இலவசமாக இன்ஸ்டால் செய்க
             </button>
@@ -383,13 +383,13 @@ export default function PwaInstallTracker() {
         </div>
 
         {/* மாவட்ட வாரியான புதிய அறிவிப்புகள் (District Alerts) */}
-        <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
+        <div className="bg-white shadow-sm border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-slate-900">
           <div className="space-y-0.5">
-            <p className="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-              <Bell className="w-3.5 h-3.5 text-amber-400" />
+            <p className="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
+              <Bell className="w-3.5 h-3.5 text-emerald-800" />
               உங்கள் மாவட்ட புதிய நிலம், மண்டி & விளம்பர அறிவிப்புகள்
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-500">
               {alertsEnabled
                 ? `இயக்கத்தில் உள்ளது: ${alertDistrict} மாவட்டம்`
                 : 'உங்கள் மாவட்டத்தைத் தேர்ந்தெடுத்து உடனடி அறிவிப்புகளைப் பெறுங்கள்.'}
@@ -400,7 +400,7 @@ export default function PwaInstallTracker() {
             <select
               value={alertDistrict}
               onChange={(e) => setAlertDistrict(e.target.value)}
-              className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-400"
+              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-emerald-200"
             >
               {TN_DISTRICTS.map((dist) => (
                 <option key={dist} value={dist}>{dist}</option>
@@ -417,7 +417,7 @@ export default function PwaInstallTracker() {
         </div>
 
         {alertStatusMsg && (
-          <div className="bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-semibold px-4 py-2.5 rounded-xl">
+          <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold px-4 py-2.5 rounded-xl">
             {alertStatusMsg}
           </div>
         )}

@@ -47,12 +47,12 @@ export default function LoanModule360() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-2 sm:px-4 py-6 text-slate-100">
+    <div className="w-full max-w-6xl mx-auto px-2 sm:px-4 py-6 text-slate-700">
       {/* கடன் திட்ட அட்டைகள் & கால்குலேட்டர் பகுதி */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
         {/* திட்டத் தேர்வுகள் (Cards) */}
         <div className="lg:col-span-1 space-y-3">
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">
+          <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">
             {uiLabels.schemesTitle}
           </h3>
           {loanCards.map((scheme) => {
@@ -66,41 +66,41 @@ export default function LoanModule360() {
                 }}
                 className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-emerald-500/15 border-emerald-500 shadow-lg shadow-emerald-500/10'
-                    : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                    ? 'bg-emerald-50 border-emerald-200 shadow-lg shadow-emerald-500/10'
+                    : 'bg-white shadow-sm border-slate-200 hover:border-slate-200'
                 }`}
               >
                 <div className="flex justify-between items-center mb-1">
-                  <h4 className="font-bold text-sm text-white">{scheme.title}</h4>
-                  <span className="text-[10px] bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-full text-emerald-400 font-bold">
+                  <h4 className="font-bold text-sm text-slate-900">{scheme.title}</h4>
+                  <span className="text-[10px] bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full text-emerald-700 font-bold">
                     {scheme.interestRate}% வட்டி
                   </span>
                 </div>
-                <p className="text-xs text-slate-400">{scheme.description}</p>
+                <p className="text-xs text-slate-500">{scheme.description}</p>
               </div>
             );
           })}
         </div>
 
         {/* தகுதி கால்குலேட்டர் உள்ளீடுகள் (Slider + Direct Input Box) */}
-        <div className="lg:col-span-1 bg-slate-900/60 border border-slate-800 p-5 rounded-2xl space-y-4">
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider">
+        <div className="lg:col-span-1 bg-white shadow-sm border border-slate-200 p-5 rounded-2xl space-y-4">
+          <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider">
             {uiLabels.calcTitle}
           </h3>
 
           {/* மாத வருமானம் */}
           <div>
             <div className="flex justify-between items-center text-xs mb-1.5">
-              <span className="text-slate-400">{uiLabels.incomeLabel}</span>
-              <div className="flex items-center gap-1 bg-slate-950 px-2 py-1 rounded-lg border border-slate-700">
-                <span className="text-emerald-400 font-bold">₹</span>
+              <span className="text-slate-500">{uiLabels.incomeLabel}</span>
+              <div className="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200">
+                <span className="text-emerald-700 font-bold">₹</span>
                 <input
                   type="number"
                   min={income?.min}
                   max={income?.max}
                   value={monthlyIncome}
                   onChange={(e) => setMonthlyIncome(Number(e.target.value) || 0)}
-                  className="w-24 bg-transparent text-emerald-400 font-bold text-right outline-none text-xs"
+                  className="w-24 bg-transparent text-emerald-700 font-bold text-right outline-none text-xs"
                 />
               </div>
             </div>
@@ -118,16 +118,16 @@ export default function LoanModule360() {
           {/* தற்போதைய மாத EMI */}
           <div>
             <div className="flex justify-between items-center text-xs mb-1.5">
-              <span className="text-slate-400">{uiLabels.emiLabel}</span>
-              <div className="flex items-center gap-1 bg-slate-950 px-2 py-1 rounded-lg border border-slate-700">
-                <span className="text-amber-400 font-bold">₹</span>
+              <span className="text-slate-500">{uiLabels.emiLabel}</span>
+              <div className="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded-lg border border-slate-200">
+                <span className="text-emerald-800 font-bold">₹</span>
                 <input
                   type="number"
                   min={emiCfg?.min}
                   max={emiCfg?.max}
                   value={existingEmi}
                   onChange={(e) => setExistingEmi(Number(e.target.value) || 0)}
-                  className="w-24 bg-transparent text-amber-400 font-bold text-right outline-none text-xs"
+                  className="w-24 bg-transparent text-emerald-800 font-bold text-right outline-none text-xs"
                 />
               </div>
             </div>
@@ -145,15 +145,15 @@ export default function LoanModule360() {
           {/* சிபில் ஸ்கோர் */}
           <div>
             <div className="flex justify-between items-center text-xs mb-1.5">
-              <span className="text-slate-400">{uiLabels.cibilLabel}</span>
-              <div className="flex items-center bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-700">
+              <span className="text-slate-500">{uiLabels.cibilLabel}</span>
+              <div className="flex items-center bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
                 <input
                   type="number"
                   min={cibil?.min}
                   max={cibil?.max}
                   value={cibilScore}
                   onChange={(e) => setCibilScore(Number(e.target.value) || 0)}
-                  className="w-14 bg-transparent text-blue-400 font-bold text-right outline-none text-xs"
+                  className="w-14 bg-transparent text-emerald-700 font-bold text-right outline-none text-xs"
                 />
               </div>
             </div>
@@ -171,8 +171,8 @@ export default function LoanModule360() {
           {/* கால அளவு */}
           <div>
             <div className="flex justify-between text-xs mb-1">
-              <span className="text-slate-400">{uiLabels.tenureLabel}</span>
-              <span className="font-bold text-purple-400">
+              <span className="text-slate-500">{uiLabels.tenureLabel}</span>
+              <span className="font-bold text-emerald-800">
                 {tenureYears} {uiLabels.yearsSuffix}
               </span>
             </div>
@@ -189,28 +189,28 @@ export default function LoanModule360() {
         </div>
 
         {/* தகுதி முடிவு கார்டு (Result Card) */}
-        <div className="lg:col-span-1 bg-gradient-to-br from-emerald-950/40 to-slate-900/80 border border-emerald-500/30 p-5 rounded-2xl flex flex-col justify-between">
+        <div className="lg:col-span-1 bg-gradient-to-br from-white to-white border border-emerald-200 p-5 rounded-2xl flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
               {uiLabels.resultTitle}
             </span>
             <div className="mt-4">
-              <span className="text-xs text-slate-400 block">{uiLabels.maxLoanLabel}</span>
-              <h2 className="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">
+              <span className="text-xs text-slate-500 block">{uiLabels.maxLoanLabel}</span>
+              <h2 className="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">
                 ₹{maxLoanFormatted}
               </h2>
             </div>
 
-            <div className="mt-4 p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-xs space-y-2">
+            <div className="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-slate-400">{uiLabels.estimatedEmiLabel}</span>
-                <span className="font-bold text-white">₹{estEmiFormatted}</span>
+                <span className="text-slate-500">{uiLabels.estimatedEmiLabel}</span>
+                <span className="font-bold text-slate-900">₹{estEmiFormatted}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">{uiLabels.approvalStatusLabel}</span>
+                <span className="text-slate-500">{uiLabels.approvalStatusLabel}</span>
                 <span
                   className={`font-bold ${
-                    eligibility?.eligible ? 'text-emerald-400' : 'text-amber-400'
+                    eligibility?.eligible ? 'text-emerald-700' : 'text-emerald-800'
                   }`}
                 >
                   {eligibility?.eligible ? uiLabels.statusEligible : uiLabels.statusReview}
@@ -223,7 +223,7 @@ export default function LoanModule360() {
             <button
               type="button"
               onClick={handleShareEligibility}
-              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               📲 கடன் தகுதி அறிக்கையைப் பகிர்க (WhatsApp)
             </button>

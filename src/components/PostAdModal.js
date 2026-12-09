@@ -828,25 +828,25 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-      <div className="relative w-full max-w-xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 text-white my-8 max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-xl bg-white shadow-sm border border-slate-200 rounded-2xl shadow-2xl p-6 text-slate-900 my-8 max-h-[90vh] overflow-y-auto">
         
-        <div className="flex items-center justify-between pb-3 border-b border-slate-700">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200">
           <div>
-            <h3 className="text-lg font-bold text-emerald-400">உள்ளூர் வணிக விளம்பரம் சேர்க்க</h3>
-            <p className="text-xs text-slate-400">
-              மாவட்டம்: <span className="text-emerald-300 font-semibold">{formData.district}</span>
+            <h3 className="text-lg font-bold text-emerald-700">உள்ளூர் வணிக விளம்பரம் சேர்க்க</h3>
+            <p className="text-xs text-slate-500">
+              மாவட்டம்: <span className="text-emerald-700 font-semibold">{formData.district}</span>
             </p>
           </div>
           <button 
             onClick={onClose}
-            className="text-slate-400 hover:text-white text-xl font-bold p-1 leading-none"
+            className="text-slate-500 hover:text-slate-900 text-xl font-bold p-1 leading-none"
           >
             ✕
           </button>
         </div>
 
         {message && (
-          <div className={`my-3 p-3 rounded-lg text-xs font-semibold ${message.type === 'success' ? 'bg-emerald-900/80 text-emerald-200 border border-emerald-600' : 'bg-red-900/80 text-red-200 border border-red-600'}`}>
+          <div className={`my-3 p-3 rounded-lg text-xs font-semibold ${message.type === 'success' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-900/80 text-red-200 border border-red-600'}`}>
             {message.text}
           </div>
         )}
@@ -854,14 +854,14 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
         <form onSubmit={handleSubmit} className="mt-4 space-y-3.5 text-xs">
           
           {/* விளம்பரத் திட்டம் (Tier Selection: Free vs Featured) */}
-          <div className="p-3 bg-slate-800/80 border border-slate-700 rounded-xl space-y-2">
-            <label className="block text-slate-200 font-bold text-xs">விளம்பரத் திட்டம் தேர்வு செய்க *</label>
+          <div className="p-3 bg-slate-100 border border-slate-200 rounded-xl space-y-2">
+            <label className="block text-slate-700 font-bold text-xs">விளம்பரத் திட்டம் தேர்வு செய்க *</label>
             <div className="grid grid-cols-2 gap-3">
               <label 
                 className={`flex items-center justify-between p-2.5 rounded-lg border cursor-pointer transition ${
                   formData.ad_tier === 'basic' 
-                    ? 'border-emerald-500 bg-emerald-950/40 text-emerald-300 font-bold' 
-                    : 'border-slate-700 bg-slate-800/60 text-slate-300 hover:border-slate-500'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 font-bold' 
+                    : 'border-slate-200 bg-slate-100 text-slate-600 hover:border-slate-500'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -881,8 +881,8 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
               <label 
                 className={`flex items-center justify-between p-2.5 rounded-lg border cursor-pointer transition ${
                   formData.ad_tier === 'featured' 
-                    ? 'border-amber-400 bg-amber-950/40 text-amber-300 font-bold' 
-                    : 'border-slate-700 bg-slate-800/60 text-slate-300 hover:border-amber-500/50'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800 font-bold' 
+                    : 'border-slate-200 bg-slate-100 text-slate-600 hover:border-emerald-200'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -896,34 +896,34 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
                   />
                   <span>★ Featured</span>
                 </div>
-                <span className="text-xs font-mono font-bold text-amber-400">₹99</span>
+                <span className="text-xs font-mono font-bold text-emerald-800">₹99</span>
               </label>
             </div>
 
             {/* Featured தேர்ந்தெடுத்தால் தோன்றும் UPI QR Code பெட்டி */}
             {formData.ad_tier === 'featured' && (
-              <div className="mt-3 p-3 bg-amber-950/30 border border-amber-500/40 rounded-xl space-y-2.5">
+              <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2.5">
                 <div className="flex flex-col sm:flex-row items-center gap-3">
                   <img
                     src={qrCodeUrl}
                     alt="UPI QR Code"
-                    className="w-28 h-28 bg-white p-1 rounded-lg border border-amber-400 shrink-0"
+                    className="w-28 h-28 bg-white p-1 rounded-lg border border-emerald-200 shrink-0"
                   />
-                  <div className="text-[11px] text-slate-300 space-y-1 text-center sm:text-left">
-                    <p className="font-bold text-amber-300 text-xs">
+                  <div className="text-[11px] text-slate-600 space-y-1 text-center sm:text-left">
+                    <p className="font-bold text-emerald-800 text-xs">
                       ⚡ Google Pay / PhonePe / Paytm மூலம் ₹99 ஸ்கேன் செய்து செலுத்தவும்
                     </p>
                     <p>
-                      UPI ID: <strong className="text-white font-mono bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">{upiId}</strong>
+                      UPI ID: <strong className="text-slate-900 font-mono bg-white shadow-sm px-1.5 py-0.5 rounded border border-slate-200">{upiId}</strong>
                     </p>
-                    <p className="text-slate-400 text-[10px]">
+                    <p className="text-slate-500 text-[10px]">
                       பணம் செலுத்தியதும் ரசீதில் உள்ள 12 இலக்க UTR / Transaction ID-யை கீழே உள்ளிடவும்.
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block mb-1 text-amber-200 font-semibold">
+                  <label className="block mb-1 text-emerald-800 font-semibold">
                     UPI பரிவர்த்தனை எண் (UTR / Ref Number) *
                   </label>
                   <input
@@ -933,7 +933,7 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
                     value={formData.transaction_ref}
                     onChange={handleChange}
                     placeholder="எ.கா: 4235XXXXXXXX (12 இலக்க UTR எண்)"
-                    className="w-full bg-slate-900 border border-amber-500/60 rounded-lg p-2 text-white font-mono placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-white shadow-sm border border-emerald-200 rounded-lg p-2 text-slate-900 font-mono placeholder:text-slate-500 focus:outline-none focus:border-emerald-200"
                   />
                 </div>
               </div>
@@ -942,12 +942,12 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block mb-1 text-slate-300 font-medium">பிரிவு (12 மாட்யூல்கள்) *</label>
+              <label className="block mb-1 text-slate-600 font-medium">பிரிவு (12 மாட்யூல்கள்) *</label>
               <select
                 name="module_key"
                 value={formData.module_key}
                 onChange={handleModuleChange}
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500 font-semibold"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200 font-semibold"
               >
                 {MODULE_OPTIONS.map((m) => (
                   <option key={m.key} value={m.key}>{m.icon} {m.label}</option>
@@ -955,16 +955,16 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
               </select>
             </div>
 {/* நேரடி ஜிபிஎஸ் பட்டன் */}
-          <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80 flex flex-col gap-2 mb-3">
+          <div className="bg-slate-100 p-3 rounded-xl border border-slate-200 flex flex-col gap-2 mb-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-300">
+              <span className="text-xs font-semibold text-slate-600">
                 📍 சரியான தூரம் காட்ட ஜிபிஎஸ் சேர்க்கவும்:
               </span>
               <button
                 type="button"
                 onClick={handleFetchCurrentLocation}
                 disabled={fetchingGps}
-                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-slate-950 font-bold text-xs rounded-lg transition-all shadow flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-200 text-white font-bold text-xs rounded-lg transition-all shadow flex items-center gap-1.5 cursor-pointer"
               >
                 {fetchingGps ? (
                   <>⏳ கண்டறிகிறது...</>
@@ -974,18 +974,18 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
               </button>
             </div>
             {gpsStatus && (
-              <span className={`text-[11px] font-medium ${gpsStatus.includes('✅') ? 'text-emerald-400' : 'text-amber-400'}`}>
+              <span className={`text-[11px] font-medium ${gpsStatus.includes('✅') ? 'text-emerald-700' : 'text-emerald-800'}`}>
                 {gpsStatus} {formData.latitude && `(${Number(formData.latitude).toFixed(4)}, ${Number(formData.longitude).toFixed(4)})`}
               </span>
             )}
           </div>
             <div>
-              <label className="block mb-1 text-slate-300 font-medium">மாவட்டம் *</label>
+              <label className="block mb-1 text-slate-600 font-medium">மாவட்டம் *</label>
               <select
                 name="district"
                 value={formData.district}
                 onChange={handleChange}
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
               >
                 {TAMIL_NADU_DISTRICTS.map((dist) => (
                   <option key={dist} value={dist}>{dist}</option>
@@ -994,18 +994,18 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
             </div>
           </div>
 
-          <div className="p-3 bg-slate-800/60 border border-slate-700 rounded-xl space-y-3">
-            <span className="text-[11px] font-bold text-emerald-400 block">
+          <div className="p-3 bg-slate-100 border border-slate-200 rounded-xl space-y-3">
+            <span className="text-[11px] font-bold text-emerald-700 block">
               🏷️ தேர்ந்தெடுக்கப்பட்ட பிரிவின் பிரத்யேக விவரங்கள்:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label className="block mb-1 text-slate-300">வகை / உப பிரிவு *</label>
+                <label className="block mb-1 text-slate-600">வகை / உப பிரிவு *</label>
                 <select
                   name="subCategory"
                   value={moduleFields.subCategory}
                   onChange={handleSubCategoryChange}
-                  className="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white focus:outline-none focus:border-emerald-500 font-medium"
+                  className="w-full bg-slate-100 border border-slate-600 rounded-lg p-2 text-slate-900 focus:outline-none focus:border-emerald-200 font-medium"
                 >
                   {currentConfig.options.map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
@@ -1014,37 +1014,37 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
               </div>
 
               <div>
-                <label className="block mb-1 text-slate-300">அளவு / பணி / விவரம்</label>
+                <label className="block mb-1 text-slate-600">அளவு / பணி / விவரம்</label>
                 <input
                   type="text"
                   name="unitOrRole"
                   value={moduleFields.unitOrRole}
                   onChange={(e) => setModuleFields({ ...moduleFields, unitOrRole: e.target.value })}
                   placeholder={MODULE_FIELD_HINTS[formData?.module_key]?.unit || 'எ.கா: 1200 ச.அடி / 10 சென்ட்'}
-                  className="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-100 border border-slate-600 rounded-lg p-2 text-slate-900 focus:outline-none focus:border-emerald-200"
                 />
               </div>
 
               <div>
-                <label className="block mb-1 text-slate-300">விலை / சம்பளம் / கட்டணம்</label>
+                <label className="block mb-1 text-slate-600">விலை / சம்பளம் / கட்டணம்</label>
                 <input
                   type="text"
                   name="priceOrSalary"
                   value={moduleFields.priceOrSalary}
                   onChange={(e) => setModuleFields({ ...moduleFields, priceOrSalary: e.target.value })}
                   placeholder={MODULE_FIELD_HINTS[formData?.module_key]?.price || 'எ.கா: ₹45 லட்சம் / ₹500'}
-                  className="w-full bg-slate-800 border border-slate-600 rounded-lg p-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-100 border border-slate-600 rounded-lg p-2 text-slate-900 focus:outline-none focus:border-emerald-200"
                 />
               </div>
             </div>
           </div>
 
           {formData.module_key === 'realestate' && (
-            <div className="space-y-3 p-3 bg-amber-950/20 border border-amber-500/30 rounded-xl">
+            <div className="space-y-3 p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
               <div>
-                <label className="block mb-1 text-slate-300 font-medium flex justify-between items-center">
+                <label className="block mb-1 text-slate-600 font-medium flex justify-between items-center">
                   <span>Google Maps லிங்க்</span>
-                  <span className="text-[10px] text-amber-400">கார்டில் மேப் பட்டன் தோன்றும்</span>
+                  <span className="text-[10px] text-emerald-800">கார்டில் மேப் பட்டன் தோன்றும்</span>
                 </label>
                 <input
                   type="url"
@@ -1052,27 +1052,27 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
                   value={formData.map_link}
                   onChange={handleChange}
                   placeholder="https://maps.app.goo.gl/... (Google Map Link)"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
                 />
               </div>
 
               <div>
-                <label className="block mb-1 text-slate-300 font-medium flex justify-between items-center">
+                <label className="block mb-1 text-slate-600 font-medium flex justify-between items-center">
                   <span>📷 நிலம் / மனை / வில்லா புகைப்படம்</span>
-                  <span className="text-[10px] text-slate-400">கார்டின் முகப்புப் படமாக அமையும்</span>
+                  <span className="text-[10px] text-slate-500">கார்டின் முகப்புப் படமாக அமையும்</span>
                 </label>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={handleImageUpload}
-                  className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-600 file:text-white hover:file:bg-amber-500 cursor-pointer"
+                  className="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white hover:file:bg-emerald-700 cursor-pointer"
                 />
                 {formData.image_url && (
                   <div className="relative inline-block mt-2">
                     <img
                       src={formData.image_url}
                       alt="Uploaded Preview"
-                      className="h-20 w-32 object-cover rounded-lg border border-amber-500"
+                      className="h-20 w-32 object-cover rounded-lg border border-emerald-200"
                     />
                     <button
                       type="button"
@@ -1088,7 +1088,7 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
           )}
 
           <div>
-            <label className="block mb-1 text-slate-300 font-medium">விளம்பரத் தலைப்பு *</label>
+            <label className="block mb-1 text-slate-600 font-medium">விளம்பரத் தலைப்பு *</label>
             <input
               type="text"
               name="ad_title"
@@ -1096,12 +1096,12 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
               value={formData.ad_title}
               onChange={handleChange}
               placeholder="விளம்பரத் தலைப்பு"
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500 font-semibold text-emerald-300"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200 font-semibold text-emerald-700"
             />
           </div>
 
           <div>
-            <label className="block mb-1 text-slate-300 font-medium">விளம்பர விவரம் *</label>
+            <label className="block mb-1 text-slate-600 font-medium">விளம்பர விவரம் *</label>
             <textarea
               name="ad_description"
               rows="3"
@@ -1109,13 +1109,13 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
               value={formData.ad_description}
               onChange={handleChange}
               placeholder="விளம்பர விவரங்கள்..."
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500 leading-relaxed"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200 leading-relaxed"
             ></textarea>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block mb-1 text-slate-300 font-medium">வணிகப் பெயர் / நிறுவனம் *</label>
+              <label className="block mb-1 text-slate-600 font-medium">வணிகப் பெயர் / நிறுவனம் *</label>
               <input
                 type="text"
                 name="business_name"
@@ -1123,24 +1123,24 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
                 value={formData.business_name}
                 onChange={handleChange}
                 placeholder="எ.கா: வெற்றி ஃபர்னிச்சர்"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
 
             <div>
-              <label className="block mb-1 text-slate-300 font-medium">வட்டம் / பகுதி (Taluk)</label>
+              <label className="block mb-1 text-slate-600 font-medium">வட்டம் / பகுதி (Taluk)</label>
               <input
                 type="text"
                 name="taluk"
                 value={formData.taluk}
                 onChange={handleChange}
                 placeholder="எ.கா: காட்டாங்கொளத்தூர்"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
 
             <div>
-              <label className="block mb-1 text-slate-300 font-medium">அஞ்சல் குறியீடு (Pincode) *</label>
+              <label className="block mb-1 text-slate-600 font-medium">அஞ்சல் குறியீடு (Pincode) *</label>
               <input
                 type="text"
                 name="pincode"
@@ -1149,14 +1149,14 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
                 value={formData.pincode}
                 onChange={handleChange}
                 placeholder="603203"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block mb-1 text-slate-300 font-medium">தொடர்பாளர் பெயர் *</label>
+              <label className="block mb-1 text-slate-600 font-medium">தொடர்பாளர் பெயர் *</label>
               <input
                 type="text"
                 name="contact_person"
@@ -1164,12 +1164,12 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
                 value={formData.contact_person}
                 onChange={handleChange}
                 placeholder="உரிமையாளர் பெயர்"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
 
             <div>
-              <label className="block mb-1 text-slate-300 font-medium">அழைப்பு எண் *</label>
+              <label className="block mb-1 text-slate-600 font-medium">அழைப்பு எண் *</label>
               <input
                 type="tel"
                 name="phone_number"
@@ -1177,40 +1177,40 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
                 value={formData.phone_number}
                 onChange={handleChange}
                 placeholder="9876543210"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
 
             <div>
-              <label className="block mb-1 text-slate-300 font-medium">WhatsApp எண்</label>
+              <label className="block mb-1 text-slate-600 font-medium">WhatsApp எண்</label>
               <input
                 type="tel"
                 name="whatsapp_number"
                 value={formData.whatsapp_number}
                 onChange={handleChange}
                 placeholder="9876543210"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
           </div>
 
           <div>
-            <label className="block mb-1 text-slate-300 font-medium">கடை / அலுவலக முகவரி</label>
+            <label className="block mb-1 text-slate-600 font-medium">கடை / அலுவலக முகவரி</label>
             <input
               type="text"
               name="location_address"
               value={formData.location_address}
               onChange={handleChange}
               placeholder="கடை அல்லது முகவரி விவரம்"
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-white focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
             />
           </div>
 
-          <div className="pt-3 border-t border-slate-700 flex justify-end space-x-2">
+          <div className="pt-3 border-t border-slate-200 flex justify-end space-x-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium"
+              className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium"
             >
               ரத்து செய்
             </button>
@@ -1219,7 +1219,7 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
               disabled={loading}
               className={`px-5 py-2 rounded-lg font-bold transition disabled:opacity-50 ${
                 formData.ad_tier === 'featured'
-                  ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                  ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
                   : 'bg-emerald-600 hover:bg-emerald-500 text-white'
               }`}
             >

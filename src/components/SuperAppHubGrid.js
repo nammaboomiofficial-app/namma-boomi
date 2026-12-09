@@ -11,7 +11,7 @@ const DIRECT_STUDIOS = [
     title: 'MSME & வங்கி திட்ட அறிக்கை (DPR Studio)',
     desc: 'PMEGP, UYEGP, NEEDS, MUDRA கடன்களுக்கான 5-வருட நிதி கணிப்புகள் & A4 PDF அறிக்கை.',
     href: '/msme-project',
-    accent: 'border-emerald-500/60 bg-slate-900 text-emerald-300'
+    accent: 'border-emerald-200 bg-white shadow-sm text-emerald-700'
   },
   {
     id: 'wholesale-b2b',
@@ -21,7 +21,7 @@ const DIRECT_STUDIOS = [
     title: 'A-Z தமிழ்நாடு மொத்த மண்டி & AI B2B',
     desc: 'எந்தப் பொருளையும் தேடுங்கள் — தமிழ்நாட்டின் 38 மாவட்ட மண்டி விலை, GST & நேரடி வாட்ஸ்அப் ஆர்டர்.',
     href: '/wholesale',
-    accent: 'border-indigo-500/60 bg-slate-900 text-indigo-300'
+    accent: 'border-emerald-200 bg-white shadow-sm text-emerald-700'
   },
   {
     id: 'ai-astrology-legal',
@@ -32,7 +32,7 @@ const DIRECT_STUDIOS = [
     desc: 'துல்லியமான பஞ்சாங்கம், ஜாதகப் பொருத்தம், வாரிசு NOC & சட்ட மனுக்கள் ஒரே இடத்தில்.',
     href: '/#astrology',
     moduleKey: 'astro',
-    accent: 'border-amber-500/60 bg-slate-900 text-amber-300'
+    accent: 'border-emerald-200 bg-white shadow-sm text-emerald-800'
   },
   {
     id: 'media-promo-studio',
@@ -43,7 +43,7 @@ const DIRECT_STUDIOS = [
     desc: 'ரியல் எஸ்டேட், கடைகள் & தொழில்களுக்கு நொடியில் HD தமிழ் போஸ்டர் டவுன்லோட், WhatsApp வாசகம் & Reels Prompts.',
     href: '/#media-studio',
     moduleKey: 'media_studio',
-    accent: 'border-purple-500/60 bg-slate-900 text-purple-300'
+    accent: 'border-emerald-200 bg-white shadow-sm text-emerald-800'
   }
 ];
 
@@ -157,31 +157,31 @@ export default function SuperAppHubGrid({ onSelectModule }) {
   return (
     <section className="max-w-6xl mx-auto px-4 py-10 space-y-8 border-t border-slate-200 mt-8">
       {/* Quick Search & 4 Category Tabs Bar */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 md:p-5 space-y-4 shadow-lg">
+      <div className="bg-white shadow-sm border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4 shadow-lg">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
               ⚡ Namma Boomi 360° Smart Hub
             </span>
-            <h2 className="text-lg md:text-xl font-black text-white mt-0.5">
+            <h2 className="text-lg md:text-xl font-black text-slate-900 mt-0.5">
               தேவையான சேவை அல்லது அரசுத் துறையை உடனே கண்டறியுங்கள்
             </h2>
           </div>
 
           <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="பட்டா, EC, மண்டி, கடன், வேலை..."
-              className="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl pl-9 pr-8 py-2 text-xs text-white outline-none"
+              className="w-full bg-slate-50 border border-slate-200 focus:border-emerald-200 rounded-xl pl-9 pr-8 py-2 text-xs text-slate-900 outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-slate-400 hover:text-white absolute right-2.5 top-1/2 -translate-y-1/2"
+                className="text-slate-500 hover:text-slate-900 absolute right-2.5 top-1/2 -translate-y-1/2"
                 title="தேடலை அழி"
               >
                 <X className="w-3.5 h-3.5" />
@@ -200,7 +200,7 @@ export default function SuperAppHubGrid({ onSelectModule }) {
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
                 activeCategory === tab.id
                   ? 'bg-emerald-500 text-slate-950 shadow'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200'
               }`}
             >
               {tab.label}
@@ -233,14 +233,14 @@ export default function SuperAppHubGrid({ onSelectModule }) {
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="text-2xl">{studio.icon}</span>
-                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-white/10">
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-50 border border-white/10">
                         {studio.badge}
                       </span>
                     </div>
-                    <h4 className="text-base font-extrabold text-white mt-3 group-hover:underline">
+                    <h4 className="text-base font-extrabold text-slate-900 mt-3 group-hover:underline">
                       {studio.title}
                     </h4>
-                    <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
                       {studio.desc}
                     </p>
                   </div>
@@ -282,21 +282,21 @@ export default function SuperAppHubGrid({ onSelectModule }) {
       )}
 
       {/* 2. Official Government Portals Directory */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-7 space-y-5 shadow-2xl">
+      <div className="bg-white shadow-sm border border-slate-200 rounded-3xl p-5 md:p-7 space-y-5 shadow-2xl">
         <div>
-          <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">
             🏛️ Verified Official Portals • நம்பகமான அரசு இணையதளங்கள்
           </span>
-          <h3 className="text-lg md:text-xl font-extrabold text-white mt-1">
+          <h3 className="text-lg md:text-xl font-extrabold text-slate-900 mt-1">
             12 துறைகளுக்கான நேரடி அரசு இணையதள இணைப்புகள் (Direct Govt Links)
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             பட்டா, EC, உத்யம் பதிவு, வேளாண் மானியம், மண்டி விலை மற்றும் இ-சேவை விண்ணப்பங்களுக்கு அதிகாரப்பூர்வ தளங்களுக்கு நேரடியாகச் செல்லுங்கள்.
           </p>
         </div>
 
         {filteredPortals.length === 0 ? (
-          <div className="bg-slate-950/70 border border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500">
             &ldquo;{searchQuery}&rdquo; தொடர்பான இணைப்புகள் எதுவும் கிடைக்கவில்லை. வேறு சொல்லைத் தேடிப் பாருங்கள்.
           </div>
         ) : (
@@ -304,11 +304,11 @@ export default function SuperAppHubGrid({ onSelectModule }) {
             {filteredPortals.map((group) => (
               <div
                 key={group.sector}
-                className="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-3"
+                className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3"
               >
-                <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
+                <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
                   <span className="text-lg">{group.icon}</span>
-                  <h4 className="text-sm font-bold text-white">{group.sector}</h4>
+                  <h4 className="text-sm font-bold text-slate-900">{group.sector}</h4>
                 </div>
                 <ul className="space-y-2">
                   {group.links.map((link) => (
@@ -317,10 +317,10 @@ export default function SuperAppHubGrid({ onSelectModule }) {
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 text-xs text-slate-300 hover:text-emerald-400 bg-slate-900/80 hover:bg-slate-900 border border-slate-800/80 px-3 py-2 rounded-xl transition"
+                        className="flex items-center justify-between gap-2 text-xs text-slate-600 hover:text-emerald-700 bg-white shadow-sm hover:bg-white shadow-sm border border-slate-200 px-3 py-2 rounded-xl transition"
                       >
                         <span className="leading-snug">{link.label}</span>
-                        <span className="text-emerald-400 font-bold shrink-0">↗</span>
+                        <span className="text-emerald-700 font-bold shrink-0">↗</span>
                       </a>
                     </li>
                   ))}

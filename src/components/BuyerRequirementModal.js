@@ -177,20 +177,20 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-5 sm:p-6 text-slate-100 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <div className="bg-white shadow-sm border border-slate-200 rounded-2xl w-full max-w-lg p-5 sm:p-6 text-slate-700 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
         <button 
           onClick={handleClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold p-1"
+          className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 text-xl font-bold p-1"
           type="button"
         >
           ✕
         </button>
 
-        <h2 className="text-xl font-bold text-emerald-400 mb-1">வாங்குபவர் தேவைப் பதிவு</h2>
-        <p className="text-xs text-slate-400 mb-4">உங்கள் விருப்பத் தேர்வுகளைக் குறிப்பிட்டு நிலத் தேவையைப் பதிவு செய்யவும்</p>
+        <h2 className="text-xl font-bold text-emerald-700 mb-1">வாங்குபவர் தேவைப் பதிவு</h2>
+        <p className="text-xs text-slate-500 mb-4">உங்கள் விருப்பத் தேர்வுகளைக் குறிப்பிட்டு நிலத் தேவையைப் பதிவு செய்யவும்</p>
 
         {successMsg && (
-          <div className="p-3 mb-4 rounded-lg bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-sm">
+          <div className="p-3 mb-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">
             {successMsg}
           </div>
         )}
@@ -204,7 +204,7 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
           {/* பெயர் & போன் */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-300 mb-1 block">உங்கள் பெயர் *</label>
+              <label className="text-xs text-slate-600 mb-1 block">உங்கள் பெயர் *</label>
               <input
                 type="text"
                 name="buyer_name"
@@ -212,11 +212,11 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
                 value={formData.buyer_name}
                 onChange={handleChange}
                 placeholder="எ.கா: சு. உதயகுமார்"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-300 mb-1 block">வாட்ஸ்அப் எண் *</label>
+              <label className="text-xs text-slate-600 mb-1 block">வாட்ஸ்அப் எண் *</label>
               <input
                 type="tel"
                 name="buyer_phone"
@@ -225,7 +225,7 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
                 value={formData.buyer_phone}
                 onChange={handleChange}
                 placeholder="10 இலக்க எண்"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
           </div>
@@ -233,12 +233,12 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
           {/* மாவட்டம், இடம் & பின்கோடு */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
-              <label className="text-xs text-slate-300 mb-1 block">விருப்ப மாவட்டம்</label>
+              <label className="text-xs text-slate-600 mb-1 block">விருப்ப மாவட்டம்</label>
               <select
                 name="preferred_district"
                 value={formData.preferred_district}
                 onChange={handleChange}
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
               >
                 {TN_DISTRICTS.map((dist) => (
                   <option key={dist} value={dist}>{dist}</option>
@@ -246,18 +246,18 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
               </select>
             </div>
             <div>
-              <label className="text-xs text-slate-300 mb-1 block">இடம் / ஊர்</label>
+              <label className="text-xs text-slate-600 mb-1 block">இடம் / ஊர்</label>
               <input
                 type="text"
                 name="preferred_location"
                 value={formData.preferred_location}
                 onChange={handleChange}
                 placeholder="எ.கா: திருப்போரூர்"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-300 mb-1 block">அஞ்சல் குறியீடு</label>
+              <label className="text-xs text-slate-600 mb-1 block">அஞ்சல் குறியீடு</label>
               <input
                 type="text"
                 name="pincode"
@@ -265,7 +265,7 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
                 value={formData.pincode}
                 onChange={handleChange}
                 placeholder="603110"
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
           </div>
@@ -273,12 +273,12 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
           {/* சொத்து வகை & அளவு */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-300 mb-1 block">சொத்து வகை</label>
+              <label className="text-xs text-slate-600 mb-1 block">சொத்து வகை</label>
               <select
                 name="land_category"
                 value={formData.land_category}
                 onChange={handleChange}
-                className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-200"
               >
                 <option value="விவசாய நிலம்">விவசாய நிலம்</option>
                 <option value="DTCP மனைகள்">DTCP மனைகள்</option>
@@ -287,7 +287,7 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
               </select>
             </div>
             <div>
-              <label className="text-xs text-slate-300 mb-1 block">தேவையான அளவு *</label>
+              <label className="text-xs text-slate-600 mb-1 block">தேவையான அளவு *</label>
               <div className="flex gap-2">
                 <input
                   type="number"
@@ -297,13 +297,13 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
                   value={formData.area_value}
                   onChange={handleChange}
                   placeholder="3"
-                  className="w-1/2 bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-1/2 bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-200"
                 />
                 <select
                   name="area_unit"
                   value={formData.area_unit}
                   onChange={handleChange}
-                  className="w-1/2 bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-1/2 bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-200"
                 >
                   {LAND_UNITS.map((u) => (
                     <option key={u} value={u}>{u}</option>
@@ -315,12 +315,12 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
 
           {/* பட்ஜெட் வரம்பு */}
           <div>
-            <label className="text-xs text-slate-300 mb-1 block">எதிர்பார்க்கும் பட்ஜெட் வரம்பு</label>
+            <label className="text-xs text-slate-600 mb-1 block">எதிர்பார்க்கும் பட்ஜெட் வரம்பு</label>
             <select
               name="budget_range"
               value={formData.budget_range}
               onChange={handleChange}
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-200"
             >
               {BUDGET_OPTIONS.map((b) => (
                 <option key={b} value={b}>{b}</option>
@@ -330,7 +330,7 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
 
           {/* குறிப்பிட்ட வசதிகள் */}
           <div>
-            <label className="text-xs text-slate-300 mb-1.5 block">குறிப்பிட்ட தேவைகள் (கிளிக் செய்யவும்)</label>
+            <label className="text-xs text-slate-600 mb-1.5 block">குறிப்பிட்ட தேவைகள் (கிளிக் செய்யவும்)</label>
             <div className="flex flex-wrap gap-1.5">
               {COMMON_DEMANDS.map((demand) => {
                 const isSelected = formData.specific_demands.includes(demand);
@@ -341,8 +341,8 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
                     onClick={() => toggleDemand(demand)}
                     className={`text-xs px-2.5 py-1 rounded-lg border transition ${
                       isSelected
-                        ? 'bg-emerald-600/30 border-emerald-500 text-emerald-300 font-medium'
-                        : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500'
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700 font-medium'
+                        : 'bg-slate-100 border-slate-200 text-slate-600 hover:border-slate-500'
                     }`}
                   >
                     {isSelected ? '✓ ' : '+ '}{demand}
@@ -354,7 +354,7 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
 
           {/* கூடுதல் குறிப்புகள் & விரைவு வாக்கியங்கள் */}
           <div>
-            <label className="text-xs text-slate-300 mb-1 block">கூடுதல் விவரங்கள்</label>
+            <label className="text-xs text-slate-600 mb-1 block">கூடுதல் விவரங்கள்</label>
             
             {/* Quick Note Buttons */}
             <div className="flex flex-wrap gap-1 mb-2">
@@ -363,7 +363,7 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
                   type="button"
                   key={idx}
                   onClick={() => appendQuickNote(note)}
-                  className="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded px-2 py-1 text-left transition"
+                  className="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 rounded px-2 py-1 text-left transition"
                 >
                   + {note}
                 </button>
@@ -376,7 +376,7 @@ export default function BuyerRequirementModal({ isOpen, onClose }) {
               value={formData.additional_notes}
               onChange={handleChange}
               placeholder="மேலே உள்ள வாக்கியங்களை கிளிக் செய்யலாம் அல்லது நேரடியாக உள்ளிடலாம்..."
-              className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             ></textarea>
           </div>
 

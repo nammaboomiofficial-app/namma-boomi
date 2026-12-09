@@ -80,7 +80,7 @@ export default function BusinessMonetizationHub() {
   const plans = [
     {
       id: 'ads',
-      icon: <Megaphone className="w-6 h-6 text-amber-400" />,
+      icon: <Megaphone className="w-6 h-6 text-emerald-800" />,
       badge: 'VOICE AD STUDIO',
       title: '📢 மாவட்ட விளம்பர பேனர்',
       price: '₹99 / ₹499 / மாதம்',
@@ -95,7 +95,7 @@ export default function BusinessMonetizationHub() {
     },
     {
       id: 'pro',
-      icon: <Crown className="w-6 h-6 text-emerald-400" />,
+      icon: <Crown className="w-6 h-6 text-emerald-700" />,
       badge: 'PRO BUSINESS PACK',
       title: '💳 நம்ம பூமி Pro மெம்பர்ஷிப்',
       price: '₹999 / வருடம் (மாதம் ₹83)',
@@ -110,7 +110,7 @@ export default function BusinessMonetizationHub() {
     },
     {
       id: 'franchise',
-      icon: <MapPin className="w-6 h-6 text-sky-400" />,
+      icon: <MapPin className="w-6 h-6 text-emerald-700" />,
       badge: '75% MONTH 1 • 50% RECURRING',
       title: '🏢 Founding தாலுகா பார்ட்னர் உரிமம்',
       price: '₹2,999 / வாழ்நாள்',
@@ -542,15 +542,15 @@ export default function BusinessMonetizationHub() {
   const talukOptions = DISTRICT_TALUKS?.[adDistrict] || [];
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-10 my-6 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 rounded-3xl border border-emerald-800/50 text-white shadow-2xl">
+    <section className="max-w-7xl mx-auto px-4 py-10 my-6 bg-gradient-to-br from-white via-emerald-50/40 to-white rounded-3xl border border-emerald-200 text-slate-900 shadow-2xl">
       <div className="text-center max-w-3xl mx-auto mb-8">
-        <span className="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-extrabold px-3 py-1 rounded-full">
+        <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-3 py-1 rounded-full">
           <Sparkles className="w-3.5 h-3.5" /> அடிப்படைச் சேவைகள் எப்போதும் இலவசம் • விருப்ப விளம்பர & பார்ட்னர் திட்டங்கள்
         </span>
         <h2 className="text-2xl md:text-3xl font-extrabold mt-3 bg-gradient-to-r from-white via-emerald-200 to-amber-300 bg-clip-text text-transparent">
           உங்கள் தொழிலை 38 மாவட்டங்களுக்கும் கொண்டு செல்லுங்கள்
         </h2>
-        <p className="text-slate-300 text-xs md:text-sm mt-2">
+        <p className="text-slate-600 text-xs md:text-sm mt-2">
           தெளிவான வரிசையில் விவரங்களை நிரப்பலாம் அல்லது தமிழில் பேசியே AI மூலம் விளம்பரம் உருவாக்கலாம் — தாலுகா பார்ட்னர்களுக்கு முதல் மாதம் 75% மற்றும் 2-ம் மாதம் முதல் 50% கமிஷன்!
         </p>
       </div>
@@ -573,26 +573,26 @@ export default function BusinessMonetizationHub() {
               }}
               className={`cursor-pointer rounded-2xl p-5 border transition-all flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-emerald-900/40 border-amber-400 shadow-lg shadow-amber-500/10 scale-[1.01]'
-                  : 'bg-white/5 border-white/10 hover:border-emerald-500/50'
+                  ? 'bg-emerald-50 border-emerald-200 shadow-lg shadow-amber-500/10 scale-[1.01]'
+                  : 'bg-white/5 border-white/10 hover:border-emerald-200'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <div className="p-2.5 bg-slate-900 rounded-xl border border-white/10">{plan.icon}</div>
+                  <div className="p-2.5 bg-white shadow-sm rounded-xl border border-white/10">{plan.icon}</div>
                   <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900">
                     {plan.badge}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-white">{plan.title}</h3>
-                <p className="text-xl font-extrabold text-amber-300 mt-1">{plan.price}</p>
-                <p className="text-[11px] font-semibold text-emerald-300 mt-0.5">{plan.subPrice}</p>
-                <p className="text-xs text-slate-300 mt-2 leading-relaxed">{plan.desc}</p>
+                <h3 className="text-lg font-bold text-slate-900">{plan.title}</h3>
+                <p className="text-xl font-extrabold text-emerald-800 mt-1">{plan.price}</p>
+                <p className="text-[11px] font-semibold text-emerald-700 mt-0.5">{plan.subPrice}</p>
+                <p className="text-xs text-slate-600 mt-2 leading-relaxed">{plan.desc}</p>
 
                 <ul className="mt-4 space-y-2 border-t border-white/10 pt-3">
                   {plan.features.map((feat, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs text-emerald-100">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2 text-xs text-slate-900">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -617,7 +617,7 @@ export default function BusinessMonetizationHub() {
                     ? 'bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 hover:opacity-95 shadow-md'
                     : isSelected
                     ? 'bg-amber-400 text-slate-900'
-                    : 'bg-white/10 text-white hover:bg-white/20'
+                    : 'bg-white/10 text-slate-900 hover:bg-white/20'
                 }`}
               >
                 {plan.cta} <ArrowRight className="w-3.5 h-3.5" />
@@ -628,27 +628,27 @@ export default function BusinessMonetizationHub() {
       </div>
 
       {showVoiceStudio && (
-        <div className="mb-8 bg-slate-900/95 border-2 border-amber-400/70 rounded-2xl p-5 md:p-6 shadow-2xl space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-3">
+        <div className="mb-8 bg-white shadow-sm border-2 border-emerald-200 rounded-2xl p-5 md:p-6 shadow-2xl space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
-              <h3 className="text-lg font-extrabold text-amber-300 flex items-center gap-2">
+              <h3 className="text-lg font-extrabold text-emerald-800 flex items-center gap-2">
                 🎙️ நம்ம பூமி விளம்பரப் பதிவு & Gemini AI Voice Studio
               </h3>
-              <p className="text-xs text-slate-300 leading-relaxed mt-0.5">
+              <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
                 மைக் பட்டனை அழுத்தித் தமிழில் பேசி முடித்ததும் நிறுத்துங்கள் — உங்கள் அசல் குரல் சேமிக்கப்படுவதுடன் Gemini AI துல்லியமாக விவரங்களையும் நிரப்பிவிடும்!
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowVoiceStudio(false)}
-              className="text-xs text-slate-400 hover:text-white self-start sm:self-center"
+              className="text-xs text-slate-500 hover:text-slate-900 self-start sm:self-center"
             >
               ✕ மூடு
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-slate-700/70 rounded-2xl p-4 text-center space-y-2.5">
+            <div className="flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center space-y-2.5">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -661,7 +661,7 @@ export default function BusinessMonetizationHub() {
                   <img
                     src={shopPhoto}
                     alt="Shop Preview"
-                    className="w-full h-24 object-cover rounded-xl border border-amber-400"
+                    className="w-full h-24 object-cover rounded-xl border border-emerald-200"
                   />
                   <button
                     type="button"
@@ -676,17 +676,17 @@ export default function BusinessMonetizationHub() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-16 h-16 rounded-full bg-slate-800 hover:bg-slate-700 border-2 border-dashed border-amber-400/70 flex items-center justify-center text-amber-300 transition"
+                  className="w-16 h-16 rounded-full bg-slate-100 hover:bg-slate-200 border-2 border-dashed border-emerald-200 flex items-center justify-center text-emerald-800 transition"
                 >
                   <Camera className="w-7 h-7" />
                 </button>
               )}
-              <p className="text-xs sm:text-sm font-bold text-white leading-snug">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
                 {shopPhoto ? '✅ கடை / பொருள் புகைப்படம் இணைக்கப்பட்டது' : '📸 கடை / நிலம் / பொருள் போட்டோ சேர்க்க (விருப்பம்)'}
               </p>
             </div>
 
-            <div className="flex flex-col items-center justify-center bg-slate-950/80 border border-emerald-700/40 rounded-2xl p-4 text-center space-y-2.5">
+            <div className="flex flex-col items-center justify-center bg-slate-50 border border-emerald-200 rounded-2xl p-4 text-center space-y-2.5">
               <button
                 type="button"
                 disabled={isPolishingAI || isUploadingVoice}
@@ -697,9 +697,9 @@ export default function BusinessMonetizationHub() {
                     : 'bg-gradient-to-r from-amber-400 to-emerald-400 text-slate-950 hover:scale-105'
                 }`}
               >
-                {isRecording ? <Square className="w-6 h-6 text-white fill-white" /> : <Mic className="w-7 h-7" />}
+                {isRecording ? <Square className="w-6 h-6 text-slate-900 fill-white" /> : <Mic className="w-7 h-7" />}
               </button>
-              <p className="text-xs sm:text-sm font-bold text-white leading-snug">
+              <p className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
                 {isRecording
                   ? '🔴 பேசுங்கள்... முடிந்ததும் சிவப்பு பட்டனை அழுத்தவும்'
                   : isUploadingVoice
@@ -710,11 +710,11 @@ export default function BusinessMonetizationHub() {
                   ? '🎙️ மேலும் தொடர்ந்து பேச மைக் அழுத்தவும்'
                   : '🎙️ தமிழில் பேச மைக் பட்டனை அழுத்தவும்'}
               </p>
-              <p className="text-[11px] text-slate-300 leading-relaxed max-w-sm">
+              <p className="text-[11px] text-slate-600 leading-relaxed max-w-sm">
                 உதாரணம்: &ldquo;என் பெயர் முருகன், காயரம்பேடு செங்கல்பட்டு, 1200 சதுர அடி வீட்டுமனை 15 லட்சம், போன் 98400 12345&rdquo;
               </p>
               {voiceStatusMsg && (
-                <p className="text-[11px] font-semibold text-amber-300 bg-slate-900 px-3 py-1 rounded-lg border border-amber-500/30">
+                <p className="text-[11px] font-semibold text-emerald-800 bg-white shadow-sm px-3 py-1 rounded-lg border border-emerald-200">
                   {voiceStatusMsg}
                 </p>
               )}
@@ -722,7 +722,7 @@ export default function BusinessMonetizationHub() {
                 <div className="w-full max-w-xs space-y-1">
                   <audio controls src={voiceAudioUrl || recordedAudioUrl} className="h-8 w-full" />
                   {voiceAudioUrl && (
-                    <p className="text-[10px] text-emerald-400 font-semibold">
+                    <p className="text-[10px] text-emerald-700 font-semibold">
                       ☁️ அசல் குரல் Cloud Storage-ல் சேமிக்கப்பட்டது
                     </p>
                   )}
@@ -732,11 +732,11 @@ export default function BusinessMonetizationHub() {
           </div>
 
           <form onSubmit={handleSubmitVoiceAd} className="space-y-5">
-            <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
-              <p className="text-xs font-extrabold text-amber-300">1. அடிப்படை & தொடர்பு விவரங்கள்</p>
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <p className="text-xs font-extrabold text-emerald-800">1. அடிப்படை & தொடர்பு விவரங்கள்</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">
                     பெயர் / கடை அல்லது நிறுவனம் பெயர் *
                   </label>
                   <input
@@ -745,12 +745,12 @@ export default function BusinessMonetizationHub() {
                     value={shopName}
                     onChange={(e) => setShopName(e.target.value)}
                     placeholder="எ.கா: முருகன் / ஸ்ரீ முருகன் ரியல் எஸ்டேட்"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">
                     போன் நம்பர் (10 இலக்கம்) *
                   </label>
                   <input
@@ -759,16 +759,16 @@ export default function BusinessMonetizationHub() {
                     value={adPhone}
                     onChange={(e) => handlePhoneInput(e.target.value)}
                     placeholder="98400 XXXXX"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[11px] font-bold text-emerald-300">
+                    <label className="text-[11px] font-bold text-emerald-700">
                       வாட்ஸாப்ப் நம்பர்
                     </label>
-                    <label className="flex items-center gap-1 text-[10px] text-slate-300 cursor-pointer">
+                    <label className="flex items-center gap-1 text-[10px] text-slate-600 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={sameAsPhone}
@@ -784,22 +784,22 @@ export default function BusinessMonetizationHub() {
                     value={sameAsPhone ? adPhone : adWhatsapp}
                     onChange={(e) => setAdWhatsapp(e.target.value)}
                     placeholder="WhatsApp எண்"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 disabled:opacity-70 text-white text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 disabled:opacity-70 text-slate-900 text-xs outline-none focus:border-emerald-200"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
-              <p className="text-xs font-extrabold text-amber-300">2. இடம் & முகவரி விவரங்கள் (வரிசைப்படி)</p>
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <p className="text-xs font-extrabold text-emerald-800">2. இடம் & முகவரி விவரங்கள் (வரிசைப்படி)</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">மாவட்டம் *</label>
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">மாவட்டம் *</label>
                   <select
                     required
                     value={adDistrict}
                     onChange={(e) => handleDistrictSelect(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                   >
                     {districtList.map((dist) => (
                       <option key={dist} value={dist}>{dist}</option>
@@ -808,12 +808,12 @@ export default function BusinessMonetizationHub() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">தாலுகா *</label>
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">தாலுகா *</label>
                   {talukOptions.length > 0 ? (
                     <select
                       value={adTaluk}
                       onChange={(e) => setAdTaluk(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                     >
                       {talukOptions.map((t, idx) => {
                         const tName = typeof t === 'object' ? t.ta : t;
@@ -826,45 +826,45 @@ export default function BusinessMonetizationHub() {
                       value={adTaluk}
                       onChange={(e) => setAdTaluk(e.target.value)}
                       placeholder="தாலுகா பெயர்"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                      className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                     />
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">ஊர் / பகுதி</label>
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">ஊர் / பகுதி</label>
                   <input
                     type="text"
                     value={adVillage}
                     onChange={(e) => setAdVillage(e.target.value)}
                     placeholder="எ.கா: சாலவாக்கம் / கூடுவாஞ்சேரி"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">Pincode</label>
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">Pincode</label>
                   <input
                     type="text"
                     maxLength={6}
                     value={adPincode}
                     onChange={(e) => setAdPincode(e.target.value.replace(/\D/g, ''))}
                     placeholder="எ.கா: 603202"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-mono text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 font-mono text-xs outline-none focus:border-emerald-200"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
-              <p className="text-xs font-extrabold text-amber-300">3. விளம்பரம் பிரிவு, அளவு & பணம் விவரங்கள்</p>
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+              <p className="text-xs font-extrabold text-emerald-800">3. விளம்பரம் பிரிவு, அளவு & பணம் விவரங்கள்</p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">விளம்பரம் பிரிவு *</label>
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">விளம்பரம் பிரிவு *</label>
                   <select
                     value={adCategory}
                     onChange={(e) => setAdCategory(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                   >
                     {AD_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>{cat}</option>
@@ -873,24 +873,24 @@ export default function BusinessMonetizationHub() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">அளவு (நிலம் / கடை / விவரம்)</label>
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">அளவு (நிலம் / கடை / விவரம்)</label>
                   <input
                     type="text"
                     value={adSize}
                     onChange={(e) => setAdSize(e.target.value)}
                     placeholder="எ.கா: 1200 sq ft / 2 ஏக்கர் / முழு விவரம்"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-emerald-300 mb-1">பணம் / விலை அல்லது கட்டணம்</label>
+                  <label className="block text-[11px] font-bold text-emerald-700 mb-1">பணம் / விலை அல்லது கட்டணம்</label>
                   <input
                     type="text"
                     value={adAmount}
                     onChange={(e) => setAdAmount(e.target.value)}
                     placeholder="எ.கா: ₹15 லட்சம் / ₹99 / பேசி முடிவு"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
                   />
                 </div>
               </div>
@@ -898,7 +898,7 @@ export default function BusinessMonetizationHub() {
 
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <label className="text-xs font-bold text-amber-300">
+                <label className="text-xs font-bold text-emerald-800">
                   4. விளம்பர வசனம் / சிறப்புச் சலுகை & கூடுதல் விவரம் *
                 </label>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -907,7 +907,7 @@ export default function BusinessMonetizationHub() {
                       <button
                         type="button"
                         onClick={handleDeleteLastSegment}
-                        className="inline-flex items-center gap-1 text-[11px] bg-slate-700 hover:bg-slate-600 text-amber-200 font-bold px-2.5 py-1 rounded-lg border border-slate-600"
+                        className="inline-flex items-center gap-1 text-[11px] bg-slate-200 hover:bg-slate-600 text-emerald-800 font-bold px-2.5 py-1 rounded-lg border border-slate-600"
                       >
                         <RotateCcw className="w-3.5 h-3.5" /> கடைசி வரி நீக்கு
                       </button>
@@ -922,7 +922,7 @@ export default function BusinessMonetizationHub() {
                         type="button"
                         onClick={handlePolishTypedText}
                         disabled={isPolishingAI}
-                        className="inline-flex items-center gap-1 text-[11px] bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2.5 py-1 rounded-lg"
+                        className="inline-flex items-center gap-1 text-[11px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-2.5 py-1 rounded-lg"
                       >
                         <Wand2 className="w-3.5 h-3.5" /> {isPolishingAI ? 'AI திருத்துகிறது...' : 'வடிவமைத்துச் சுத்தப்படுத்து'}
                       </button>
@@ -943,13 +943,13 @@ export default function BusinessMonetizationHub() {
                 value={offerText}
                 onChange={(e) => setOfferText(e.target.value)}
                 placeholder="மைக்கில் பேசியதும் AI உருவாக்கும் சுத்தமான தமிழ் விளம்பரம் இங்கே வரி வரியாக வரும் (தேவைப்பட்டால் நேரடியாகவும் திருத்தலாம்)..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs leading-relaxed outline-none focus:border-amber-400"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs leading-relaxed outline-none focus:border-emerald-200"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-amber-300 mb-1">
+                <label className="block text-[11px] font-bold text-emerald-800 mb-1">
                   5. தாலுகா பார்ட்னர் ID (இருந்தால் — 75% / 50% கமிஷன் கணக்குக்கு)
                 </label>
                 <input
@@ -957,12 +957,12 @@ export default function BusinessMonetizationHub() {
                   value={partnerCode}
                   onChange={(e) => setPartnerCode(e.target.value.toUpperCase())}
                   placeholder="எ.கா: NB360-CGL-TKK-001"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-amber-500/40 text-amber-300 font-mono text-xs uppercase outline-none focus:border-amber-400"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-100 border border-emerald-200 text-emerald-800 font-mono text-xs uppercase outline-none focus:border-emerald-200"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-emerald-300 mb-1">
+                <label className="block text-[11px] font-bold text-emerald-700 mb-1">
                   6. வெளியீட்டு வகை
                 </label>
                 <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
@@ -975,7 +975,7 @@ export default function BusinessMonetizationHub() {
                     />
                     <span>அடிப்படைப் பதிவு / Basic</span>
                   </label>
-                  <label className="flex items-center gap-1.5 cursor-pointer text-amber-300 font-bold">
+                  <label className="flex items-center gap-1.5 cursor-pointer text-emerald-800 font-bold">
                     <input
                       type="radio"
                       name="adTier"
@@ -1001,17 +1001,17 @@ export default function BusinessMonetizationHub() {
           </form>
 
           {adSuccessInfo && (
-            <div className="p-4 rounded-xl bg-emerald-950 border border-emerald-400/60 text-xs space-y-1">
-              <p className="font-extrabold text-emerald-300 text-sm">
+            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs space-y-1">
+              <p className="font-extrabold text-emerald-700 text-sm">
                 ✅ உங்கள் விளம்பரம் வெற்றிகரமாக அட்மின் ஆய்வுக்கு அனுப்பப்பட்டுவிட்டது!
               </p>
-              <p className="text-slate-200">
-                🆔 தனிப்பட்ட Ad ID: <strong className="font-mono text-amber-300">{adSuccessInfo.adId}</strong> | 🤝 பார்ட்னர் ID: <strong className="font-mono text-emerald-300">{adSuccessInfo.partnerId}</strong>
+              <p className="text-slate-700">
+                🆔 தனிப்பட்ட Ad ID: <strong className="font-mono text-emerald-800">{adSuccessInfo.adId}</strong> | 🤝 பார்ட்னர் ID: <strong className="font-mono text-emerald-700">{adSuccessInfo.partnerId}</strong>
               </p>
               {adSuccessInfo.location && (
-                <p className="text-slate-300 text-[11px]">📍 இடம்: {adSuccessInfo.location}</p>
+                <p className="text-slate-600 text-[11px]">📍 இடம்: {adSuccessInfo.location}</p>
               )}
-              <p className="text-emerald-300 text-[11px]">
+              <p className="text-emerald-700 text-[11px]">
                 {adSuccessInfo.voiceSaved ? '🎙️ அசல் குரல் பதிவு Cloud Storage-ல் பாதுகாப்பாகச் சேமிக்கப்பட்டது.' : 'நிர்வாகி ஒப்புதல் அளித்தவுடன் உங்கள் மாவட்ட மக்களின் மொபைலில் நேரலையாகும்.'}
               </p>
             </div>
@@ -1021,38 +1021,38 @@ export default function BusinessMonetizationHub() {
 
       <form
         onSubmit={handleApplyWhatsApp}
-        className="bg-slate-900/90 border border-emerald-700/50 rounded-2xl p-4 md:p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
+        className="bg-white shadow-sm border border-emerald-200 rounded-2xl p-4 md:p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
       >
         <div>
-          <label className="block text-[11px] font-bold text-emerald-300 mb-1">உங்கள் பெயர் / நிறுவனம்</label>
+          <label className="block text-[11px] font-bold text-emerald-700 mb-1">உங்கள் பெயர் / நிறுவனம்</label>
           <input
             type="text"
             required
             placeholder="எ.கா: எஸ். உதயகுமார்"
             value={applicantName}
             onChange={(e) => setApplicantName(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+            className="w-full px-3 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
           />
         </div>
         <div>
-          <label className="block text-[11px] font-bold text-emerald-300 mb-1">WhatsApp எண்</label>
+          <label className="block text-[11px] font-bold text-emerald-700 mb-1">WhatsApp எண்</label>
           <input
             type="tel"
             required
             placeholder="98400 XXXXX"
             value={applicantPhone}
             onChange={(e) => setApplicantPhone(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+            className="w-full px-3 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
           />
         </div>
         <div>
-          <label className="block text-[11px] font-bold text-emerald-300 mb-1">உங்கள் மாவட்டம்</label>
+          <label className="block text-[11px] font-bold text-emerald-700 mb-1">உங்கள் மாவட்டம்</label>
           <input
             type="text"
             placeholder="காஞ்சிபுரம் / சென்னை / மதுரை..."
             value={applicantDistrict}
             onChange={(e) => setApplicantDistrict(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs outline-none focus:border-amber-400"
+            className="w-full px-3 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 text-xs outline-none focus:border-emerald-200"
           />
         </div>
         <button
@@ -1063,9 +1063,9 @@ export default function BusinessMonetizationHub() {
         </button>
       </form>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500">
         <span className="flex items-center gap-1">
-          <TrendingUp className="w-3.5 h-3.5 text-emerald-400" /> தாலுகா பார்ட்னர்களுக்கு முதல் மாதம் 75% • 2-ம் மாதம் முதல் 50% கமிஷன்
+          <TrendingUp className="w-3.5 h-3.5 text-emerald-700" /> தாலுகா பார்ட்னர்களுக்கு முதல் மாதம் 75% • 2-ம் மாதம் முதல் 50% கமிஷன்
         </span>
         <span>•</span>
         <span>பத்திரப்பதிவு & லீகல் ஆடிட் சேவை (₹499)</span>

@@ -459,7 +459,7 @@ export default function LiveDistrictAds() {
                     className={`py-2 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition ${
                       isPlaying
                         ? 'bg-red-600 text-white animate-pulse'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white'
+                        : 'bg-white shadow-sm hover:bg-slate-100 text-slate-900'
                     }`}
                   >
                     <Volume2 className="w-3.5 h-3.5" />
@@ -488,7 +488,7 @@ export default function LiveDistrictAds() {
                         {callPhone && (
                           <a
                             href={`tel:${callPhone}`}
-                            className="p-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white"
+                            className="p-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white"
                             title="அழைக்க"
                           >
                             <Phone className="w-4 h-4" />
@@ -518,24 +518,24 @@ export default function LiveDistrictAds() {
       </div>
 
       {posterModalAd && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-amber-400/50 rounded-3xl max-w-md w-full p-5 text-white shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
+        <div className="fixed inset-0 z-50 bg-slate-50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white shadow-sm border border-emerald-200 rounded-3xl max-w-md w-full p-5 text-slate-900 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <h3 className="text-sm font-extrabold text-emerald-800 flex items-center gap-1.5">
                 🖼️ WhatsApp HD போஸ்டர் கார்டு
               </h3>
               <button
                 type="button"
                 onClick={() => setPosterModalAd(null)}
-                className="p-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300"
+                className="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="bg-slate-950 rounded-2xl p-2 border border-slate-800 flex items-center justify-center min-h-[280px]">
+            <div className="bg-slate-50 rounded-2xl p-2 border border-slate-200 flex items-center justify-center min-h-[280px]">
               {generatingPoster ? (
-                <p className="text-xs text-amber-300 animate-pulse">✨ HD போஸ்டர் தயாராகிறது...</p>
+                <p className="text-xs text-emerald-800 animate-pulse">✨ HD போஸ்டர் தயாராகிறது...</p>
               ) : posterDataUrl ? (
                 <img
                   src={posterDataUrl}
@@ -552,9 +552,9 @@ export default function LiveDistrictAds() {
                 type="button"
                 disabled={!posterDataUrl}
                 onClick={handleDownloadPoster}
-                className="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-900 text-xs font-bold flex items-center justify-center gap-1.5"
               >
-                <Download className="w-4 h-4 text-amber-400" /> டவுன்லோடு (PNG)
+                <Download className="w-4 h-4 text-emerald-800" /> டவுன்லோடு (PNG)
               </button>
               <button
                 type="button"

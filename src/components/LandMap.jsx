@@ -397,14 +397,14 @@ export default function LandMap({ onSelectVisitPass, focusedLandId, filterDistri
   };
 
   return (
-    <div className="w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-2xl">
-      <div className="flex flex-wrap items-center justify-between pb-3 px-1 gap-2 border-b border-slate-800">
-        <h4 className="text-sm font-bold text-emerald-400 flex items-center gap-2">
+    <div className="w-full rounded-2xl border border-slate-200 bg-white shadow-sm p-4 shadow-2xl">
+      <div className="flex flex-wrap items-center justify-between pb-3 px-1 gap-2 border-b border-slate-200">
+        <h4 className="text-sm font-bold text-emerald-700 flex items-center gap-2">
           {uiLabels.title || 'நேரலை நில அமைவிடம் & எல்லை வரைபடம் (GPS Boundary Map)'}
         </h4>
         <div className="flex items-center gap-2">
           
-          <span className="text-xs text-slate-300 bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700">
+          <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
             {uiLabels.satelliteBadge || 'செயற்கைக்கோள் வசதியுடன்'}
           </span>
         </div>
@@ -418,7 +418,7 @@ export default function LandMap({ onSelectVisitPass, focusedLandId, filterDistri
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={uiLabels.searchPlaceholder || "ஊர் பெயர் அல்லது லொகேஷன் தேடுக..."}
-            className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+            className="flex-1 bg-slate-100 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-200"
           />
           <button
             type="submit"
@@ -431,27 +431,27 @@ export default function LandMap({ onSelectVisitPass, focusedLandId, filterDistri
       </div>
 
       {selectedMetrics && (
-        <div className="my-3 p-3 bg-slate-950/80 border border-emerald-500/30 rounded-xl flex flex-wrap items-center justify-between gap-3 shadow-lg">
-          <div className="flex items-center gap-2 font-bold text-emerald-400 text-sm">
+        <div className="my-3 p-3 bg-slate-50 border border-emerald-200 rounded-xl flex flex-wrap items-center justify-between gap-3 shadow-lg">
+          <div className="flex items-center gap-2 font-bold text-emerald-700 text-sm">
             <span className="text-base">📐</span>
             <span>{uiLabels.boundaryInfo || 'நில எல்லைத் தகவல்:'}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1.5 rounded-lg flex items-center gap-2">
-              <span className="text-emerald-300 text-xs">{uiLabels.perimeterLabel || 'சுற்றளவு'}</span>
-              <strong className="text-white text-sm font-bold">
+            <div className="bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-lg flex items-center gap-2">
+              <span className="text-emerald-700 text-xs">{uiLabels.perimeterLabel || 'சுற்றளவு'}</span>
+              <strong className="text-slate-900 text-sm font-bold">
                 {selectedMetrics.perimeterFeet} {uiLabels.feetUnit || 'அடி'}
               </strong>
-              <span className="text-emerald-400/70 text-xs">({selectedMetrics.perimeterMeters} {uiLabels.meterUnit || 'மீ'})</span>
+              <span className="text-emerald-700/70 text-xs">({selectedMetrics.perimeterMeters} {uiLabels.meterUnit || 'மீ'})</span>
             </div>
 
-            <div className="bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1.5 rounded-lg flex items-center gap-2">
-              <span className="text-emerald-300 text-xs">{uiLabels.areaLabel || 'பரப்பளவு'}</span>
-              <strong className="text-white text-sm font-bold">
+            <div className="bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-lg flex items-center gap-2">
+              <span className="text-emerald-700 text-xs">{uiLabels.areaLabel || 'பரப்பளவு'}</span>
+              <strong className="text-slate-900 text-sm font-bold">
                 {selectedMetrics.areaCents} {uiLabels.centsUnit || 'சென்ட்'}
               </strong>
-              <span className="text-emerald-400/70 text-xs">({selectedMetrics.areaSqFt} {uiLabels.sqftUnit || 'ச.அடி'})</span>
+              <span className="text-emerald-700/70 text-xs">({selectedMetrics.areaSqFt} {uiLabels.sqftUnit || 'ச.அடி'})</span>
             </div>
           </div>
         </div>

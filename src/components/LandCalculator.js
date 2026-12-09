@@ -89,13 +89,13 @@ export default function LandCalculator() {
             step="any"
             value={val}
             onChange={(e) => setVal(e.target.value)}
-            className="w-24 bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-slate-900 text-sm focus:outline-none focus:border-emerald-500 font-bold text-right"
+            className="w-24 bg-white px-3 py-1.5 rounded-lg border border-slate-200 text-slate-900 text-sm focus:outline-none focus:border-emerald-200 font-bold text-right"
             placeholder="0"
           />
           <select
             value={unit}
             onChange={(e) => setUnit(e.target.value)}
-            className="bg-emerald-50 text-emerald-900 text-xs font-bold px-3 py-2 rounded-lg border border-emerald-200 cursor-pointer focus:outline-none focus:border-emerald-500"
+            className="bg-emerald-50 text-emerald-900 text-xs font-bold px-3 py-2 rounded-lg border border-emerald-200 cursor-pointer focus:outline-none focus:border-emerald-200"
           >
             {unitLabels.map((u) => (
               <option key={u.key} value={u.key}>
@@ -130,7 +130,7 @@ export default function LandCalculator() {
           <div
             key={r.key}
             onClick={() => handleCopy(r.key, `${r.value} ${r.label}`)}
-            className="group relative bg-slate-50/60 p-3.5 rounded-xl border border-slate-200/80 hover:border-emerald-500/40 transition cursor-pointer"
+            className="group relative bg-slate-50/60 p-3.5 rounded-xl border border-slate-200/80 hover:border-emerald-200 transition cursor-pointer"
             title="மதிப்பை நகலெடுக்க கிளிக் செய்யவும்"
           >
             <div className="flex items-center justify-between">
@@ -176,7 +176,7 @@ export default function LandCalculator() {
             <button
               type="button"
               onClick={handleApplyDimension}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-900 text-xs font-bold cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
             >
               கணக்கிடு
             </button>
@@ -189,7 +189,7 @@ export default function LandCalculator() {
         {/* 2. வழிகாட்டி மதிப்பு & பத்திரப்பதிவு கட்டண மதிப்பீட்டாளர் */}
         <div className="bg-slate-50/80 border border-slate-200 rounded-xl p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-amber-400">
+            <span className="text-xs font-bold text-emerald-800">
               🏛️ வழிகாட்டி மதிப்பு & பத்திரப்பதிவு கட்டணம்
             </span>
             <a
@@ -222,11 +222,11 @@ export default function LandCalculator() {
               </div>
               <div className="bg-white p-2 rounded-lg border border-slate-200">
                 <span className="text-[10px] text-slate-600 block">முத்திரை + பதிவு (9%)</span>
-                <span className="text-xs font-bold text-amber-400">
+                <span className="text-xs font-bold text-emerald-800">
                   ₹{totalRegCost.toLocaleString('en-IN')}
                 </span>
               </div>
-              <div className="bg-white p-2 rounded-lg border border-emerald-500/30">
+              <div className="bg-white p-2 rounded-lg border border-emerald-200">
                 <span className="text-[10px] text-emerald-700 block">மொத்த பட்ஜெட்</span>
                 <span className="text-xs font-bold text-emerald-800">
                   ₹{(totalLandValue + totalRegCost).toLocaleString('en-IN')}

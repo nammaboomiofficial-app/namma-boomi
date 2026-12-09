@@ -319,36 +319,36 @@ export default function MediaPromoStudio({ setCurrentModule }) {
 
   return (
     <div className="w-full space-y-8 text-left">
-      <div className="rounded-2xl border border-purple-500/30 bg-gradient-to-b from-indigo-950/60 via-slate-900/95 to-slate-950 p-5 md:p-8 shadow-2xl backdrop-blur-md">
+      <div className="rounded-2xl border border-emerald-200 bg-gradient-to-b from-white via-emerald-50/40 to-white p-5 md:p-8 shadow-2xl backdrop-blur-md">
         {/* 1. முதன்மை பேனர் */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
           <div>
-            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-purple-300 bg-purple-950/80 border border-purple-500/40 rounded-full">
+            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-full">
               நம்ம பூமி 360° • AI Media & Digital Promo Studio
             </span>
-            <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight mt-2 flex items-center gap-2">
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight mt-2 flex items-center gap-2">
               <span>🎬</span> AI விளம்பர போஸ்டர், வாசகம் & வீடியோ ஸ்டுடியோ
             </h2>
-            <p className="text-slate-300 text-xs md:text-sm mt-1 max-w-2xl">
+            <p className="text-slate-600 text-xs md:text-sm mt-1 max-w-2xl">
               உங்கள் ரியல் எஸ்டேட் மனைகள், கடைகள், விவசாயப் பொருட்கள் மற்றும் தொழில்களுக்கு நொடியில் HD போஸ்டர் & Digital Visiting Card உருவாக்கி டவுன்லோட் செய்யுங்கள்!
             </p>
           </div>
-          <div className="flex items-center gap-3 bg-slate-950/90 px-4 py-3 rounded-xl border border-purple-500/30">
+          <div className="flex items-center gap-3 bg-slate-50 px-4 py-3 rounded-xl border border-emerald-200">
             <span className="text-3xl">🎨</span>
             <div className="text-xs">
-              <span className="text-purple-400 font-bold block">1-Click Poster, Card & AI Copy</span>
-              <span className="text-slate-100 text-[11px]">WhatsApp • Instagram • YouTube</span>
+              <span className="text-emerald-800 font-bold block">1-Click Poster, Card & AI Copy</span>
+              <span className="text-slate-700 text-[11px]">WhatsApp • Instagram • YouTube</span>
             </div>
           </div>
         </div>
 
         {/* 2. டேப்கள் */}
-        <div className="flex flex-wrap gap-2 mt-6 border-b border-slate-800 pb-4">
+        <div className="flex flex-wrap gap-2 mt-6 border-b border-slate-200 pb-4">
           <button
             type="button"
             onClick={() => setActiveTab('poster')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'poster' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 border border-slate-800'
+              activeTab === 'poster' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'
             }`}
           >
             🖼️ 1. உடனடி HD போஸ்டர் உருவாக்கி (Download)
@@ -360,7 +360,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
               if (!generatedAdCopy) handleGenerateMarketingKit();
             }}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'adcopy' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 border border-slate-800'
+              activeTab === 'adcopy' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'
             }`}
           >
             ✍️ 2. AI WhatsApp & Instagram விளம்பர வாசகம்
@@ -372,7 +372,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
               if (!generatedPrompts.imagePrompt) handleGenerateMarketingKit();
             }}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'aiprompts' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 border border-slate-800'
+              activeTab === 'aiprompts' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'
             }`}
           >
             🎥 3. AI Image & Reels Video Prompts
@@ -381,7 +381,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
             type="button"
             onClick={() => setActiveTab('visitingcard')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'visitingcard' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 border border-slate-800'
+              activeTab === 'visitingcard' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'
             }`}
           >
             🪪 4. Digital Visiting Card + QR
@@ -393,18 +393,18 @@ export default function MediaPromoStudio({ setCurrentModule }) {
           {activeTab === 'poster' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* இடது பக்கம்: விவரங்கள் உள்ளீடு */}
-              <div className="lg:col-span-6 bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4 text-xs">
-                <h3 className="text-sm font-black text-purple-400">📝 போஸ்டர் விவரங்களை உள்ளிடுங்கள்:</h3>
+              <div className="lg:col-span-6 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4 text-xs">
+                <h3 className="text-sm font-black text-emerald-800">📝 போஸ்டர் விவரங்களை உள்ளிடுங்கள்:</h3>
 
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">1. தொழில் பிரிவு:</label>
+                  <label className="text-slate-600 font-bold block mb-1">1. தொழில் பிரிவு:</label>
                   <select
                     value={selectedCat.id}
                     onChange={(e) => {
                       const found = BUSINESS_CATEGORIES.find((c) => c.id === e.target.value);
                       if (found) setSelectedCat(found);
                     }}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold"
                   >
                     {BUSINESS_CATEGORIES.map((c) => (
                       <option key={c.id} value={c.id}>{c.label}</option>
@@ -413,7 +413,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                 </div>
 
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">2. போஸ்டர் நிறம் & தீம்:</label>
+                  <label className="text-slate-600 font-bold block mb-1">2. போஸ்டர் நிறம் & தீம்:</label>
                   <div className="grid grid-cols-2 gap-2">
                     {POSTER_TEMPLATES.map((tpl) => (
                       <button
@@ -422,8 +422,8 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                         onClick={() => setSelectedTemplate(tpl)}
                         className={`px-3 py-2 rounded-lg border text-left font-bold cursor-pointer ${
                           selectedTemplate.id === tpl.id
-                            ? 'bg-purple-600 text-white border-purple-400'
-                            : 'bg-slate-900 text-slate-300 border-slate-800'
+                            ? 'bg-emerald-700 text-white border-emerald-200'
+                            : 'bg-white shadow-sm text-slate-600 border-slate-200'
                         }`}
                       >
                         {tpl.name}
@@ -433,61 +433,61 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                 </div>
 
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">3. நிறுவனம் / கடை / புராஜெக்ட் பெயர்:</label>
+                  <label className="text-slate-600 font-bold block mb-1">3. நிறுவனம் / கடை / புராஜெக்ட் பெயர்:</label>
                   <input
                     type="text"
                     value={posterData.businessName}
                     onChange={(e) => setPosterData({ ...posterData, businessName: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
 
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">4. முதன்மைத் தலைப்பு (Headline):</label>
+                  <label className="text-slate-600 font-bold block mb-1">4. முதன்மைத் தலைப்பு (Headline):</label>
                   <input
                     type="text"
                     value={posterData.headline}
                     onChange={(e) => setPosterData({ ...posterData, headline: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
 
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">5. சலுகை / விலை / சிறப்பம்சம்:</label>
+                  <label className="text-slate-600 font-bold block mb-1">5. சலுகை / விலை / சிறப்பம்சம்:</label>
                   <textarea
                     rows={2}
                     value={posterData.offerText}
                     onChange={(e) => setPosterData({ ...posterData, offerText: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-slate-300 font-bold block mb-1">6. ஊர் / மாவட்டம்:</label>
+                    <label className="text-slate-600 font-bold block mb-1">6. ஊர் / மாவட்டம்:</label>
                     <input
                       type="text"
                       value={posterData.location}
                       onChange={(e) => setPosterData({ ...posterData, location: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                      className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                     />
                   </div>
                   <div>
-                    <label className="text-slate-300 font-bold block mb-1">7. தொடர்பு எண்:</label>
+                    <label className="text-slate-600 font-bold block mb-1">7. தொடர்பு எண்:</label>
                     <input
                       type="text"
                       value={posterData.phone}
                       onChange={(e) => setPosterData({ ...posterData, phone: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                      className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                     />
                   </div>
                 </div>
               </div>
 
               {/* வலது பக்கம்: Live HD Poster Preview & Download */}
-              <div className="lg:col-span-6 bg-slate-950 p-5 rounded-2xl border border-purple-500/30 flex flex-col items-center space-y-4">
+              <div className="lg:col-span-6 bg-slate-50 p-5 rounded-2xl border border-emerald-200 flex flex-col items-center space-y-4">
                 <div className="w-full flex justify-between items-center text-xs">
-                  <span className="font-bold text-amber-400">✨ நேரடி HD போஸ்டர் முன்னோட்டம் (800x800)</span>
+                  <span className="font-bold text-emerald-800">✨ நேரடி HD போஸ்டர் முன்னோட்டம் (800x800)</span>
                   <button
                     type="button"
                     onClick={handleDownloadPoster}
@@ -497,7 +497,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                   </button>
                 </div>
 
-                <div className="w-full max-w-[420px] aspect-square rounded-xl overflow-hidden border border-slate-700 shadow-2xl">
+                <div className="w-full max-w-[420px] aspect-square rounded-xl overflow-hidden border border-slate-200 shadow-2xl">
                   <canvas ref={canvasRef} className="w-full h-full object-contain" />
                 </div>
 
@@ -508,7 +508,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                       handleGenerateMarketingKit();
                       setActiveTab('adcopy');
                     }}
-                    className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
                   >
                     ✍️ இதற்கான விளம்பர வாசகம் உருவாக்கு ➔
                   </button>
@@ -518,23 +518,23 @@ export default function MediaPromoStudio({ setCurrentModule }) {
           )}
 
           {activeTab === 'adcopy' && (
-            <div className="bg-slate-950 p-5 rounded-2xl border border-purple-500/30 space-y-4">
+            <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-base font-black text-purple-400">✍️ WhatsApp & Instagram கவர்ச்சிகரமான விளம்பர வாசகம்</h3>
-                  <p className="text-xs text-slate-300">உங்கள் போஸ்டர் விவரங்களுக்கு ஏற்ப உருவாக்கப்பட்ட விளம்பர உரை.</p>
+                  <h3 className="text-base font-black text-emerald-800">✍️ WhatsApp & Instagram கவர்ச்சிகரமான விளம்பர வாசகம்</h3>
+                  <p className="text-xs text-slate-600">உங்கள் போஸ்டர் விவரங்களுக்கு ஏற்ப உருவாக்கப்பட்ட விளம்பர உரை.</p>
                 </div>
                 <button
                   type="button"
                   onClick={handleGenerateMarketingKit}
                   disabled={isGenerating}
-                  className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
                 >
                   {isGenerating ? 'உருவாகிறது... ✨' : '🔄 மீண்டும் உருவாக்கு'}
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-100 whitespace-pre-line leading-relaxed">
+              <div className="p-4 rounded-xl bg-white shadow-sm border border-slate-200 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
                 {generatedAdCopy}
               </div>
 
@@ -542,7 +542,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                 <button
                   type="button"
                   onClick={() => copyToClipboard(generatedAdCopy)}
-                  className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold cursor-pointer"
                 >
                   📋 வாசகத்தை காப்பி செய் (Copy)
                 </button>
@@ -560,22 +560,22 @@ export default function MediaPromoStudio({ setCurrentModule }) {
           {activeTab === 'aiprompts' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               {/* 1. AI Image Prompt பெட்டி + நேரடி இணைப்புகள் */}
-              <div className="bg-slate-950 p-5 rounded-2xl border border-sky-500/30 space-y-4">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex justify-between items-center gap-2">
-                  <h4 className="text-sm font-black text-sky-400">🎨 AI Image Prompt (விளம்பரப் படங்கள்)</h4>
+                  <h4 className="text-sm font-black text-emerald-700">🎨 AI Image Prompt (விளம்பரப் படங்கள்)</h4>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(generatedPrompts.imagePrompt)}
-                    className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold cursor-pointer shrink-0"
                   >
                     📋 Copy Prompt
                   </button>
                 </div>
-                <p className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 leading-relaxed">
+                <p className="p-3.5 rounded-xl bg-white shadow-sm border border-slate-200 text-slate-700 leading-relaxed">
                   {generatedPrompts.imagePrompt}
                 </p>
-                <div className="pt-2 border-t border-slate-800/80 space-y-2">
-                  <span className="text-[11px] font-bold text-slate-400 block">
+                <div className="pt-2 border-t border-slate-200 space-y-2">
+                  <span className="text-[11px] font-bold text-slate-500 block">
                     🚀 Copy செய்த பின் நேரடியாகப் படம் உருவாக்கத் திறக்கவும்:
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -583,7 +583,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                       href="https://gemini.google.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-sky-950 text-sky-300 border border-sky-500/40 font-bold transition"
+                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition"
                     >
                       ✨ Google Gemini ↗
                     </a>
@@ -591,7 +591,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                       href="https://ideogram.ai/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-sky-950 text-sky-300 border border-sky-500/40 font-bold transition"
+                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition"
                     >
                       🖼️ Ideogram AI ↗
                     </a>
@@ -599,7 +599,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                       href="https://www.canva.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-sky-950 text-sky-300 border border-sky-500/40 font-bold transition"
+                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition"
                     >
                       🎨 Canva AI ↗
                     </a>
@@ -608,22 +608,22 @@ export default function MediaPromoStudio({ setCurrentModule }) {
               </div>
 
               {/* 2. AI Video Reels Prompt பெட்டி + நேரடி இணைப்புகள் */}
-              <div className="bg-slate-950 p-5 rounded-2xl border border-pink-500/30 space-y-4">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex justify-between items-center gap-2">
-                  <h4 className="text-sm font-black text-pink-400">🎬 AI Video Reels Prompt (வீடியோ விளம்பரம்)</h4>
+                  <h4 className="text-sm font-black text-emerald-800">🎬 AI Video Reels Prompt (வீடியோ விளம்பரம்)</h4>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(generatedPrompts.videoPrompt)}
-                    className="px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-500 text-white font-bold cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold cursor-pointer shrink-0"
                   >
                     📋 Copy Prompt
                   </button>
                 </div>
-                <p className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 leading-relaxed">
+                <p className="p-3.5 rounded-xl bg-white shadow-sm border border-slate-200 text-slate-700 leading-relaxed">
                   {generatedPrompts.videoPrompt}
                 </p>
-                <div className="pt-2 border-t border-slate-800/80 space-y-2">
-                  <span className="text-[11px] font-bold text-slate-400 block">
+                <div className="pt-2 border-t border-slate-200 space-y-2">
+                  <span className="text-[11px] font-bold text-slate-500 block">
                     🎥 Copy செய்த பின் நேரடியாக Reels வீடியோ உருவாக்கத் திறக்கவும்:
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -631,7 +631,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                       href="https://klingai.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-pink-950 text-pink-300 border border-pink-500/40 font-bold transition"
+                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition"
                     >
                       🎬 Kling AI ↗
                     </a>
@@ -639,7 +639,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                       href="https://runwayml.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-pink-950 text-pink-300 border border-pink-500/40 font-bold transition"
+                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition"
                     >
                       🎥 Runway ML ↗
                     </a>
@@ -647,7 +647,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                       href="https://hailuoai.video/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-pink-950 text-pink-300 border border-pink-500/40 font-bold transition"
+                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition"
                     >
                       ⚡ Hailuo AI ↗
                     </a>
@@ -660,79 +660,79 @@ export default function MediaPromoStudio({ setCurrentModule }) {
           {activeTab === 'visitingcard' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* இடது பக்கம்: விவரங்கள் */}
-              <div className="lg:col-span-5 bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3 text-xs">
-                <h3 className="text-sm font-black text-amber-400">🪪 விசிட்டிங் கார்டு விவரங்கள்:</h3>
+              <div className="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs">
+                <h3 className="text-sm font-black text-emerald-800">🪪 விசிட்டிங் கார்டு விவரங்கள்:</h3>
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">உங்கள் பெயர்:</label>
+                  <label className="text-slate-600 font-bold block mb-1">உங்கள் பெயர்:</label>
                   <input
                     type="text"
                     value={cardData.personName}
                     onChange={(e) => setCardData({ ...cardData, personName: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">பதவி / தொழில் பிரிவு:</label>
+                  <label className="text-slate-600 font-bold block mb-1">பதவி / தொழில் பிரிவு:</label>
                   <input
                     type="text"
                     value={cardData.designation}
                     onChange={(e) => setCardData({ ...cardData, designation: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">நிறுவனம் பெயர்:</label>
+                  <label className="text-slate-600 font-bold block mb-1">நிறுவனம் பெயர்:</label>
                   <input
                     type="text"
                     value={cardData.companyName}
                     onChange={(e) => setCardData({ ...cardData, companyName: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-slate-300 font-bold block mb-1">WhatsApp எண் (QR):</label>
+                    <label className="text-slate-600 font-bold block mb-1">WhatsApp எண் (QR):</label>
                     <input
                       type="text"
                       value={cardData.phone}
                       onChange={(e) => setCardData({ ...cardData, phone: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                      className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                     />
                   </div>
                   <div>
-                    <label className="text-slate-300 font-bold block mb-1">மின்னஞ்சல் (Email):</label>
+                    <label className="text-slate-600 font-bold block mb-1">மின்னஞ்சல் (Email):</label>
                     <input
                       type="text"
                       value={cardData.email}
                       onChange={(e) => setCardData({ ...cardData, email: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                      className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">முக்கிய சேவைகள்:</label>
+                  <label className="text-slate-600 font-bold block mb-1">முக்கிய சேவைகள்:</label>
                   <input
                     type="text"
                     value={cardData.services}
                     onChange={(e) => setCardData({ ...cardData, services: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
-                  <label className="text-slate-300 font-bold block mb-1">முகவரி / ஊர்:</label>
+                  <label className="text-slate-600 font-bold block mb-1">முகவரி / ஊர்:</label>
                   <input
                     type="text"
                     value={cardData.address}
                     onChange={(e) => setCardData({ ...cardData, address: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
                   />
                 </div>
               </div>
 
               {/* வலது பக்கம்: Live Digital Card + QR Preview */}
-              <div className="lg:col-span-7 bg-slate-950 p-5 rounded-2xl border border-amber-500/30 flex flex-col items-center space-y-4">
+              <div className="lg:col-span-7 bg-slate-50 p-5 rounded-2xl border border-emerald-200 flex flex-col items-center space-y-4">
                 <div className="w-full flex justify-between items-center text-xs">
-                  <span className="font-bold text-amber-400">✨ நேரடி Digital Visiting Card + WhatsApp QR</span>
+                  <span className="font-bold text-emerald-800">✨ நேரடி Digital Visiting Card + WhatsApp QR</span>
                   <button
                     type="button"
                     onClick={handleDownloadCard}
@@ -742,7 +742,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                   </button>
                 </div>
 
-                <div className="w-full rounded-xl overflow-hidden border border-slate-700 shadow-2xl">
+                <div className="w-full rounded-xl overflow-hidden border border-slate-200 shadow-2xl">
                   <canvas ref={cardCanvasRef} className="w-full h-auto object-contain" />
                 </div>
               </div>
@@ -751,8 +751,8 @@ export default function MediaPromoStudio({ setCurrentModule }) {
         </div>
 
         {/* 4. நம்ம பூமி 360° விளம்பரப் பிரிவுடன் இணைப்பு */}
-        <div className="mt-8 pt-5 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="text-xs text-slate-300">
+        <div className="mt-8 pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-xs text-slate-600">
             🚀 உங்கள் விளம்பரத்தை **நம்ம பூமி 360°** தளத்தில் 38 மாவட்ட மக்களிடமும் கொண்டு சேர்க்க வேண்டுமா?
           </div>
           <button
@@ -763,7 +763,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                 '_blank'
               )
             }
-            className="px-5 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg cursor-pointer shrink-0"
+            className="px-5 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-slate-900 font-bold text-xs shadow-lg cursor-pointer shrink-0"
           >
             நம்ம பூமி 360°-ல் விளம்பரம் வெளியிட ↗
           </button>

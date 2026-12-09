@@ -267,8 +267,8 @@ export default function LegalAuditPromo() {
   return (
     <section className="py-6 px-2 sm:px-4 max-w-6xl mx-auto text-left space-y-6" id="legal-audit-service">
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-emerald-50/40 to-emerald-50/60 border border-slate-200 p-5 sm:p-10 shadow-2xl">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-50 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-50 rounded-full blur-3xl pointer-events-none" />
 
         {/* 4-பிரிவு 360° சட்ட நேவிகேஷன் டேப்கள் */}
         <div className="relative z-10 flex flex-wrap gap-2 pb-6 mb-6 border-b border-slate-200">
@@ -323,7 +323,7 @@ export default function LegalAuditPromo() {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* இடதுபுறம்: சேவையின் விவரங்கள் */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-slate-200 text-emerald-700 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-slate-200 text-emerald-700 text-xs font-bold uppercase tracking-wider">
                 {uiLabels.badge}
               </div>
 
@@ -351,7 +351,7 @@ export default function LegalAuditPromo() {
                 <button
                   type="button"
                   onClick={() => setShowSample(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-500/40 text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer"
                 >
                   {uiLabels.viewSampleBtn}
                 </button>
@@ -380,7 +380,7 @@ export default function LegalAuditPromo() {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder={uiLabels.namePlaceholder}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 focus:outline-none focus:border-emerald-200"
                   />
                 </div>
 
@@ -393,7 +393,7 @@ export default function LegalAuditPromo() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder={uiLabels.phonePlaceholder}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 focus:outline-none focus:border-emerald-200"
                   />
                 </div>
 
@@ -408,7 +408,7 @@ export default function LegalAuditPromo() {
                         handleChange(e);
                         setFormData((prev) => ({ ...prev, district: e.target.value, taluk: '' }));
                       }}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:border-emerald-200 focus:outline-none"
                     >
                       <option value="">{uiLabels.districtPlaceholder}</option>
                       {tamilNaduDistricts.map((dist) => (
@@ -427,7 +427,7 @@ export default function LegalAuditPromo() {
                       disabled={!formData.district}
                       value={formData.taluk}
                       onChange={handleChange}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:border-emerald-500 focus:outline-none disabled:opacity-50"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:border-emerald-200 focus:outline-none disabled:opacity-50"
                     >
                       <option value="">{uiLabels.talukPlaceholder}</option>
                       {tamilNaduDistricts
@@ -450,7 +450,7 @@ export default function LegalAuditPromo() {
                     value={formData.village}
                     onChange={handleChange}
                     placeholder={uiLabels.villagePlaceholder}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-200 focus:outline-none"
                   />
                 </div>
 
@@ -464,7 +464,7 @@ export default function LegalAuditPromo() {
                       value={formData.surveyNo}
                       onChange={handleChange}
                       placeholder={uiLabels.surveyNoPlaceholder}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-200 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -475,14 +475,14 @@ export default function LegalAuditPromo() {
                       value={formData.subDivision}
                       onChange={handleChange}
                       placeholder={uiLabels.subDivPlaceholder}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-slate-900 placeholder-slate-500 text-xs focus:border-emerald-200 focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 mt-2 bg-emerald-700 hover:bg-emerald-800 text-white font-black rounded-xl text-sm transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 mt-2 bg-emerald-700 hover:bg-emerald-50 text-white font-black rounded-xl text-sm transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {submitButtonText}
                 </button>
@@ -588,7 +588,7 @@ export default function LegalAuditPromo() {
                 type="button"
                 onClick={handleGenerateLegalDraft}
                 disabled={isAiLoading}
-                className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold shadow-lg cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-50 text-white font-bold shadow-lg cursor-pointer"
               >
                 {isAiLoading ? 'AI சட்ட வாசகம் தயாராகிறது... ⚡' : '✨ AI அதிகாரப்பூர்வ சட்ட வாசகம் சேர்'}
               </button>
@@ -736,7 +736,7 @@ export default function LegalAuditPromo() {
             {GOVT_LEGAL_PORTALS.map((portal) => (
               <div
                 key={portal.url}
-                className="bg-white p-4 rounded-2xl border border-slate-200 hover:border-blue-500/40 flex flex-col justify-between space-y-3 transition"
+                className="bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-200 flex flex-col justify-between space-y-3 transition"
               >
                 <div className="space-y-1.5">
                   <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold tracking-wide mb-1.5">{portal.code}
@@ -748,7 +748,7 @@ export default function LegalAuditPromo() {
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-700 shadow-sm text-xs font-bold text-center transition"
+                  className="w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-200 shadow-sm text-xs font-bold text-center transition"
                 >
                   தளம் செல்ல ↗
                 </a>
@@ -793,7 +793,7 @@ export default function LegalAuditPromo() {
             {/* சான்றிதழ் தலைப்பு */}
             <div className="flex items-center justify-between border-b pb-4 border-slate-200">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-slate-900 font-black text-sm">
+                <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-black text-sm">
                   360
                 </div>
                 <div>

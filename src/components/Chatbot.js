@@ -38,7 +38,7 @@ export default function Chatbot() {
       {/* {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-blue-900 text-white p-4 rounded-full shadow-2xl hover:bg-blue-800 transition-all flex items-center justify-center text-xl font-bold border-2 border-white"
+          className="bg-emerald-50 text-slate-900 p-4 rounded-full shadow-2xl hover:bg-emerald-50 transition-all flex items-center justify-center text-xl font-bold border-2 border-white"
         >
           💬 AI
         </button>
@@ -46,11 +46,11 @@ export default function Chatbot() {
 
       {isOpen && (
         <div className="w-80 bg-white border-2 border-blue-900 rounded-lg shadow-2xl overflow-hidden">
-          <div className="bg-blue-900 text-white p-3 font-bold flex justify-between items-center">
+          <div className="bg-emerald-50 text-slate-900 p-3 font-bold flex justify-between items-center">
             <span>AI உதவியாளர் - நம்ம பூமி 360</span>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-white hover:text-gray-300 font-bold text-lg px-2"
+              className="text-slate-900 hover:text-gray-300 font-bold text-lg px-2"
             >
               ✕
             </button>
@@ -83,7 +83,7 @@ export default function Chatbot() {
             <button
               onClick={sendMessage}
               disabled={loading}
-              className="bg-blue-900 text-white px-4 text-sm hover:bg-blue-800 disabled:bg-blue-400"
+              className="bg-emerald-50 text-slate-900 px-4 text-sm hover:bg-emerald-50 disabled:bg-blue-400"
             >
               {loading ? '...' : 'அனுப்பு'}
             </button>

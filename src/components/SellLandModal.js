@@ -85,36 +85,36 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <div className="bg-white shadow-sm border border-slate-200 w-full max-w-lg rounded-2xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
         
         {/* மூடும் பொத்தான் */}
         <button 
           onClick={onClose}
           title={uiLabels.closeBtnTitle}
-          className="absolute top-4 right-4 text-slate-100 hover:text-white text-lg w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center cursor-pointer transition-colors"
+          className="absolute top-4 right-4 text-slate-700 hover:text-slate-900 text-lg w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
         >
           ✕
         </button>
 
         <div className="mb-5">
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
             {uiLabels.badge}
           </span>
-          <h3 className="text-xl font-bold text-white mt-1.5">{uiLabels.title}</h3>
-          <p className="text-xs text-slate-300 mt-0.5">{uiLabels.subtitle}</p>
+          <h3 className="text-xl font-bold text-slate-900 mt-1.5">{uiLabels.title}</h3>
+          <p className="text-xs text-slate-600 mt-0.5">{uiLabels.subtitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {/* பரிவர்த்தனை நோக்கம் & சொத்து வகை */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-300 font-medium block mb-1">
+              <label className="text-xs text-slate-600 font-medium block mb-1">
                 {fields.purpose?.label}
               </label>
               <select
                 value={formData.purpose}
                 onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
               >
                 {listingPurposes.map((p) => (
                   <option key={p.id} value={p.label}>{p.label}</option>
@@ -123,13 +123,13 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
             </div>
 
             <div>
-              <label className="text-xs text-slate-300 font-medium block mb-1">
+              <label className="text-xs text-slate-600 font-medium block mb-1">
                 {fields.category?.label}
               </label>
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
               >
                 {propertyCategories.map((c) => (
                   <option key={c.id} value={c.label}>{c.label}</option>
@@ -141,7 +141,7 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
           {/* பெயர் & வாட்ஸ்அப் எண் */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-300 font-medium block mb-1">
+              <label className="text-xs text-slate-600 font-medium block mb-1">
                 {fields.name?.label}
               </label>
               <input
@@ -150,11 +150,11 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
                 placeholder={fields.name?.placeholder}
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-300 font-medium block mb-1">
+              <label className="text-xs text-slate-600 font-medium block mb-1">
                 {fields.phone?.label}
               </label>
               <input
@@ -163,7 +163,7 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
                 placeholder={fields.phone?.placeholder}
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
               />
             </div>
           </div>
@@ -171,7 +171,7 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
           {/* மாவட்டம் & இடம் */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-300 font-medium block mb-1">
+              <label className="text-xs text-slate-600 font-medium block mb-1">
                 {fields.district?.label}
               </label>
               <input
@@ -180,11 +180,11 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
                 placeholder={fields.district?.placeholder}
                 value={formData.district}
                 onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-300 font-medium block mb-1">
+              <label className="text-xs text-slate-600 font-medium block mb-1">
                 {fields.location?.label}
               </label>
               <input
@@ -193,7 +193,7 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
                 placeholder={fields.location?.placeholder}
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
               />
             </div>
           </div>
@@ -201,7 +201,7 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
           {/* அளவு & கேட்கும் தொகை */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-slate-300 font-medium block mb-1">
+              <label className="text-xs text-slate-600 font-medium block mb-1">
                 {fields.area?.label}
               </label>
               <input
@@ -210,11 +210,11 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
                 placeholder={fields.area?.placeholder}
                 value={formData.area}
                 onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
               />
             </div>
             <div>
-              <label className="text-xs text-slate-300 font-medium block mb-1">
+              <label className="text-xs text-slate-600 font-medium block mb-1">
                 {fields.price?.label}
               </label>
               <input
@@ -223,21 +223,21 @@ ${whatsAppTemplate.mediaLabel || '📸 மீடியா விவரம்:'} 
                 placeholder={fields.price?.placeholder}
                 value={formData.price}
                 onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
               />
             </div>
           </div>
 
           {/* போட்டோ & வீடியோ நிலை */}
           <div>
-            <label className="text-xs text-slate-300 font-medium block mb-1">
+            <label className="text-xs text-slate-600 font-medium block mb-1">
               {fields.mediaNote?.label}
             </label>
             <input
               type="text"
               value={formData.mediaNote}
               onChange={(e) => setFormData({ ...formData, mediaNote: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-900 text-sm focus:outline-none focus:border-emerald-200"
             />
           </div>
 

@@ -490,35 +490,35 @@ export default function TamilHeritageModule({ setCurrentModule }) {
   return (
     <div className="w-full space-y-8 text-left">
       {/* 1. முதன்மை பேனர் */}
-      <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-red-950/60 via-slate-900/95 to-slate-950 p-5 md:p-8 shadow-2xl backdrop-blur-md">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+      <div className="rounded-2xl border border-emerald-200 bg-gradient-to-b from-red-950/60 via-emerald-50/40 to-white p-5 md:p-8 shadow-2xl backdrop-blur-md">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
           <div>
-            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300 bg-amber-950/80 border border-amber-500/40 rounded-full">
+            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-full">
               யாதும் ஊரே யாவரும் கேளிர் • தமிழர் வாழ்வியல் களஞ்சியம் 360°
             </span>
-            <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight mt-2 flex items-center gap-2">
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight mt-2 flex items-center gap-2">
               <span>🏛️</span> தமிழர் மரபு, உணவுப் பண்பாடு, திருவிழாக்கள் & சித்த மருத்துவம்
             </h2>
-            <p className="text-slate-300 text-xs md:text-sm mt-1 max-w-2xl">
+            <p className="text-slate-600 text-xs md:text-sm mt-1 max-w-2xl">
               38 மாவட்ட வரலாறு, பாரம்பரிய உணவுப் பழக்கம், திருவிழாக் கொண்டாட்டங்கள், தமிழர் வாழ்க்கை முறை, சித்த மருத்துவம் & திருக்குறள் ஞானம்.
             </p>
           </div>
-          <div className="flex items-center gap-3 bg-slate-950/90 px-4 py-3 rounded-xl border border-amber-500/30">
+          <div className="flex items-center gap-3 bg-slate-50 px-4 py-3 rounded-xl border border-emerald-200">
             <span className="text-3xl">🪔</span>
             <div className="text-xs">
-              <span className="text-amber-400 font-bold block">செம்மொழித் தமிழ் மரபு</span>
-              <span className="text-slate-100 text-[11px]">3,000+ ஆண்டுகள் தொன்மையான வாழ்வியல்</span>
+              <span className="text-emerald-800 font-bold block">செம்மொழித் தமிழ் மரபு</span>
+              <span className="text-slate-700 text-[11px]">3,000+ ஆண்டுகள் தொன்மையான வாழ்வியல்</span>
             </div>
           </div>
         </div>
 
         {/* 2. நேவிகேஷன் டேப்கள் */}
-        <div className="flex flex-wrap gap-2 mt-6 border-b border-slate-800 pb-4">
+        <div className="flex flex-wrap gap-2 mt-6 border-b border-slate-200 pb-4">
           <button
             type="button"
             onClick={() => setActiveTab('ai_heritage')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'ai_heritage' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'ai_heritage' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🤖 1. 38-மாவட்ட வரலாறு & மரபு
@@ -527,7 +527,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
             type="button"
             onClick={() => setActiveTab('lifestyle_food')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'lifestyle_food' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'lifestyle_food' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🍛 2. உணவுப் பழக்கம் & வாழ்க்கை முறை
@@ -536,7 +536,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
             type="button"
             onClick={() => setActiveTab('festivals')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'festivals' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'festivals' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🎉 3. திருவிழாக் கொண்டாட்டங்கள்
@@ -545,7 +545,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
             type="button"
             onClick={() => setActiveTab('siddha')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'siddha' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'siddha' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🌿 4. சித்த மருத்துவம் & பாட்டி வைத்தியம்
@@ -554,7 +554,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
             type="button"
             onClick={() => setActiveTab('kural_names')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'kural_names' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'kural_names' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             📜 5. திருக்குறள் & தமிழ்ப் பெயர்கள் (40+)
@@ -563,7 +563,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
             type="button"
             onClick={() => setActiveTab('archaeology_arts')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'archaeology_arts' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'archaeology_arts' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🏺 6. கீழடி, கலைகள் & GI Tags
@@ -575,13 +575,13 @@ export default function TamilHeritageModule({ setCurrentModule }) {
           {/* TAB 1: 38 மாவட்ட வரலாறு & மரபு AI Explorer */}
           {activeTab === 'ai_heritage' && (
             <div className="space-y-5">
-              <div className="bg-slate-950 p-5 rounded-2xl border border-amber-500/30 space-y-4">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-black text-amber-400">
+                    <h3 className="text-base font-black text-emerald-800">
                       🤖 தமிழ்நாடு 38 மாவட்ட வரலாறு, கல்வெட்டு & மரபு ஆய்வாளர் (AI Explorer)
                     </h3>
-                    <p className="text-xs text-slate-300 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       உங்கள் மாவட்டத்தைத் தேர்வு செய்து, அதன் சங்ககாலப் பெருமை, கலைகள் மற்றும் புவிசார் சிறப்புகளை அறிந்து கொள்ளுங்கள்.
                     </p>
                   </div>
@@ -589,7 +589,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                     type="button"
                     onClick={() => handleExploreHeritageAi()}
                     disabled={isAiLoading}
-                    className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-lg cursor-pointer shrink-0"
+                    className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-lg cursor-pointer shrink-0"
                   >
                     {isAiLoading ? 'வரலாறு ஆய்வு செய்யப்படுகிறது... ⚡' : `✨ ${selectedDistrict} மரபு வரலாறு காண்க`}
                   </button>
@@ -597,11 +597,11 @@ export default function TamilHeritageModule({ setCurrentModule }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="text-amber-400 font-bold block mb-1">1. மாவட்டம் தேர்வு செய்க (38 மாவட்டங்கள்):</label>
+                    <label className="text-emerald-800 font-bold block mb-1">1. மாவட்டம் தேர்வு செய்க (38 மாவட்டங்கள்):</label>
                     <select
                       value={selectedDistrict}
                       onChange={(e) => setSelectedDistrict(e.target.value)}
-                      className="w-full bg-slate-900 border border-amber-500/40 rounded-xl px-3 py-2 text-white font-bold"
+                      className="w-full bg-white shadow-sm border border-emerald-200 rounded-xl px-3 py-2 text-slate-900 font-bold"
                     >
                       {TN_38_DISTRICTS.map((dist) => (
                         <option key={dist} value={dist}>{dist} மாவட்டம்</option>
@@ -610,11 +610,11 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                   </div>
 
                   <div>
-                    <label className="text-emerald-400 font-bold block mb-1">2. ஆய்வுத் தலைப்பு தேர்வு செய்க:</label>
+                    <label className="text-emerald-700 font-bold block mb-1">2. ஆய்வுத் தலைப்பு தேர்வு செய்க:</label>
                     <select
                       value={selectedTopic}
                       onChange={(e) => setSelectedTopic(e.target.value)}
-                      className="w-full bg-slate-900 border border-emerald-500/40 rounded-xl px-3 py-2 text-white font-bold"
+                      className="w-full bg-white shadow-sm border border-emerald-200 rounded-xl px-3 py-2 text-slate-900 font-bold"
                     >
                       {HERITAGE_TOPICS.map((topic) => (
                         <option key={topic} value={topic}>{topic}</option>
@@ -634,8 +634,8 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                       }}
                       className={`px-3 py-1 rounded-lg border transition cursor-pointer font-semibold ${
                         selectedTopic === topic
-                          ? 'bg-amber-600 text-white border-amber-400'
-                          : 'bg-slate-900 hover:bg-amber-950 text-amber-300 border-slate-700'
+                          ? 'bg-emerald-700 text-white border-emerald-200'
+                          : 'bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border-slate-200'
                       }`}
                     >
                       {topic}
@@ -644,7 +644,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                 </div>
 
                 {aiResponse && (
-                  <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-slate-100 whitespace-pre-line leading-relaxed space-y-3">
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 whitespace-pre-line leading-relaxed space-y-3">
                     <div>{aiResponse}</div>
                     <button
                       type="button"
@@ -663,61 +663,61 @@ export default function TamilHeritageModule({ setCurrentModule }) {
           {activeTab === 'lifestyle_food' && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-sm font-black text-amber-400 uppercase tracking-wider mb-3">
+                <h3 className="text-sm font-black text-emerald-800 uppercase tracking-wider mb-3">
                   🍛 தமிழர் பாரம்பரிய உணவுப் பழக்கவழக்கம் & விருந்தோம்பல்
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {FOOD_HABITS.map((food, idx) => (
-                    <div key={idx} className="bg-slate-950 p-4 rounded-2xl border border-amber-500/30 space-y-1.5">
-                      <h4 className="text-sm font-black text-white">🍲 {food.title}</h4>
-                      <p className="text-xs text-slate-200 leading-relaxed">{food.detail}</p>
+                    <div key={idx} className="bg-slate-50 p-4 rounded-2xl border border-emerald-200 space-y-1.5">
+                      <h4 className="text-sm font-black text-slate-900">🍲 {food.title}</h4>
+                      <p className="text-xs text-slate-700 leading-relaxed">{food.detail}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div>
-                <h3 className="text-sm font-black text-emerald-400 uppercase tracking-wider mb-3">
+                <h3 className="text-sm font-black text-emerald-700 uppercase tracking-wider mb-3">
                   🏡 தமிழர் பாரம்பரிய வாழ்க்கை முறை & சமூக விழுமியங்கள்
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {TRADITIONAL_LIFESTYLE.map((life, idx) => (
-                    <div key={idx} className="bg-slate-950 p-4 rounded-2xl border border-emerald-500/30 space-y-1.5">
-                      <h4 className="text-sm font-black text-emerald-300">🌿 {life.title}</h4>
-                      <p className="text-xs text-slate-200 leading-relaxed">{life.detail}</p>
+                    <div key={idx} className="bg-slate-50 p-4 rounded-2xl border border-emerald-200 space-y-1.5">
+                      <h4 className="text-sm font-black text-emerald-700">🌿 {life.title}</h4>
+                      <p className="text-xs text-slate-700 leading-relaxed">{life.detail}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
-                <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                <h4 className="text-xs font-bold text-emerald-800 uppercase tracking-wider">
                   👅 அறுசுவை உணவு & உடல் நலத் தொடர்பு
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
-                  <div className="bg-slate-900 p-3 rounded-xl border border-slate-800">
-                    <span className="font-bold text-amber-300 block">1. இனிப்பு</span>
-                    <span className="text-[11px] text-slate-300">தசை வளர்ச்சி & ஆற்றல் (பனை வெல்லம், பழங்கள்)</span>
+                  <div className="bg-white shadow-sm p-3 rounded-xl border border-slate-200">
+                    <span className="font-bold text-emerald-800 block">1. இனிப்பு</span>
+                    <span className="text-[11px] text-slate-600">தசை வளர்ச்சி & ஆற்றல் (பனை வெல்லம், பழங்கள்)</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded-xl border border-slate-800">
-                    <span className="font-bold text-emerald-300 block">2. புளிப்பு</span>
-                    <span className="text-[11px] text-slate-300">உணவு செரிமானம் & பசித் தூண்டல் (எலுமிச்சை, புளி)</span>
+                  <div className="bg-white shadow-sm p-3 rounded-xl border border-slate-200">
+                    <span className="font-bold text-emerald-700 block">2. புளிப்பு</span>
+                    <span className="text-[11px] text-slate-600">உணவு செரிமானம் & பசித் தூண்டல் (எலுமிச்சை, புளி)</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded-xl border border-slate-800">
-                    <span className="font-bold text-sky-300 block">3. உப்பு</span>
-                    <span className="text-[11px] text-slate-300">உடல் நீர் சமநிலை & உமிழ்நீர் சுரப்பு (கல் உப்பு)</span>
+                  <div className="bg-white shadow-sm p-3 rounded-xl border border-slate-200">
+                    <span className="font-bold text-emerald-700 block">3. உப்பு</span>
+                    <span className="text-[11px] text-slate-600">உடல் நீர் சமநிலை & உமிழ்நீர் சுரப்பு (கல் உப்பு)</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                  <div className="bg-white shadow-sm p-3 rounded-xl border border-slate-200">
                     <span className="font-bold text-red-300 block">4. கார்ப்பு</span>
-                    <span className="text-[11px] text-slate-300">சளி நீக்கம் & இரத்த ஓட்டம் (மிளகு, இஞ்சி, பூண்டு)</span>
+                    <span className="text-[11px] text-slate-600">சளி நீக்கம் & இரத்த ஓட்டம் (மிளகு, இஞ்சி, பூண்டு)</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                  <div className="bg-white shadow-sm p-3 rounded-xl border border-slate-200">
                     <span className="font-bold text-lime-300 block">5. கசப்பு</span>
-                    <span className="text-[11px] text-slate-300">இரத்த சுத்திகரிப்பு & நோய் எதிர்ப்பு (வேப்பம்பூ, பாகற்காய்)</span>
+                    <span className="text-[11px] text-slate-600">இரத்த சுத்திகரிப்பு & நோய் எதிர்ப்பு (வேப்பம்பூ, பாகற்காய்)</span>
                   </div>
-                  <div className="bg-slate-900 p-3 rounded-xl border border-slate-800">
-                    <span className="font-bold text-purple-300 block">6. துவர்ப்பு</span>
-                    <span className="text-[11px] text-slate-300">இரத்தக் கசிவு தடுப்பு & குடல் பலம் (வாழைப்பூ, நெல்லிக்காய்)</span>
+                  <div className="bg-white shadow-sm p-3 rounded-xl border border-slate-200">
+                    <span className="font-bold text-emerald-800 block">6. துவர்ப்பு</span>
+                    <span className="text-[11px] text-slate-600">இரத்தக் கசிவு தடுப்பு & குடல் பலம் (வாழைப்பூ, நெல்லிக்காய்)</span>
                   </div>
                 </div>
               </div>
@@ -727,27 +727,27 @@ export default function TamilHeritageModule({ setCurrentModule }) {
           {/* TAB 3: தமிழர் திருவிழாக் கொண்டாட்டங்கள் */}
           {activeTab === 'festivals' && (
             <div className="space-y-4">
-              <div className="bg-slate-950 p-4 rounded-xl border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="bg-slate-50 p-4 rounded-xl border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-black text-amber-400">🎉 தமிழர் திருவிழாக் கொண்டாட்டங்கள் & பண்பாட்டுப் பெருவிழாக்கள்</h3>
-                  <p className="text-xs text-slate-300">இயற்கை, உழவு, உறவு மற்றும் ஆன்மீகத்தைக் கொண்டாடும் தமிழ் மண்ணின் பெருவிழாக்கள்.</p>
+                  <h3 className="text-sm font-black text-emerald-800">🎉 தமிழர் திருவிழாக் கொண்டாட்டங்கள் & பண்பாட்டுப் பெருவிழாக்கள்</h3>
+                  <p className="text-xs text-slate-600">இயற்கை, உழவு, உறவு மற்றும் ஆன்மீகத்தைக் கொண்டாடும் தமிழ் மண்ணின் பெருவிழாக்கள்.</p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-amber-950 text-amber-300 text-[11px] font-bold border border-amber-500/30 shrink-0">
+                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold border border-emerald-200 shrink-0">
                   12 தமிழ் மாதங்கள் • 6 பருவங்கள்
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {TAMIL_FESTIVALS.map((fest, idx) => (
-                  <div key={idx} className="bg-slate-950 p-5 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition space-y-2.5">
+                  <div key={idx} className="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-emerald-200 transition space-y-2.5">
                     <div className="flex justify-between items-start gap-2">
-                      <h4 className="text-sm font-black text-white">🎊 {fest.name}</h4>
-                      <span className="px-2.5 py-0.5 text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-500/30 rounded shrink-0">
+                      <h4 className="text-sm font-black text-slate-900">🎊 {fest.name}</h4>
+                      <span className="px-2.5 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 rounded shrink-0">
                         {fest.month}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-200 leading-relaxed">{fest.significance}</p>
-                    <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-emerald-300">
+                    <p className="text-xs text-slate-700 leading-relaxed">{fest.significance}</p>
+                    <div className="p-2.5 rounded-lg bg-white shadow-sm border border-slate-200 text-[11px] text-emerald-700">
                       🪔 <strong>கொண்டாட்ட முறை:</strong> {fest.rituals}
                     </div>
                   </div>
@@ -760,20 +760,20 @@ export default function TamilHeritageModule({ setCurrentModule }) {
           {activeTab === 'siddha' && (
             <div className="space-y-6">
               {/* 4A. Interactive உடல் வாகு கணிப்பான் */}
-              <div className="bg-slate-950 p-5 rounded-2xl border border-amber-500/40 space-y-4">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-black text-amber-400">
+                    <h3 className="text-base font-black text-emerald-800">
                       🧬 உங்கள் சித்த உடல் வாகு (வாதம் / பித்தம் / கபம்) & உணவுப் பரிந்துரை
                     </h3>
-                    <p className="text-xs text-slate-300">உங்கள் உடல் தன்மையைத் தேர்ந்தெடுத்து, உங்களுக்கு ஏற்ற உணவு முறையைப் பாருங்கள்:</p>
+                    <p className="text-xs text-slate-600">உங்கள் உடல் தன்மையைத் தேர்ந்தெடுத்து, உங்களுக்கு ஏற்ற உணவு முறையைப் பாருங்கள்:</p>
                   </div>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => setPrakritiType('vata')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                        prakritiType === 'vata' ? 'bg-sky-600 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'
+                        prakritiType === 'vata' ? 'bg-emerald-700 text-white' : 'bg-white shadow-sm text-slate-600 border border-slate-200'
                       }`}
                     >
                       💨 வாத உடல்
@@ -782,7 +782,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                       type="button"
                       onClick={() => setPrakritiType('pitta')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                        prakritiType === 'pitta' ? 'bg-red-600 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'
+                        prakritiType === 'pitta' ? 'bg-red-600 text-white' : 'bg-white shadow-sm text-slate-600 border border-slate-200'
                       }`}
                     >
                       🔥 பித்த உடல்
@@ -791,7 +791,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                       type="button"
                       onClick={() => setPrakritiType('kapha')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
-                        prakritiType === 'kapha' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'
+                        prakritiType === 'kapha' ? 'bg-emerald-600 text-white' : 'bg-white shadow-sm text-slate-600 border border-slate-200'
                       }`}
                     >
                       💧 கப உடல்
@@ -800,22 +800,22 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                 </div>
 
                 {prakritiType === 'vata' && (
-                  <div className="p-4 rounded-xl bg-sky-950/30 border border-sky-500/30 text-xs text-slate-100 space-y-1.5">
-                    <div className="font-bold text-sky-300">💨 வாத உடல் வாகு (காற்றுத் தன்மை — மெலிந்த உடல், சுறுசுறுப்பான மனம்):</div>
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 space-y-1.5">
+                    <div className="font-bold text-emerald-700">💨 வாத உடல் வாகு (காற்றுத் தன்மை — மெலிந்த உடல், சுறுசுறுப்பான மனம்):</div>
                     <p>• <strong>சேர்க்க வேண்டியவை:</strong> வெதுவெதுப்பான உணவுகள், நெய், நல்லெண்ணெய், பூண்டு, இஞ்சி, உளுந்து, முடக்கத்தான் கீரை & சூடான பால்.</p>
                     <p>• <strong>குறைக்க வேண்டியவை:</strong> குளிர்ந்த நீர், உலர்ந்த நொறுக்குத் தீனிகள் மற்றும் இரவு கண் விழித்தல்.</p>
                   </div>
                 )}
                 {prakritiType === 'pitta' && (
-                  <div className="p-4 rounded-xl bg-red-950/30 border border-red-500/30 text-xs text-slate-100 space-y-1.5">
+                  <div className="p-4 rounded-xl bg-red-950/30 border border-red-500/30 text-xs text-slate-700 space-y-1.5">
                     <div className="font-bold text-red-300">🔥 பித்த உடல் வாகு (நெருப்புத் தன்மை — அதிக பசி, உடல் வெப்பம், கூர்மையான அறிவு):</div>
                     <p>• <strong>சேர்க்க வேண்டியவை:</strong> இளநீர், நீர்மோர், நன்னாரி, நெல்லிக்காய், கீழாநெல்லி, வெள்ளரி, வெந்தயம் & பசு நெய்.</p>
                     <p>• <strong>குறைக்க வேண்டியவை:</strong> அதிக காரம், புளிப்பு, எண்ணெயில் பொரித்த உணவுகள் மற்றும் கடும் வெயில் அலைச்சல்.</p>
                   </div>
                 )}
                 {prakritiType === 'kapha' && (
-                  <div className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-xs text-slate-100 space-y-1.5">
-                    <div className="font-bold text-emerald-300">💧 கப உடல் வாகு (நீர் & நிலத் தன்மை — திடமான உடல், அமைதியான குணம்):</div>
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 space-y-1.5">
+                    <div className="font-bold text-emerald-700">💧 கப உடல் வாகு (நீர் & நிலத் தன்மை — திடமான உடல், அமைதியான குணம்):</div>
                     <p>• <strong>சேர்க்க வேண்டியவை:</strong> மிளகு, சுக்கு, திப்பிலி, துளசி, கற்பூரவள்ளி, தூதுவளை, கொள்ளு, சிறுதானியங்கள் & தேன்.</p>
                     <p>• <strong>குறைக்க வேண்டியவை:</strong> அதிக இனிப்பு, தயிர், பகல் தூக்கம் மற்றும் குளிர்சாதனப் பெட்டி உணவுகள்.</p>
                   </div>
@@ -823,13 +823,13 @@ export default function TamilHeritageModule({ setCurrentModule }) {
               </div>
 
               {/* 4B. 10 தலைப்புகள் + Custom Symptom Search பாட்டி வைத்திய வழிகாட்டி */}
-              <div className="bg-slate-950 p-5 rounded-2xl border border-emerald-500/40 space-y-4">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-black text-emerald-400">
+                    <h3 className="text-base font-black text-emerald-700">
                       🌿 சமையலறை மூலிகை & பாட்டி வைத்திய வழிகாட்டி (10 பிரிவுகள் + நேரடித் தேடல்)
                     </h3>
-                    <p className="text-xs text-slate-300 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       கீழே உள்ள 10 தலைப்புகளில் ஒன்றைத் தேர்வு செய்யலாம் அல்லது உங்கள் தேவையை டைப் செய்து உடனடி மூலிகைக் குறிப்பு பெறலாம்.
                     </p>
                   </div>
@@ -842,7 +842,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                     placeholder="உங்கள் தேவையை எழுதுங்கள் (எ.கா: தொண்டை வலி, பொடுகு, உடல் எடை, சர்க்கரை)..."
                     value={customRemedyQuery}
                     onChange={(e) => setCustomRemedyQuery(e.target.value)}
-                    className="flex-1 bg-slate-900 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
+                    className="flex-1 bg-white shadow-sm border border-emerald-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -863,8 +863,8 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                       onClick={() => handleExploreSiddhaAi(t)}
                       className={`px-3 py-1.5 rounded-lg border transition cursor-pointer font-semibold ${
                         selectedSiddhaTopic === t
-                          ? 'bg-emerald-600 text-white border-emerald-400'
-                          : 'bg-slate-900 hover:bg-emerald-950 text-emerald-300 border-slate-700'
+                          ? 'bg-emerald-600 text-white border-emerald-200'
+                          : 'bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border-slate-200'
                       }`}
                     >
                       {t}
@@ -873,7 +873,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                 </div>
 
                 {siddhaAiResponse && (
-                  <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs text-slate-100 whitespace-pre-line leading-relaxed space-y-3">
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 whitespace-pre-line leading-relaxed space-y-3">
                     <div>{siddhaAiResponse}</div>
                     <button
                       type="button"
@@ -889,7 +889,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
               {/* 4C. 12 முக்கிய சித்த மருத்துவ மூலிகைகள் & தேடல் */}
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                  <h4 className="text-xs font-bold text-emerald-800 uppercase tracking-wider">
                     🌱 12 முக்கிய தமிழ் மூலிகைகள் & மருத்துவப் பயன்கள் ({filteredHerbs.length})
                   </h4>
                   <input
@@ -897,26 +897,26 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                     placeholder="🔍 மூலிகை அல்லது பயன் தேடுக (எ.கா: சளி, சர்க்கரை, கண்)..."
                     value={herbSearch}
                     onChange={(e) => setHerbSearch(e.target.value)}
-                    className="bg-slate-900 border border-emerald-500/40 rounded-lg px-3 py-1.5 text-xs text-white w-full sm:w-72 focus:outline-none"
+                    className="bg-white shadow-sm border border-emerald-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 w-full sm:w-72 focus:outline-none"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
                   {filteredHerbs.map((herb, idx) => (
-                    <div key={idx} className="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-emerald-500/40 transition space-y-1.5">
+                    <div key={idx} className="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-emerald-200 transition space-y-1.5">
                       <div className="flex justify-between items-start gap-2">
-                        <span className="font-black text-white text-sm">🌿 {herb.name}</span>
-                        <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/30 rounded shrink-0">
+                        <span className="font-black text-slate-900 text-sm">🌿 {herb.name}</span>
+                        <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded shrink-0">
                           {herb.category}
                         </span>
                       </div>
-                      <p className="text-slate-300 leading-relaxed text-[11px]">{herb.benefit}</p>
+                      <p className="text-slate-600 leading-relaxed text-[11px]">{herb.benefit}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-950 border border-amber-500/30 text-[11px] text-slate-300">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-emerald-200 text-[11px] text-slate-600">
                 ⚕️ <strong>பொது நலக் குறிப்பு:</strong> இங்கு கொடுக்கப்பட்டுள்ளவை தமிழர் பாரம்பரிய சித்த மருத்துவம் மற்றும் உணவு வாழ்வியல் தகவல்கள் மட்டுமே; நாள்பட்ட உடல்நலக் குறைபாடுகளுக்குப் பதிவுபெற்ற சித்த மருத்துவர் அல்லது தகுதிவாய்ந்த மருத்துவரின் ஆலோசனையைப் பெறுவது அவசியம்.
               </div>
             </div>
@@ -925,9 +925,9 @@ export default function TamilHeritageModule({ setCurrentModule }) {
           {/* TAB 5: திருக்குறள் & 38+ தூய தமிழ்ப் பெயர் களஞ்சியம் + AI Name Generator */}
           {activeTab === 'kural_names' && (
             <div className="space-y-6">
-              <div className="bg-slate-950 p-6 rounded-2xl border border-amber-500/40 space-y-4">
+              <div className="bg-slate-50 p-6 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-3 py-1 text-xs font-bold bg-amber-950 text-amber-300 border border-amber-500/30 rounded-full">
+                  <span className="px-3 py-1 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full">
                     📜 {currentKural.number} • அதிகாரம்: {currentKural.adhigaram}
                   </span>
                   <div className="flex gap-2">
@@ -941,32 +941,32 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                     <button
                       type="button"
                       onClick={() => setKuralIndex((prev) => prev + 1)}
-                      className="px-4 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer"
+                      className="px-4 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer"
                     >
                       அடுத்த குறள் ➔
                     </button>
                   </div>
                 </div>
 
-                <pre className="text-base md:text-lg font-black text-amber-300 font-sans whitespace-pre-line leading-relaxed bg-slate-900 p-4 rounded-xl border border-slate-800">
+                <pre className="text-base md:text-lg font-black text-emerald-800 font-sans whitespace-pre-line leading-relaxed bg-white shadow-sm p-4 rounded-xl border border-slate-200">
                   {currentKural.kural}
                 </pre>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                    <span className="text-emerald-400 font-bold block mb-1">💡 தெளிவுரை:</span>
-                    <p className="text-slate-100 leading-relaxed">{currentKural.meaning}</p>
+                  <div className="bg-white shadow-sm p-3.5 rounded-xl border border-slate-200">
+                    <span className="text-emerald-700 font-bold block mb-1">💡 தெளிவுரை:</span>
+                    <p className="text-slate-700 leading-relaxed">{currentKural.meaning}</p>
                   </div>
-                  <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                    <span className="text-sky-400 font-bold block mb-1">🚀 இன்றைய வாழ்க்கை & தொழில் பாடம்:</span>
-                    <p className="text-slate-100 leading-relaxed">{currentKural.lifeTip}</p>
+                  <div className="bg-white shadow-sm p-3.5 rounded-xl border border-slate-200">
+                    <span className="text-emerald-700 font-bold block mb-1">🚀 இன்றைய வாழ்க்கை & தொழில் பாடம்:</span>
+                    <p className="text-slate-700 leading-relaxed">{currentKural.lifeTip}</p>
                   </div>
                 </div>
               </div>
 
               {/* AI குழந்தைப் பெயர் உருவாக்கி */}
-              <div className="bg-slate-950 p-5 rounded-2xl border border-emerald-500/40 space-y-3">
-                <h4 className="text-sm font-black text-emerald-400">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-3">
+                <h4 className="text-sm font-black text-emerald-700">
                   ✨ AI தூய தமிழ்ப் பெயர் உருவாக்கி (நட்சத்திரம் / முதல் எழுத்து அடிப்படையில்)
                 </h4>
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -975,7 +975,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                     placeholder="எ.கா: 'க' வரிசை ஆண் குழந்தை பெயர் / அஸ்வினி நட்சத்திரம் / இயற்கை சார்ந்த பெயர்..."
                     value={customNamePrompt}
                     onChange={(e) => setCustomNamePrompt(e.target.value)}
-                    className="flex-1 bg-slate-900 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
+                    className="flex-1 bg-white shadow-sm border border-emerald-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -987,7 +987,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                   </button>
                 </div>
                 {aiGeneratedNames && (
-                  <div className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-xs text-slate-100 whitespace-pre-line leading-relaxed space-y-2">
+                  <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 whitespace-pre-line leading-relaxed space-y-2">
                     <div>{aiGeneratedNames}</div>
                     <button
                       type="button"
@@ -1001,13 +1001,13 @@ export default function TamilHeritageModule({ setCurrentModule }) {
               </div>
 
               {/* 38+ தூய தமிழ்ப் பெயர் சூட்டும் களஞ்சியம் (வடிகட்டலுடன்) */}
-              <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
-                    <h4 className="text-sm font-black text-amber-400">
+                    <h4 className="text-sm font-black text-emerald-800">
                       👶 தூய தமிழ்ப் பெயர் சூட்டும் களஞ்சியம் ({filteredNames.length} பெயர்கள்)
                     </h4>
-                    <p className="text-xs text-slate-300">பாலினம், முதல் எழுத்து அல்லது பெயரின் பொருள் அடிப்படையில் தேடுங்கள்.</p>
+                    <p className="text-xs text-slate-600">பாலினம், முதல் எழுத்து அல்லது பெயரின் பொருள் அடிப்படையில் தேடுங்கள்.</p>
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs">
                     <input
@@ -1015,7 +1015,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                       placeholder="🔍 பெயர் / பொருள் தேடுக..."
                       value={nameSearch}
                       onChange={(e) => setNameSearch(e.target.value)}
-                      className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1 text-xs text-white"
+                      className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-1 text-xs text-slate-900"
                     />
                     {['அனைத்தும்', 'ஆண்', 'பெண்'].map((g) => (
                       <button
@@ -1023,7 +1023,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                         type="button"
                         onClick={() => setNameGender(g)}
                         className={`px-3 py-1 rounded-lg font-bold cursor-pointer ${
-                          nameGender === g ? 'bg-amber-600 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'
+                          nameGender === g ? 'bg-emerald-700 text-white' : 'bg-white shadow-sm text-slate-600 border border-slate-200'
                         }`}
                       >
                         {g}
@@ -1034,7 +1034,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
 
                 {/* முதல் எழுத்து Filter */}
                 <div className="flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="text-slate-400 font-bold py-1 pr-1">முதல் எழுத்து:</span>
+                  <span className="text-slate-500 font-bold py-1 pr-1">முதல் எழுத்து:</span>
                   {availableInitials.map((init) => (
                     <button
                       key={init}
@@ -1042,8 +1042,8 @@ export default function TamilHeritageModule({ setCurrentModule }) {
                       onClick={() => setSelectedInitial(init)}
                       className={`px-2.5 py-0.5 rounded font-bold cursor-pointer ${
                         selectedInitial === init
-                          ? 'bg-amber-500 text-slate-950'
-                          : 'bg-slate-900 text-amber-300 border border-slate-800'
+                          ? 'bg-emerald-700 text-white'
+                          : 'bg-white shadow-sm text-emerald-800 border border-slate-200'
                       }`}
                     >
                       {init}
@@ -1053,12 +1053,12 @@ export default function TamilHeritageModule({ setCurrentModule }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                   {filteredNames.map((item, idx) => (
-                    <div key={idx} className="bg-slate-900 p-3.5 rounded-xl border border-slate-800 hover:border-amber-500/40 transition space-y-1">
+                    <div key={idx} className="bg-white shadow-sm p-3.5 rounded-xl border border-slate-200 hover:border-emerald-200 transition space-y-1">
                       <div className="flex justify-between items-center">
-                        <span className="font-black text-white text-sm">{item.name}</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-amber-950 text-amber-300">{item.gender}</span>
+                        <span className="font-black text-slate-900 text-sm">{item.name}</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">{item.gender}</span>
                       </div>
-                      <p className="text-[11px] text-slate-300">{item.meaning}</p>
+                      <p className="text-[11px] text-slate-600">{item.meaning}</p>
                     </div>
                   ))}
                 </div>
@@ -1070,25 +1070,25 @@ export default function TamilHeritageModule({ setCurrentModule }) {
           {activeTab === 'archaeology_arts' && (
             <div className="space-y-6">
               <div>
-                <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">
+                <h4 className="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-3">
                   🏺 கீழடி, ஆதிச்சநல்லூர் & உலகப் பாரம்பரியச் சின்னங்கள்
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {ARCHAEOLOGY_SITES.map((site, idx) => (
-                    <div key={idx} className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
+                    <div key={idx} className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
                       <div className="flex justify-between items-start gap-2">
-                        <h4 className="text-sm font-black text-white">{site.name}</h4>
-                        <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-500/30 rounded shrink-0">
+                        <h4 className="text-sm font-black text-slate-900">{site.name}</h4>
+                        <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 rounded shrink-0">
                           {site.era}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-200 leading-relaxed">{site.highlight}</p>
+                      <p className="text-xs text-slate-700 leading-relaxed">{site.highlight}</p>
                       <div className="pt-1 flex justify-between items-center text-[11px]">
-                        <span className="text-emerald-400 font-semibold">🏛️ {site.status}</span>
+                        <span className="text-emerald-700 font-semibold">🏛️ {site.status}</span>
                         <button
                           type="button"
                           onClick={() => window.open(`https://www.google.com/maps/search/${encodeURIComponent(site.name)}`, '_blank')}
-                          className="text-sky-400 font-bold underline cursor-pointer"
+                          className="text-emerald-700 font-bold underline cursor-pointer"
                         >
                           மேப் காண்க ↗
                         </button>
@@ -1099,32 +1099,32 @@ export default function TamilHeritageModule({ setCurrentModule }) {
               </div>
 
               <div>
-                <h4 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3">
+                <h4 className="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-3">
                   🥁 தமிழர் வீர விளையாட்டுகள் & பாரம்பரியக் கலைகள்
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {TRADITIONAL_ARTS.map((art, idx) => (
-                    <div key={idx} className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1.5">
+                    <div key={idx} className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <span className="text-sm font-bold text-white">{art.name}</span>
-                        <span className="text-[10px] text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded">{art.origin}</span>
+                        <span className="text-sm font-bold text-slate-900">{art.name}</span>
+                        <span className="text-[10px] text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">{art.origin}</span>
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed">{art.desc}</p>
+                      <p className="text-xs text-slate-600 leading-relaxed">{art.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div>
-                <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3">
+                <h4 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-3">
                   🏅 தமிழ்நாட்டின் புவிசார் குறியீடு (GI Tag) பெற்ற பாரம்பரியப் பொக்கிஷங்கள்
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                   {GI_TAG_TREASURES.map((gi, idx) => (
-                    <div key={idx} className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-1">
-                      <span className="text-[10px] text-amber-400 font-bold block">📍 {gi.district}</span>
-                      <div className="font-bold text-white">{gi.item}</div>
-                      <p className="text-[11px] text-slate-300">{gi.specialty}</p>
+                    <div key={idx} className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+                      <span className="text-[10px] text-emerald-800 font-bold block">📍 {gi.district}</span>
+                      <div className="font-bold text-slate-900">{gi.item}</div>
+                      <p className="text-[11px] text-slate-600">{gi.specialty}</p>
                     </div>
                   ))}
                 </div>
@@ -1134,8 +1134,8 @@ export default function TamilHeritageModule({ setCurrentModule }) {
         </div>
 
         {/* 4. பாரம்பரியக் கலைஞர்கள் & சித்த மருத்துவ ஆர்வலர் இணைப்புப் படிவம் */}
-        <form onSubmit={handleArtistConnect} className="mt-8 pt-5 border-t border-slate-800">
-          <div className="text-xs font-bold text-slate-200 mb-2 flex items-center gap-2">
+        <form onSubmit={handleArtistConnect} className="mt-8 pt-5 border-t border-slate-200">
+          <div className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-2">
             <span>🤝</span> கிராமியக் கலைஞர்கள், சிலம்பப் பயிற்சியாளர்கள், பாரம்பரிய உணவு & சித்த மருத்துவ ஆர்வலர்கள் இணைப்பு:
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
@@ -1145,7 +1145,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
               placeholder="உங்கள் பெயர் *"
               value={artistForm.name}
               onChange={(e) => setArtistForm({ ...artistForm, name: e.target.value })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             />
             <input
               type="tel"
@@ -1154,19 +1154,19 @@ export default function TamilHeritageModule({ setCurrentModule }) {
               placeholder="வாட்ஸ்அப் எண் *"
               value={artistForm.phone}
               onChange={(e) => setArtistForm({ ...artistForm, phone: e.target.value.replace(/\D/g, '') })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             />
             <input
               type="text"
               placeholder="மாவட்டம் (எ.கா: தஞ்சாவூர் / காஞ்சிபுரம்)"
               value={artistForm.district}
               onChange={(e) => setArtistForm({ ...artistForm, district: e.target.value })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             />
             <select
               value={artistForm.category}
               onChange={(e) => setArtistForm({ ...artistForm, category: e.target.value })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-600 focus:outline-none focus:border-emerald-200"
             >
               <option value="சிலம்பம் / தற்காப்புக் கலை பயிற்சி">🥋 சிலம்பம் / தற்காப்புக் கலை பயிற்சி</option>
               <option value="கிராமிய நாட்டுப்புறக் கலை நிகழ்ச்சி">🥁 கிராமிய நாட்டுப்புறக் கலை நிகழ்ச்சி</option>
@@ -1178,7 +1178,7 @@ export default function TamilHeritageModule({ setCurrentModule }) {
           <div className="mt-3 flex justify-end">
             <button
               type="submit"
-              className="px-6 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-red-600 hover:from-amber-500 hover:to-red-500 text-white font-bold text-xs shadow-lg transition-all cursor-pointer"
+              className="px-6 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-red-600 hover:from-amber-500 hover:to-red-500 text-slate-900 font-bold text-xs shadow-lg transition-all cursor-pointer"
             >
               மரபுக் கலைஞர் / ஆர்வலர் இணைப்பு (WhatsApp) ↗
             </button>
@@ -1193,14 +1193,14 @@ export default function TamilHeritageModule({ setCurrentModule }) {
             if (setCurrentModule) setCurrentModule('spiritual');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 hover:border-amber-500/50 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
+          className="rounded-xl border border-slate-200 bg-white shadow-sm hover:bg-white shadow-sm hover:border-emerald-200 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
         >
           <span className="text-2xl block group-hover:scale-110 transition-transform">🛕</span>
-          <h4 className="text-sm font-bold text-white group-hover:text-amber-400 transition-colors">
+          <h4 className="text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
             38-மாவட்ட திருக்கோவில்கள் & தரிசனம்
           </h4>
-          <p className="text-xs text-slate-100">சோழர், பல்லவர், பாண்டியர் காலப் பழமையான திருக்கோயில்கள் & நட்சத்திரத் தலங்கள்.</p>
-          <span className="text-[11px] text-amber-400 font-bold block pt-1 underline">ஆன்மீக மையம் செல்ல ↗</span>
+          <p className="text-xs text-slate-700">சோழர், பல்லவர், பாண்டியர் காலப் பழமையான திருக்கோயில்கள் & நட்சத்திரத் தலங்கள்.</p>
+          <span className="text-[11px] text-emerald-800 font-bold block pt-1 underline">ஆன்மீக மையம் செல்ல ↗</span>
         </div>
 
         <div
@@ -1208,14 +1208,14 @@ export default function TamilHeritageModule({ setCurrentModule }) {
             if (setCurrentModule) setCurrentModule('tourism');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 hover:border-emerald-500/50 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
+          className="rounded-xl border border-slate-200 bg-white shadow-sm hover:bg-white shadow-sm hover:border-emerald-200 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
         >
           <span className="text-2xl block group-hover:scale-110 transition-transform">🗺️</span>
-          <h4 className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+          <h4 className="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
             பாரம்பரியச் சுற்றுலா & 38 மாவட்ட கையேடு
           </h4>
-          <p className="text-xs text-slate-100">தஞ்சாவூர், மதுரை, மாமல்லபுரம், கீழடி சுற்றுலாத் திட்டங்கள் & நெடுஞ்சாலை வழிகாட்டி.</p>
-          <span className="text-[11px] text-emerald-400 font-bold block pt-1 underline">சுற்றுலா மையம் செல்ல ↗</span>
+          <p className="text-xs text-slate-700">தஞ்சாவூர், மதுரை, மாமல்லபுரம், கீழடி சுற்றுலாத் திட்டங்கள் & நெடுஞ்சாலை வழிகாட்டி.</p>
+          <span className="text-[11px] text-emerald-700 font-bold block pt-1 underline">சுற்றுலா மையம் செல்ல ↗</span>
         </div>
 
         <div
@@ -1223,14 +1223,14 @@ export default function TamilHeritageModule({ setCurrentModule }) {
             if (setCurrentModule) setCurrentModule('jobs');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 hover:border-blue-500/50 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
+          className="rounded-xl border border-slate-200 bg-white shadow-sm hover:bg-white shadow-sm hover:border-emerald-200 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
         >
           <span className="text-2xl block group-hover:scale-110 transition-transform">💼</span>
-          <h4 className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">
+          <h4 className="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
             கைத்தறி, கைவினை & சுற்றுலா வழிகாட்டி வேலைகள்
           </h4>
-          <p className="text-xs text-slate-100">பாரம்பரியத் தொழில்கள் மற்றும் சுற்றுலாத் துறையில் உள்ள உள்ளூர் வேலைவாய்ப்புகள்.</p>
-          <span className="text-[11px] text-blue-400 font-bold block pt-1 underline">Jobs Hub செல்ல ↗</span>
+          <p className="text-xs text-slate-700">பாரம்பரியத் தொழில்கள் மற்றும் சுற்றுலாத் துறையில் உள்ள உள்ளூர் வேலைவாய்ப்புகள்.</p>
+          <span className="text-[11px] text-emerald-700 font-bold block pt-1 underline">Jobs Hub செல்ல ↗</span>
         </div>
       </div>
     </div>

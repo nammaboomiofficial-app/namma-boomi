@@ -122,14 +122,14 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
             }
           </style>
         </head>
-        <body class="bg-slate-900 font-sans antialiased text-slate-100 p-2">
+        <body class="bg-white shadow-sm font-sans antialiased text-slate-700 p-2">
           <div class="max-w-4xl mx-auto">
             <div style="min-height: 275mm; display: flex; flex-direction: column; justify-content: space-between;">
               <div>
-                <div class="text-center border-b border-amber-500/40 pb-2 mb-3">
-                  <h1 class="text-xl font-black text-amber-400">360 சர்வதேச ஜோதிட கணிப்பு அறிக்கை</h1>
-                  <p class="text-[10px] text-slate-100 mt-0.5">திருக்கணித பஞ்சாங்கம் & நாசா வானியல் கணித ஆய்வு</p>
-                  <div class="mt-1.5 text-xs text-amber-200 font-medium">
+                <div class="text-center border-b border-emerald-200 pb-2 mb-3">
+                  <h1 class="text-xl font-black text-emerald-800">360 சர்வதேச ஜோதிட கணிப்பு அறிக்கை</h1>
+                  <p class="text-[10px] text-slate-700 mt-0.5">திருக்கணித பஞ்சாங்கம் & நாசா வானியல் கணித ஆய்வு</p>
+                  <div class="mt-1.5 text-xs text-emerald-800 font-medium">
                     ஜாதகர்: ${userName} | பிறந்த தேதி: ${birthDetails?.birthDate || '-'} | நேரம்: ${birthDetails?.isTimeUnknown ? 'நண்பகல் 12:00 (சந்திர ராசி)' : birthDetails?.birthTime || '-'}
                   </div>
                 </div>
@@ -138,28 +138,28 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                   ${reportElement.innerHTML}
                 </div>
 
-                <div class="border border-slate-800 bg-slate-950/60 rounded-xl p-3 mt-2">
-                  <div class="text-[11px] font-bold text-amber-300 mb-2 flex items-center gap-1.5">
+                <div class="border border-slate-200 bg-slate-50 rounded-xl p-3 mt-2">
+                  <div class="text-[11px] font-bold text-emerald-800 mb-2 flex items-center gap-1.5">
                     <span>🔢</span> எண் கணித அமைப்பு (Numerology Analysis):
                   </div>
                   <div class="grid grid-cols-3 gap-3 text-center">
-                    <div class="bg-slate-800/80 border border-slate-700/80 p-2 rounded-lg">
-                      <div class="text-[10px] text-slate-100">பிறவி எண் (Root)</div>
-                      <div class="text-lg font-black text-amber-400 mt-0.5">${astroData?.numerologyData?.rootNumber || '8'}</div>
+                    <div class="bg-slate-100 border border-slate-200 p-2 rounded-lg">
+                      <div class="text-[10px] text-slate-700">பிறவி எண் (Root)</div>
+                      <div class="text-lg font-black text-emerald-800 mt-0.5">${astroData?.numerologyData?.rootNumber || '8'}</div>
                     </div>
-                    <div class="bg-slate-800/80 border border-slate-700/80 p-2 rounded-lg">
-                      <div class="text-[10px] text-slate-100">விதி எண் (Destiny)</div>
-                      <div class="text-lg font-black text-emerald-400 mt-0.5">${astroData?.numerologyData?.destinyNumber || '6'}</div>
+                    <div class="bg-slate-100 border border-slate-200 p-2 rounded-lg">
+                      <div class="text-[10px] text-slate-700">விதி எண் (Destiny)</div>
+                      <div class="text-lg font-black text-emerald-700 mt-0.5">${astroData?.numerologyData?.destinyNumber || '6'}</div>
                     </div>
-                    <div class="bg-slate-800/80 border border-slate-700/80 p-2 rounded-lg">
-                      <div class="text-[10px] text-slate-100">பெயர் எண் (Name)</div>
-                      <div class="text-lg font-black text-cyan-400 mt-0.5">${astroData?.numerologyData?.nameNumber || '4'}</div>
+                    <div class="bg-slate-100 border border-slate-200 p-2 rounded-lg">
+                      <div class="text-[10px] text-slate-700">பெயர் எண் (Name)</div>
+                      <div class="text-lg font-black text-emerald-700 mt-0.5">${astroData?.numerologyData?.nameNumber || '4'}</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div class="border-t border-slate-800 pt-2 flex justify-between text-[10px] text-slate-200">
+              <div class="border-t border-slate-200 pt-2 flex justify-between text-[10px] text-slate-700">
                 <span>360 AI Astrology Engine | Namma Boomi</span>
                 <span>பக்கம் 1 / 2</span>
               </div>
@@ -167,29 +167,29 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
 
             <div class="page-break pt-3" style="min-height: 275mm; display: flex; flex-direction: column; justify-content: space-between;">
               <div>
-                <div class="text-center border-b border-amber-500/40 pb-2 mb-4">
-                  <h2 class="text-lg font-bold text-amber-400">AI தனிப்பயன் ஜோதிட வழிகாட்டுதல் & பரிகாரங்கள்</h2>
-                  <p class="text-[10px] text-slate-100">திருக்கணித சாஸ்திர தீர்ப்பு மற்றும் கிரக சஞ்சார பலன்கள்</p>
+                <div class="text-center border-b border-emerald-200 pb-2 mb-4">
+                  <h2 class="text-lg font-bold text-emerald-800">AI தனிப்பயன் ஜோதிட வழிகாட்டுதல் & பரிகாரங்கள்</h2>
+                  <p class="text-[10px] text-slate-700">திருக்கணித சாஸ்திர தீர்ப்பு மற்றும் கிரக சஞ்சார பலன்கள்</p>
                 </div>
 
-                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
                   ${latestQuestion ? `
-                    <div class="mb-3 pb-2 border-b border-slate-800">
-                      <span class="text-[11px] text-amber-400 font-semibold">கேட்கப்பட்ட கேள்வி:</span>
-                      <p class="text-xs text-slate-300 italic mt-0.5">"${latestQuestion}"</p>
+                    <div class="mb-3 pb-2 border-b border-slate-200">
+                      <span class="text-[11px] text-emerald-800 font-semibold">கேட்கப்பட்ட கேள்வி:</span>
+                      <p class="text-xs text-slate-600 italic mt-0.5">"${latestQuestion}"</p>
                     </div>
                   ` : ''}
 
-                  <h3 class="text-xs font-bold text-amber-300 mb-2 flex items-center gap-1.5">
+                  <h3 class="text-xs font-bold text-emerald-800 mb-2 flex items-center gap-1.5">
                     <span>✨</span> சாஸ்திர ஆய்வு முடிவுகள் & நற்பலன் வழிகள்:
                   </h3>
-                  <div class="text-[11.5px] leading-relaxed text-slate-200 whitespace-pre-line space-y-2">
+                  <div class="text-[11.5px] leading-relaxed text-slate-700 whitespace-pre-line space-y-2">
                     ${latestAnswer || 'உங்கள் ஜாதக அமைப்பின்படி சுப கிரகங்களின் பார்வை கூடும் காலத்தில் நற்பலன்கள் கிட்டும்.'}
                   </div>
                 </div>
               </div>
 
-              <div class="border-t border-slate-800 pt-2 flex justify-between text-[10px] text-slate-200">
+              <div class="border-t border-slate-200 pt-2 flex justify-between text-[10px] text-slate-700">
                 <span>360 AI Astrology Engine | Namma Boomi</span>
                 <span>பக்கம் 2 / 2</span>
               </div>
@@ -773,13 +773,13 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
   ];
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6 text-slate-100 text-left">
+    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-6 text-slate-700 text-left">
       {/* உள்ளீடு பேனல் */}
-      <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-2xl">
-        <div className="flex flex-wrap justify-between items-center mb-5 gap-3 border-b border-slate-800 pb-4">
+      <div className="bg-white shadow-sm border border-slate-200 p-6 rounded-2xl shadow-2xl">
+        <div className="flex flex-wrap justify-between items-center mb-5 gap-3 border-b border-slate-200 pb-4">
           <div>
-            <h2 className="text-xl font-black text-amber-400">360° சர்வதேச ஜோதிட கணிப்பு மென்பொருள்</h2>
-            <p className="text-xs text-slate-100 mt-0.5">திருக்கணித பஞ்சாங்கம் & KP வானியல் கணிப்பு அல்காரிதம்</p>
+            <h2 className="text-xl font-black text-emerald-800">360° சர்வதேச ஜோதிட கணிப்பு மென்பொருள்</h2>
+            <p className="text-xs text-slate-700 mt-0.5">திருக்கணித பஞ்சாங்கம் & KP வானியல் கணிப்பு அல்காரிதம்</p>
           </div>
           {astroData && (
             <div className="flex gap-2">
@@ -819,31 +819,31 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 mb-5">
           <div>
-            <label className="text-xs text-slate-100 block mb-1 font-medium">பெயர்</label>
+            <label className="text-xs text-slate-700 block mb-1 font-medium">பெயர்</label>
             <input
               type="text"
               placeholder="பெயரை உள்ளிடவும்"
               value={birthDetails.name}
               onChange={(e) => setBirthDetails({ ...birthDetails, name: e.target.value })}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg p-2.5 text-sm focus:border-amber-400 outline-none"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm focus:border-emerald-200 outline-none"
             />
           </div>
           <div>
-            <label className="text-xs text-slate-100 block mb-1 font-medium">பிறந்த தேதி *</label>
+            <label className="text-xs text-slate-700 block mb-1 font-medium">பிறந்த தேதி *</label>
             <input
               type="date"
               value={birthDetails.birthDate}
               onChange={(e) => setBirthDetails({ ...birthDetails, birthDate: e.target.value })}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg p-2.5 text-sm focus:border-amber-400 outline-none"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm focus:border-emerald-200 outline-none"
             />
           </div>
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs text-slate-100 font-medium">பிறந்த நேரம்</label>
-              <label className="text-[11px] text-amber-400/90 flex items-center gap-1 cursor-pointer">
+              <label className="text-xs text-slate-700 font-medium">பிறந்த நேரம்</label>
+              <label className="text-[11px] text-emerald-800/90 flex items-center gap-1 cursor-pointer">
                 <input
                   type="checkbox"
-                  className="rounded border-slate-700 bg-slate-800 text-amber-500 focus:ring-0 cursor-pointer"
+                  className="rounded border-slate-200 bg-slate-100 text-amber-500 focus:ring-0 cursor-pointer"
                   checked={birthDetails.isTimeUnknown || false}
                   onChange={(e) => {
                     const checked = e.target.checked;
@@ -883,7 +883,7 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                     disabled={birthDetails.isTimeUnknown}
                     value={currentHour12}
                     onChange={(e) => updateTime12(e.target.value, currentMin, currentPeriod)}
-                    className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-1.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500 disabled:opacity-50"
+                    className="w-full bg-slate-100 border border-slate-200 rounded-lg px-1.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200 disabled:opacity-50"
                   >
                     <option value="">மணி</option>
                     {Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')).map((hr) => (
@@ -897,7 +897,7 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                     disabled={birthDetails.isTimeUnknown}
                     value={currentMin}
                     onChange={(e) => updateTime12(currentHour12, e.target.value, currentPeriod)}
-                    className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-1.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500 disabled:opacity-50"
+                    className="w-full bg-slate-100 border border-slate-200 rounded-lg px-1.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200 disabled:opacity-50"
                   >
                     <option value="">நிமி</option>
                     {Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0')).map((mn) => (
@@ -911,7 +911,7 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                     disabled={birthDetails.isTimeUnknown}
                     value={currentPeriod}
                     onChange={(e) => updateTime12(currentHour12, currentMin, e.target.value)}
-                    className="w-full bg-slate-800/80 border border-slate-700 rounded-lg px-1.5 py-2 text-xs font-bold text-amber-400 focus:outline-none focus:border-amber-500 disabled:opacity-50"
+                    className="w-full bg-slate-100 border border-slate-200 rounded-lg px-1.5 py-2 text-xs font-bold text-emerald-800 focus:outline-none focus:border-emerald-200 disabled:opacity-50"
                   >
                     <option value="AM">AM</option>
                     <option value="PM">PM</option>
@@ -921,23 +921,23 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
             })()}
           </div>
           <div>
-            <label className="text-xs text-slate-100 block mb-1 font-medium">பிறந்த ஊர்</label>
+            <label className="text-xs text-slate-700 block mb-1 font-medium">பிறந்த ஊர்</label>
             <input
               type="text"
               placeholder="ஊரின் பெயர்"
               value={birthDetails.birthPlace}
               onChange={(e) => setBirthDetails({ ...birthDetails, birthPlace: e.target.value })}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg p-2.5 text-sm focus:border-amber-400 outline-none"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm focus:border-emerald-200 outline-none"
             />
           </div>
           <div>
-            <label className="text-xs text-emerald-400 block mb-1 font-medium">வாட்ஸ்அப் எண்</label>
+            <label className="text-xs text-emerald-700 block mb-1 font-medium">வாட்ஸ்அப் எண்</label>
             <input
               type="tel"
               placeholder="10 இலக்க எண்"
               value={birthDetails.whatsappNumber}
               onChange={(e) => setBirthDetails({ ...birthDetails, whatsappNumber: e.target.value })}
-              className="w-full bg-slate-800/80 border border-slate-700 rounded-lg p-2.5 text-sm focus:border-emerald-400 outline-none"
+              className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-sm focus:border-emerald-200 outline-none"
             />
           </div>
         </div>
@@ -945,7 +945,7 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
         <button
           onClick={calculateHoroscope}
           disabled={loading}
-          className="w-full sm:w-auto bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-bold py-2.5 px-8 rounded-xl text-sm transition shadow-lg cursor-pointer"
+          className="w-full sm:w-auto bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-slate-900 font-bold py-2.5 px-8 rounded-xl text-sm transition shadow-lg cursor-pointer"
         >
           {loading ? 'துல்லியமாக கணக்கிடுகிறது...' : 'ஜாதகம் கணக்கிடு (Calculate 360°)'}
         </button>
@@ -961,17 +961,17 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
       {/* UPI Payment Modal */}
       {showPayModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-amber-500/40 rounded-2xl max-w-sm w-full p-5 text-slate-100 relative shadow-2xl">
+          <div className="bg-white shadow-sm border border-emerald-200 rounded-2xl max-w-sm w-full p-5 text-slate-700 relative shadow-2xl">
             <button
               type="button"
               onClick={() => setShowPayModal(false)}
-              className="absolute top-3 right-3 text-slate-100 hover:text-white text-base font-bold cursor-pointer"
+              className="absolute top-3 right-3 text-slate-700 hover:text-slate-900 text-base font-bold cursor-pointer"
             >
               ✕
             </button>
 
-            <h3 className="text-base font-bold text-amber-400 text-center mb-0.5">AI ஜோதிட கேள்வி ரீசார்ஜ்</h3>
-            <p className="text-[11px] text-slate-100 text-center mb-3">திட்டத்தைத் தேர்வு செய்து UPI மூலம் ஸ்கேன் செய்க</p>
+            <h3 className="text-base font-bold text-emerald-800 text-center mb-0.5">AI ஜோதிட கேள்வி ரீசார்ஜ்</h3>
+            <p className="text-[11px] text-slate-700 text-center mb-3">திட்டத்தைத் தேர்வு செய்து UPI மூலம் ஸ்கேன் செய்க</p>
 
             <div className="space-y-2 mb-3">
               {PRICING_PLANS.map((plan) => {
@@ -982,28 +982,28 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                     onClick={() => setSelectedPlan(plan)}
                     className={`p-2.5 rounded-xl border cursor-pointer transition flex justify-between items-center ${
                       isSelected
-                        ? 'border-amber-400 bg-amber-500/10'
-                        : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
+                        ? 'border-emerald-200 bg-emerald-50'
+                        : 'border-slate-200 bg-slate-50 hover:border-slate-200'
                     }`}
                   >
                     <div>
-                      <div className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                      <div className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                         {plan.name}
                         {plan.popular && (
-                          <span className="text-[9px] bg-amber-500 text-slate-950 px-1.5 py-0.5 rounded font-black">
+                          <span className="text-[9px] bg-emerald-700 text-white px-1.5 py-0.5 rounded font-black">
                             ஆஃபர்
                           </span>
                         )}
                       </div>
-                      <div className="text-[10px] text-slate-100 mt-0.5">{plan.desc}</div>
+                      <div className="text-[10px] text-slate-700 mt-0.5">{plan.desc}</div>
                     </div>
-                    <div className="text-sm font-black text-amber-400">₹{plan.price}</div>
+                    <div className="text-sm font-black text-emerald-800">₹{plan.price}</div>
                   </div>
                 );
               })}
             </div>
 
-            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-center mb-3">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center mb-3">
               <div className="bg-white p-2 rounded-lg inline-block mb-1.5 shadow">
                 <img
                   src={`https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(
@@ -1013,8 +1013,8 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                   className="w-28 h-28 mx-auto"
                 />
               </div>
-              <div className="text-[11px] text-slate-100">செலுத்த வேண்டிய தொகை:</div>
-              <div className="text-base font-black text-emerald-400">₹{selectedPlan?.price || 25}</div>
+              <div className="text-[11px] text-slate-700">செலுத்த வேண்டிய தொகை:</div>
+              <div className="text-base font-black text-emerald-700">₹{selectedPlan?.price || 25}</div>
             </div>
 
             <button
@@ -1032,87 +1032,87 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
       {astroData && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-              <span className="text-xs text-slate-100 block mb-1">லக்னம்</span>
-              <span className="text-lg font-black text-rose-400">{astroData.lagnam}</span>
+            <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-2xl">
+              <span className="text-xs text-slate-700 block mb-1">லக்னம்</span>
+              <span className="text-lg font-black text-emerald-800">{astroData.lagnam}</span>
             </div>
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-              <span className="text-xs text-slate-100 block mb-1">ராசி</span>
-              <span className="text-lg font-black text-rose-400">{astroData.rasi}</span>
+            <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-2xl">
+              <span className="text-xs text-slate-700 block mb-1">ராசி</span>
+              <span className="text-lg font-black text-emerald-800">{astroData.rasi}</span>
             </div>
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-              <span className="text-xs text-slate-100 block mb-1">நட்சத்திரம் & பாதம்</span>
-              <span className="text-sm font-bold text-amber-300">{astroData.nakshatra}</span>
+            <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-2xl">
+              <span className="text-xs text-slate-700 block mb-1">நட்சத்திரம் & பாதம்</span>
+              <span className="text-sm font-bold text-emerald-800">{astroData.nakshatra}</span>
             </div>
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-              <span className="text-xs text-slate-100 block mb-1">தசா இருப்பு</span>
-              <span className="text-xs font-semibold text-emerald-400">{astroData.balanceText}</span>
+            <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-2xl">
+              <span className="text-xs text-slate-700 block mb-1">தசா இருப்பு</span>
+              <span className="text-xs font-semibold text-emerald-700">{astroData.balanceText}</span>
             </div>
           </div>
 
           {/* பஞ்சாங்கம் & அதிர்ஷ்டக் குறிப்புகள் கார்டு */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-col justify-between">
-              <span className="text-xs font-bold text-amber-400 block mb-2">📜 பிறப்பு பஞ்சாங்க விவரம்</span>
+            <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-2xl flex flex-col justify-between">
+              <span className="text-xs font-bold text-emerald-800 block mb-2">📜 பிறப்பு பஞ்சாங்க விவரம்</span>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div>
-                  <span className="text-slate-100">கிழமை:</span>{' '}
-                  <span className="font-semibold text-slate-200">{astroData.vaaram}</span>
+                  <span className="text-slate-700">கிழமை:</span>{' '}
+                  <span className="font-semibold text-slate-700">{astroData.vaaram}</span>
                 </div>
                 <div>
-                  <span className="text-slate-100">திதி:</span>{' '}
-                  <span className="font-semibold text-slate-200">{astroData.tithi}</span>
+                  <span className="text-slate-700">திதி:</span>{' '}
+                  <span className="font-semibold text-slate-700">{astroData.tithi}</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-col justify-between">
-              <span className="text-xs font-bold text-amber-400 block mb-2">💎 அதிர்ஷ்டக் குறிப்புகள்</span>
+            <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-2xl flex flex-col justify-between">
+              <span className="text-xs font-bold text-emerald-800 block mb-2">💎 அதிர்ஷ்டக் குறிப்புகள்</span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <div>
-                  <span className="text-slate-100 block text-[10px]">எண்</span>
-                  <span className="font-bold text-rose-400">{astroData.luckyInfo?.num}</span>
+                  <span className="text-slate-700 block text-[10px]">எண்</span>
+                  <span className="font-bold text-emerald-800">{astroData.luckyInfo?.num}</span>
                 </div>
                 <div>
-                  <span className="text-slate-100 block text-[10px]">வண்ணம்</span>
-                  <span className="font-bold text-amber-300">{astroData.luckyInfo?.color}</span>
+                  <span className="text-slate-700 block text-[10px]">வண்ணம்</span>
+                  <span className="font-bold text-emerald-800">{astroData.luckyInfo?.color}</span>
                 </div>
                 <div>
-                  <span className="text-slate-100 block text-[10px]">ரத்தினம்</span>
-                  <span className="font-bold text-emerald-400">{astroData.luckyInfo?.stone}</span>
+                  <span className="text-slate-700 block text-[10px]">ரத்தினம்</span>
+                  <span className="font-bold text-emerald-700">{astroData.luckyInfo?.stone}</span>
                 </div>
                 <div>
-                  <span className="text-slate-100 block text-[10px]">தெய்வம்</span>
-                  <span className="font-bold text-sky-400">{astroData.luckyInfo?.god}</span>
+                  <span className="text-slate-700 block text-[10px]">தெய்வம்</span>
+                  <span className="font-bold text-emerald-700">{astroData.luckyInfo?.god}</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* தோஷ ஆய்வு கார்டு */}
-          <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
-            <span className="text-xs font-bold text-amber-400 block mb-3">🛡️ முக்கிய தோஷ ஆய்வுக் குறிப்பு</span>
+          <div className="bg-white shadow-sm border border-slate-200 p-4 rounded-2xl">
+            <span className="text-xs font-bold text-emerald-800 block mb-3">🛡️ முக்கிய தோஷ ஆய்வுக் குறிப்பு</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60 flex flex-col justify-between">
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 flex flex-col justify-between">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-slate-300 font-semibold">செவ்வாய் அமைப்பு</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-950 text-emerald-400 border border-emerald-700">
+                  <span className="text-slate-600 font-semibold">செவ்வாய் அமைப்பு</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     {astroData?.doshaData?.manglikStatus || 'செவ்வாய் தோஷம் இல்லை (சாதகம்)'}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-100 mt-1">
+                <p className="text-[11px] text-slate-700 mt-1">
                   {astroData?.doshaData?.manglikDesc || 'லக்ன ரீதியாக செவ்வாய் சுப ஸ்தானத்தில் அமர்ந்துள்ளார்.'}
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60 flex flex-col justify-between">
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 flex flex-col justify-between">
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-slate-300 font-semibold">சர்ப்ப / ராகு-கேது அமைப்பு</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-950 text-emerald-400 border border-emerald-700">
+                  <span className="text-slate-600 font-semibold">சர்ப்ப / ராகு-கேது அமைப்பு</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     {astroData?.doshaData?.sarpaStatus || 'தோஷம் இல்லை (சாதகம்)'}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-100 mt-1">
+                <p className="text-[11px] text-slate-700 mt-1">
                   {astroData?.doshaData?.sarpaDesc || 'ராகு மற்றும் கேது சுப அனுகூல இடங்களில் சஞ்சரிக்கின்றனர்.'}
                 </p>
               </div>
@@ -1120,22 +1120,22 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
           </div>
 
           {/* சர்வாஷ்டகவர்க்க பரல்கள் அட்டவணை */}
-          <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-lg">
+          <div className="bg-white shadow-sm border border-slate-200 p-5 rounded-2xl shadow-lg">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
               <div>
-                <span className="text-sm font-bold text-amber-400 flex items-center gap-2">
+                <span className="text-sm font-bold text-emerald-800 flex items-center gap-2">
                   📊 சர்வாஷ்டகவர்க்க பரல்கள் (House Strengths)
                 </span>
-                <span className="text-[11px] text-slate-100 block mt-0.5">
+                <span className="text-[11px] text-slate-700 block mt-0.5">
                   12 ராசிகளின் பாவக பலம் (சராசரி பலம்: 28 பரல்கள் | மொத்தம்: 337)
                 </span>
               </div>
               <div className="flex items-center gap-3 text-[10px]">
-                <span className="flex items-center gap-1 text-emerald-400">
+                <span className="flex items-center gap-1 text-emerald-700">
                   <span className="w-2 h-2 rounded-full bg-emerald-500"></span> 28+ அதிக பலம்
                 </span>
-                <span className="flex items-center gap-1 text-rose-400">
-                  <span className="w-2 h-2 rounded-full bg-rose-500"></span> 28- குறைவான பலம்
+                <span className="flex items-center gap-1 text-emerald-800">
+                  <span className="w-2 h-2 rounded-full bg-emerald-700"></span> 28- குறைவான பலம்
                 </span>
               </div>
             </div>
@@ -1161,15 +1161,15 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                     key={idx}
                     className={`p-2.5 rounded-xl border flex flex-col items-center justify-center transition-all ${
                       isStrong
-                        ? 'bg-slate-800/60 border-emerald-900/60 hover:border-emerald-500/50'
-                        : 'bg-slate-800/40 border-rose-950/60 hover:border-rose-500/50'
+                        ? 'bg-slate-100 border-emerald-900/60 hover:border-emerald-200'
+                        : 'bg-slate-100 border-rose-950/60 hover:border-emerald-200'
                     }`}
                   >
-                    <span className="text-[11px] font-medium text-slate-300">{item.rasi}</span>
-                    <span className={`text-base font-extrabold mt-0.5 ${isStrong ? 'text-emerald-400' : 'text-rose-400'}`}>
+                    <span className="text-[11px] font-medium text-slate-600">{item.rasi}</span>
+                    <span className={`text-base font-extrabold mt-0.5 ${isStrong ? 'text-emerald-700' : 'text-emerald-800'}`}>
                       {item.points}
                     </span>
-                    <span className="text-[9px] text-slate-200">பரல்கள்</span>
+                    <span className="text-[9px] text-slate-700">பரல்கள்</span>
                   </div>
                 );
               })}
@@ -1177,13 +1177,13 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
           </div>
 
           <div id="astrology-printable-report" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 bg-slate-900 border border-slate-800 p-5 rounded-2xl">
+            <div className="lg:col-span-7 bg-white shadow-sm border border-slate-200 p-5 rounded-2xl">
               <div className="flex justify-between items-center mb-4">
-                <div className="flex gap-2 bg-slate-800/80 p-1 rounded-xl">
+                <div className="flex gap-2 bg-slate-100 p-1 rounded-xl">
                   <button
                     onClick={() => setActiveTab('d1')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      activeTab === 'd1' ? 'bg-pink-600 text-white shadow' : 'text-slate-100 hover:text-slate-200'
+                      activeTab === 'd1' ? 'bg-emerald-700 text-white shadow' : 'text-slate-700 hover:text-slate-700'
                     }`}
                   >
                     ராசி சக்கரம் (D1)
@@ -1191,28 +1191,28 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                   <button
                     onClick={() => setActiveTab('d9')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      activeTab === 'd9' ? 'bg-pink-600 text-white shadow' : 'text-slate-100 hover:text-slate-200'
+                      activeTab === 'd9' ? 'bg-emerald-700 text-white shadow' : 'text-slate-700 hover:text-slate-700'
                     }`}
                   >
                     நவாம்ச சக்கரம் (D9)
                   </button>
                 </div>
-                <span className="text-xs text-slate-100 hidden sm:inline">தென் இந்திய முறை</span>
+                <span className="text-xs text-slate-700 hidden sm:inline">தென் இந்திய முறை</span>
               </div>
 
-              <div className="grid grid-cols-4 gap-1.5 aspect-square bg-slate-950/60 p-2 rounded-xl border border-slate-800">
+              <div className="grid grid-cols-4 gap-1.5 aspect-square bg-slate-50 p-2 rounded-xl border border-slate-200">
                 {southIndianOrder.map((cell, idx) => {
                   if (cell === null) {
                     if (idx === 5) {
                       return (
                         <div
                           key={idx}
-                          className="col-span-2 row-span-2 flex flex-col items-center justify-center bg-slate-900/60 border border-slate-800/60 rounded-lg p-2 text-center"
+                          className="col-span-2 row-span-2 flex flex-col items-center justify-center bg-white shadow-sm border border-slate-200 rounded-lg p-2 text-center"
                         >
-                          <span className="text-sm font-bold text-amber-400">
+                          <span className="text-sm font-bold text-emerald-800">
                             {activeTab === 'd1' ? 'ராசி சக்கரம் (D1)' : 'நவாம்சம் (D9)'}
                           </span>
-                          <span className="text-xs text-slate-100 mt-1">{astroData.name}</span>
+                          <span className="text-xs text-slate-700 mt-1">{astroData.name}</span>
                         </div>
                       );
                     }
@@ -1225,17 +1225,17 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                   return (
                     <div
                       key={idx}
-                      className="bg-slate-900/90 border border-slate-800 p-1.5 rounded-lg flex flex-col justify-between overflow-hidden"
+                      className="bg-white shadow-sm border border-slate-200 p-1.5 rounded-lg flex flex-col justify-between overflow-hidden"
                     >
-                      <span className="text-[10px] text-slate-200 font-semibold">{cell.label}</span>
+                      <span className="text-[10px] text-slate-700 font-semibold">{cell.label}</span>
                       <div className="flex flex-wrap gap-1 mt-1">
                         {planetsInSign.map((p, pIdx) => (
                           <span
                             key={pIdx}
                             className={`text-[10px] font-bold px-1 rounded ${
                               p.includes('லக்னம்')
-                                ? 'bg-rose-950 text-rose-300 border border-rose-800'
-                                : 'text-amber-200'
+                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                : 'text-emerald-800'
                             }`}
                           >
                             {p}
@@ -1248,12 +1248,12 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-slate-900 border border-slate-800 p-5 rounded-2xl">
-              <h4 className="text-sm font-bold text-amber-400 mb-3">கிரக நிலைகள் & பாகைகள்</h4>
+            <div className="lg:col-span-5 bg-white shadow-sm border border-slate-200 p-5 rounded-2xl">
+              <h4 className="text-sm font-bold text-emerald-800 mb-3">கிரக நிலைகள் & பாகைகள்</h4>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 text-slate-100 text-left">
+                    <tr className="border-b border-slate-200 text-slate-700 text-left">
                       <th className="pb-2">கிரகம்</th>
                       <th className="pb-2 text-center">ராசி</th>
                       <th className="pb-2 text-right">பாகை</th>
@@ -1261,10 +1261,10 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                   </thead>
                   <tbody className="divide-y divide-slate-800/60">
                     {astroData.planets.map((p, i) => (
-                      <tr key={i} className="hover:bg-slate-800/30">
-                        <td className="py-2 font-medium text-slate-200">{p.name}</td>
-                        <td className="py-2 text-center text-rose-400">{p.rasi}</td>
-                        <td className="py-2 text-right text-amber-300 font-mono">{p.deg}</td>
+                      <tr key={i} className="hover:bg-slate-100">
+                        <td className="py-2 font-medium text-slate-700">{p.name}</td>
+                        <td className="py-2 text-center text-emerald-800">{p.rasi}</td>
+                        <td className="py-2 text-right text-emerald-800 font-mono">{p.deg}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1274,28 +1274,28 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
           </div>
 
           {/* தசா காலக்கோடு கார்டு */}
-          <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-lg mt-6">
-            <h4 className="text-sm font-bold text-amber-400 mb-4">120 வருட விம்சோத்தரி தசா காலக்கோடு</h4>
+          <div className="bg-white shadow-sm border border-slate-200 p-5 rounded-2xl shadow-lg mt-6">
+            <h4 className="text-sm font-bold text-emerald-800 mb-4">120 வருட விம்சோத்தரி தசா காலக்கோடு</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {astroData.dasaTimeline &&
                 astroData.dasaTimeline.map((t, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl border flex justify-between items-center bg-slate-800/40 border-slate-700/60"
+                    className="p-3 rounded-xl border flex justify-between items-center bg-slate-100 border-slate-200"
                   >
                     <div>
-                      <span className="font-bold text-slate-200 block">{t.lord} மகா தசை</span>
-                      <span className="text-[11px] text-slate-100">
+                      <span className="font-bold text-slate-700 block">{t.lord} மகா தசை</span>
+                      <span className="text-[11px] text-slate-700">
                         {t.start} - {t.end}
                       </span>
                     </div>
                     <span
                       className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                         t.status === 'நடப்பு தசை'
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                           : t.status === 'கடந்த தசை'
-                          ? 'bg-slate-800 text-slate-100'
-                          : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
+                          ? 'bg-slate-100 text-slate-700'
+                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                       }`}
                     >
                       {t.status}
@@ -1306,67 +1306,67 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
           </div>
 
           {/* எண் கணித ஆய்வு கார்டு */}
-          <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-lg mt-6">
+          <div className="bg-white shadow-sm border border-slate-200 p-5 rounded-2xl shadow-lg mt-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
               <div>
-                <span className="text-sm font-bold text-amber-400 flex items-center gap-2">
+                <span className="text-sm font-bold text-emerald-800 flex items-center gap-2">
                   🔢 எண் கணித ஆய்வு (Numerology Analysis)
                 </span>
-                <span className="text-[11px] text-slate-100 block mt-0.5">
+                <span className="text-[11px] text-slate-700 block mt-0.5">
                   சால்டியன் எண் கணித முறைப்படியான விதி எண் மற்றும் அதிர்ஷ்ட அமைப்புகள்
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 flex flex-col items-center">
-                <span className="text-[11px] text-slate-100">பிறவி எண் (Root No)</span>
-                <span className="text-2xl font-black text-amber-300 mt-1">{astroData.numerologyData?.rootNumber || '-'}</span>
-                <span className="text-[10px] text-slate-200 mt-0.5">சுய ஆளுமை பலம்</span>
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 flex flex-col items-center">
+                <span className="text-[11px] text-slate-700">பிறவி எண் (Root No)</span>
+                <span className="text-2xl font-black text-emerald-800 mt-1">{astroData.numerologyData?.rootNumber || '-'}</span>
+                <span className="text-[10px] text-slate-700 mt-0.5">சுய ஆளுமை பலம்</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 flex flex-col items-center">
-                <span className="text-[11px] text-slate-100">விதி எண் (Destiny No)</span>
-                <span className="text-2xl font-black text-emerald-400 mt-1">
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 flex flex-col items-center">
+                <span className="text-[11px] text-slate-700">விதி எண் (Destiny No)</span>
+                <span className="text-2xl font-black text-emerald-700 mt-1">
                   {astroData.numerologyData?.destinyNumber || '-'}
                 </span>
-                <span className="text-[10px] text-slate-200 mt-0.5">வாழ்க்கைப் பாதை</span>
+                <span className="text-[10px] text-slate-700 mt-0.5">வாழ்க்கைப் பாதை</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 flex flex-col items-center">
-                <span className="text-[11px] text-slate-100">பெயர் எண் (Name No)</span>
-                <span className="text-2xl font-black text-indigo-400 mt-1">{astroData.numerologyData?.nameNumber || '-'}</span>
-                <span className="text-[10px] text-slate-200 mt-0.5">பெயர் அதிர்வு பலம்</span>
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 flex flex-col items-center">
+                <span className="text-[11px] text-slate-700">பெயர் எண் (Name No)</span>
+                <span className="text-2xl font-black text-emerald-700 mt-1">{astroData.numerologyData?.nameNumber || '-'}</span>
+                <span className="text-[10px] text-slate-700 mt-0.5">பெயர் அதிர்வு பலம்</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 flex flex-col justify-center items-center text-[11px]">
-                <div className="text-slate-300">
-                  <span className="text-slate-100">அதிர்ஷ்ட கிழமை: </span>
-                  <span className="text-emerald-400 font-bold">{astroData.numerologyData?.luckyDays}</span>
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 flex flex-col justify-center items-center text-[11px]">
+                <div className="text-slate-600">
+                  <span className="text-slate-700">அதிர்ஷ்ட கிழமை: </span>
+                  <span className="text-emerald-700 font-bold">{astroData.numerologyData?.luckyDays}</span>
                 </div>
-                <div className="text-slate-300 mt-1">
-                  <span className="text-slate-100">உகந்த நிறம்: </span>
-                  <span className="text-amber-300 font-bold">{astroData.numerologyData?.luckyColors}</span>
+                <div className="text-slate-600 mt-1">
+                  <span className="text-slate-700">உகந்த நிறம்: </span>
+                  <span className="text-emerald-800 font-bold">{astroData.numerologyData?.luckyColors}</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* AI தனிப்பயன் ஜோதிட ஆலோசனை */}
-          <div className="p-4 md:p-6 rounded-2xl bg-slate-900 border border-amber-500/30 shadow-xl space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div className="p-4 md:p-6 rounded-2xl bg-white shadow-sm border border-emerald-200 shadow-xl space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div>
-                <h3 className="text-lg font-bold text-amber-400 flex items-center gap-2">
+                <h3 className="text-lg font-bold text-emerald-800 flex items-center gap-2">
                   ✨ AI தனிப்பயன் ஜோதிட ஆலோசனை
                 </h3>
-                <p className="text-xs text-slate-100 mt-0.5">
+                <p className="text-xs text-slate-700 mt-0.5">
                   உங்கள் உண்மையான லக்னம், தசா மற்றும் எண் கணிதப் பலன்களை ஆய்வு செய்து பதில் அளிக்கப்படும்.
                 </p>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
-                  மீதமுள்ள கேள்விகள்: <strong className="text-amber-400">{aiCredits}</strong>
+                <span className="text-xs px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600">
+                  மீதமுள்ள கேள்விகள்: <strong className="text-emerald-800">{aiCredits}</strong>
                 </span>
                 {aiCredits === 0 && (
                   <button
@@ -1384,12 +1384,12 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
             </div>
 
             {/* ₹49 PDF அறிக்கை பதிவிறக்கும் பட்டன் */}
-            <div className="flex items-center justify-between bg-slate-950/80 border border-amber-500/30 rounded-xl p-3 my-3">
+            <div className="flex items-center justify-between bg-slate-50 border border-emerald-200 rounded-xl p-3 my-3">
               <div>
-                <h4 className="text-sm font-bold text-amber-400 flex items-center gap-1.5">
+                <h4 className="text-sm font-bold text-emerald-800 flex items-center gap-1.5">
                   <span>📄</span> விரிவான ஜாதக PDF அறிக்கை
                 </h4>
-                <p className="text-[11px] text-slate-100">
+                <p className="text-[11px] text-slate-700">
                   அனைத்து பாவக கணிதம், கிரக சஞ்சாரம் & பரிகாரங்கள் அடங்கிய முழு ஏடு
                 </p>
               </div>
@@ -1413,12 +1413,12 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
             {consultationHistory.length > 0 && (
               <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
                 {consultationHistory.map((item, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-sm space-y-2">
-                    <div className="font-semibold text-amber-300 flex items-start gap-2">
+                  <div key={idx} className="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-sm space-y-2">
+                    <div className="font-semibold text-emerald-800 flex items-start gap-2">
                       <span>❓</span>
                       <span>{item.question}</span>
                     </div>
-                    <div className="whitespace-pre-line text-slate-200 leading-relaxed pl-6 border-l-2 border-amber-500/40">
+                    <div className="whitespace-pre-line text-slate-700 leading-relaxed pl-6 border-l-2 border-emerald-200">
                       {item.answer}
                     </div>
                   </div>
@@ -1439,7 +1439,7 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                       : 'கேள்விகளுக்கான வரம்பு முடிந்தது. ரீசார்ஜ் செய்க.'
                   }
                   disabled={aiLoading}
-                  className="flex-1 bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/40"
+                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-700 placeholder-slate-500 focus:outline-none focus:border-emerald-200 focus:ring-1 focus:ring-amber-400/40"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
                       e.preventDefault();
@@ -1466,7 +1466,7 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
 
               {/* வழிகாட்டும் தலைப்புகள் */}
               <div className="flex flex-wrap gap-2 text-xs">
-                <span className="text-slate-100 py-1">பரிந்துரைகள்:</span>
+                <span className="text-slate-700 py-1">பரிந்துரைகள்:</span>
                 {[
                   { label: '💼 தொழில் / பதவி உயர்வு', bhava: 10, q: 'எனக்கு எப்போது பதவி உயர்வு / தொழில் முன்னேற்றம் கிடைக்கும்?' },
                   { label: '💍 திருமண வரன் கூடும் காலம்', bhava: 7, q: 'திருமணப் பொருத்தம் எப்போது கூடும்?' },
@@ -1480,7 +1480,7 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                     type="button"
                     onClick={() => handleAskQuestion(item.q, item.bhava)}
                     disabled={aiLoading}
-                    className="bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded-lg border border-slate-700 transition-colors cursor-pointer"
+                    className="bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-1 rounded-lg border border-slate-200 transition-colors cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -1497,12 +1497,12 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                   setCurrentModule('land');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-blue-500/50 p-4 space-y-1.5 cursor-pointer transition"
+                className="rounded-xl border border-slate-200 bg-white shadow-sm hover:border-emerald-200 p-4 space-y-1.5 cursor-pointer transition"
               >
                 <span className="text-xl block">🏡</span>
-                <h4 className="text-xs font-bold text-white">சொந்த வீடு / நில யோகம் உள்ளதா?</h4>
-                <p className="text-[11px] text-slate-300">சட்ட தணிக்கை செய்யப்பட்ட DTCP / CMDA மனைகளைப் பாருங்கள்.</p>
-                <span className="text-[11px] text-blue-400 font-bold block underline">நிலம் & வீட்டுமனை செல்ல ↗</span>
+                <h4 className="text-xs font-bold text-slate-900">சொந்த வீடு / நில யோகம் உள்ளதா?</h4>
+                <p className="text-[11px] text-slate-600">சட்ட தணிக்கை செய்யப்பட்ட DTCP / CMDA மனைகளைப் பாருங்கள்.</p>
+                <span className="text-[11px] text-emerald-700 font-bold block underline">நிலம் & வீட்டுமனை செல்ல ↗</span>
               </div>
 
               <div
@@ -1510,12 +1510,12 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                   setCurrentModule('spiritual');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/50 p-4 space-y-1.5 cursor-pointer transition"
+                className="rounded-xl border border-slate-200 bg-white shadow-sm hover:border-emerald-200 p-4 space-y-1.5 cursor-pointer transition"
               >
                 <span className="text-xl block">🛕</span>
-                <h4 className="text-xs font-bold text-white">பரிகாரத் தலங்கள் & கோவில்கள்</h4>
-                <p className="text-[11px] text-slate-300">நவகிரக தலங்கள் & குலதெய்வ வழிபாட்டு வழிகாட்டல்.</p>
-                <span className="text-[11px] text-amber-400 font-bold block underline">ஆன்மீகப் பிரிவு செல்ல ↗</span>
+                <h4 className="text-xs font-bold text-slate-900">பரிகாரத் தலங்கள் & கோவில்கள்</h4>
+                <p className="text-[11px] text-slate-600">நவகிரக தலங்கள் & குலதெய்வ வழிபாட்டு வழிகாட்டல்.</p>
+                <span className="text-[11px] text-emerald-800 font-bold block underline">ஆன்மீகப் பிரிவு செல்ல ↗</span>
               </div>
 
               <div
@@ -1523,12 +1523,12 @@ export default function AstrologyModule({ profile, setCurrentModule }) {
                   setCurrentModule('business');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-emerald-500/50 p-4 space-y-1.5 cursor-pointer transition"
+                className="rounded-xl border border-slate-200 bg-white shadow-sm hover:border-emerald-200 p-4 space-y-1.5 cursor-pointer transition"
               >
                 <span className="text-xl block">🚀</span>
-                <h4 className="text-xs font-bold text-white">தொழில் யோகம் சாதகமாக உள்ளதா?</h4>
-                <p className="text-[11px] text-slate-300">35% அரசு மானியத்துடன் புதிய தொழில் தொடங்கும் திட்ட அறிக்கை.</p>
-                <span className="text-[11px] text-emerald-400 font-bold block underline">தொழில் & MSME செல்ல ↗</span>
+                <h4 className="text-xs font-bold text-slate-900">தொழில் யோகம் சாதகமாக உள்ளதா?</h4>
+                <p className="text-[11px] text-slate-600">35% அரசு மானியத்துடன் புதிய தொழில் தொடங்கும் திட்ட அறிக்கை.</p>
+                <span className="text-[11px] text-emerald-700 font-bold block underline">தொழில் & MSME செல்ல ↗</span>
               </div>
             </div>
           )}

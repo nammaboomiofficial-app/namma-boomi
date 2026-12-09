@@ -180,9 +180,9 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
   return (
     <div className="fixed bottom-52 sm:bottom-40 right-4 sm:right-6 z-50 flex flex-col items-end gap-2">
       {showBox && (
-        <div className="w-72 sm:w-80 bg-slate-900/95 border border-purple-500/50 text-white p-3.5 rounded-2xl shadow-2xl text-xs space-y-2.5 backdrop-blur-md">
+        <div className="w-72 sm:w-80 bg-white shadow-sm border border-emerald-200 text-slate-900 p-3.5 rounded-2xl shadow-2xl text-xs space-y-2.5 backdrop-blur-md">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-bold text-purple-300">🎙️ தமிழ் குரல் உதவியாளர்</span>
+            <span className="font-bold text-emerald-800">🎙️ தமிழ் குரல் உதவியாளர்</span>
             <button
               type="button"
               onClick={() => {
@@ -196,16 +196,16 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
                   window.speechSynthesis.cancel();
                 }
               }}
-              className="text-slate-400 hover:text-white font-bold cursor-pointer px-1"
+              className="text-slate-500 hover:text-slate-900 font-bold cursor-pointer px-1"
             >
               ✕
             </button>
           </div>
 
           {transcript && (
-            <p className="text-amber-300 font-semibold">"{transcript}"</p>
+            <p className="text-emerald-800 font-semibold">"{transcript}"</p>
           )}
-          <p className="text-slate-200 leading-snug">{statusMsg}</p>
+          <p className="text-slate-700 leading-snug">{statusMsg}</p>
 
           {/* விரைவுச் சொல் சில்லுகள் */}
           <div className="flex flex-wrap gap-1.5 pt-0.5">
@@ -217,7 +217,7 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
                   setTranscript(chip.query);
                   routeByTamilSpeech(chip.query);
                 }}
-                className="bg-slate-800 hover:bg-purple-600/30 border border-slate-700 hover:border-purple-400 text-[10px] font-bold text-purple-200 px-2 py-1 rounded-lg transition cursor-pointer"
+                className="bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 text-[10px] font-bold text-emerald-800 px-2 py-1 rounded-lg transition cursor-pointer"
               >
                 {chip.label}
               </button>
@@ -231,11 +231,11 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
               value={manualQuery}
               onChange={(e) => setManualQuery(e.target.value)}
               placeholder="எ.கா: நிலம், பட்டா, கடன்..."
-              className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-purple-400"
+              className="flex-1 bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-900 text-xs focus:outline-none focus:border-emerald-200"
             />
             <button
               type="submit"
-              className="bg-purple-600 hover:bg-purple-500 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer"
+              className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-2.5 py-1.5 rounded-lg cursor-pointer"
             >
               தேடு
             </button>
@@ -250,7 +250,7 @@ export default function TamilVoiceAssistant({ onSelectModule }) {
         className={`flex items-center gap-2 px-3.5 py-2.5 rounded-full font-bold text-xs shadow-2xl border transition-all cursor-pointer ${
           isListening
             ? 'bg-red-600 text-white border-red-300 animate-pulse scale-105'
-            : 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white border-purple-400/50'
+            : 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-slate-900 border-emerald-200'
         }`}
       >
         <span className="text-base">{isListening ? '🛑' : '🎙️'}</span>

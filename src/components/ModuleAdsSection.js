@@ -275,7 +275,7 @@ export default function ModuleAdsSection({
                   : 'தமிழ்நாடு - அனைத்து மாவட்ட வர்த்தக விளம்பரங்கள்'}
               </span>
             </h4>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-[11px] text-slate-500 mt-0.5">
             </p>
           </div>
         </div>
@@ -300,7 +300,7 @@ export default function ModuleAdsSection({
                 setCurrentDistrict(newDist);
                 setSelectedTaluk('அனைத்தும்');
               }}
-              className="bg-white border border-slate-300 focus:border-emerald-500 text-slate-800 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
+              className="bg-white border border-slate-300 focus:border-emerald-200 text-slate-800 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
             >
               <option value="அனைத்தும்">அனைத்து மாவட்டங்கள் (All 38)</option>
               {ALL_DISTRICT_NAMES.map((dist, idx) => (
@@ -347,7 +347,7 @@ export default function ModuleAdsSection({
                 id="taluk-filter"
                 value={selectedTaluk}
                 onChange={(e) => setSelectedTaluk(e.target.value)}
-                className="bg-white border border-slate-300 focus:border-emerald-500 text-slate-800 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
+                className="bg-white border border-slate-300 focus:border-emerald-200 text-slate-800 text-xs px-2.5 py-1.5 rounded-lg outline-none cursor-pointer shadow-inner min-w-[170px]"
               >
                 <option value="அனைத்தும்">அனைத்து தாலுகாக்களும் (All)</option>
                 {availableTaluks.map((item, idx) => (
@@ -368,7 +368,7 @@ export default function ModuleAdsSection({
               setCurrentDistrict('அனைத்தும்');
               setSelectedTaluk('அனைத்தும்');
             }}
-            className="text-xs text-rose-400 hover:text-rose-300 bg-rose-950/40 border border-rose-800/60 px-2.5 py-1 rounded-md transition font-medium"
+            className="text-xs text-emerald-800 hover:text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md transition font-medium"
           >
             ✕ அனைத்து வடிகட்டலையும் நீக்கு
           </button>
@@ -422,17 +422,17 @@ export default function ModuleAdsSection({
                 {/* டைனமிக் தூரக் குறிப்பான் (Featured மோதல் தவிர்ப்பு) */}
         {(ad.distance_km != null || ad.distance != null) && (
           <div 
-           className="absolute top-2 left-2 z-20 px-2 py-0.5 bg-white/90 backdrop-blur-md border border-emerald-500/70 text-emerald-700 text-[11px] font-bold rounded-md shadow-md flex items-center gap-1"
+           className="absolute top-2 left-2 z-20 px-2 py-0.5 bg-white/90 backdrop-blur-md border border-emerald-200 text-emerald-700 text-[11px] font-bold rounded-md shadow-md flex items-center gap-1"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>📍 {Number(ad.distance_km ?? ad.distance).toFixed(1)} கி.மீ</span>
           </div>
         )}
                 {ad.ad_tier === 'featured' && (
-                  <span className="absolute top-2 right-2 z-10 bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded shadow flex items-center gap-1">
+                  <span className="absolute top-2 right-2 z-10 bg-emerald-700 text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow flex items-center gap-1">
                     <span>★ FEATURED</span>
                     {ad.featured_until && (
-                      <span className="bg-amber-600/30 text-slate-950 px-1 rounded text-[9px] font-bold border border-amber-600/40">
+                      <span className="bg-emerald-50 text-slate-950 px-1 rounded text-[9px] font-bold border border-emerald-200">
                         {Math.max(0, Math.ceil((new Date(ad.featured_until) - new Date()) / (1000 * 60 * 60 * 24)))} நாள்
                       </span>
                     )}
@@ -455,7 +455,7 @@ export default function ModuleAdsSection({
     <span className="text-[11px] font-semibold text-emerald-700/90 tracking-wide">
       நம்ம பூமி 360
     </span>
-    <span className="text-[10px] text-slate-400">
+    <span className="text-[10px] text-slate-500">
       சரிபார்க்கப்பட்ட விளம்பரம்
     </span>
   </div>
@@ -469,7 +469,7 @@ export default function ModuleAdsSection({
                     </span>
                   </div>
 
-                  <h5 className="font-bold text-white text-sm mb-1 line-clamp-1">
+                  <h5 className="font-bold text-slate-900 text-sm mb-1 line-clamp-1">
                     {ad.business_name}
                   </h5>
                   
@@ -490,7 +490,7 @@ export default function ModuleAdsSection({
                         </span>
                       )}
                       {ad.extra_details.priceOrSalary && (
-                        <span className="px-2 py-0.5 text-[10px] bg-amber-900/60 border border-amber-500/40 text-emerald-800 rounded font-semibold">
+                        <span className="px-2 py-0.5 text-[10px] bg-emerald-50 border border-emerald-200 text-emerald-800 rounded font-semibold">
                           💰 {ad.extra_details.priceOrSalary}
                         </span>
                       )}
@@ -504,7 +504,7 @@ export default function ModuleAdsSection({
 
                 <div className="p-4 pt-2 border-t border-slate-200 flex items-center justify-between text-xs mt-auto">
                   <div className="flex flex-col">
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-slate-500">
                       {ad.contact_person || 'தொடர்புக்கு'}
                     </span>
                     <span className="text-[11px] font-mono text-emerald-700 font-semibold">
@@ -552,7 +552,7 @@ export default function ModuleAdsSection({
                         {ad.phone_number && (
                           <a
                             href={`tel:${ad.phone_number}`}
-                            className="bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-medium px-2.5 py-1 rounded-md transition"
+                            className="bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-medium px-2.5 py-1 rounded-md transition"
                           >
                             அழைக்க
                           </a>

@@ -68,10 +68,10 @@ export default function InstantInvoiceStudio() {
   return (
     <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden my-6">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-900 via-teal-800 to-emerald-900 p-5 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="bg-gradient-to-r from-white via-teal-800 to-white p-5 text-slate-900 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="bg-white/15 p-3 rounded-xl">
-            <Receipt className="w-7 h-7 text-amber-300" />
+            <Receipt className="w-7 h-7 text-emerald-800" />
           </div>
           <div>
             <span className="text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full">
@@ -80,14 +80,14 @@ export default function InstantInvoiceStudio() {
             <h2 className="text-xl md:text-2xl font-bold mt-1">
               🧾 உடனடி GST இன்வாய்ஸ் & கொட்டேஷன் உருவாக்கி
             </h2>
-            <p className="text-emerald-100 text-xs md:text-sm">
+            <p className="text-slate-900 text-xs md:text-sm">
               சிறு வணிகர்கள் & ரியல் எஸ்டேட் ஏஜென்ட்களுக்கான 10-நொடி டிஜிட்டல் பில் / Quotation கருவி
             </p>
           </div>
         </div>
 
         {/* Document Type Switcher */}
-        <div className="flex bg-emerald-950/60 p-1 rounded-xl border border-emerald-700/50">
+        <div className="flex bg-emerald-50 p-1 rounded-xl border border-emerald-200">
           {['TAX INVOICE', 'QUOTATION'].map((type) => (
             <button
               key={type}
@@ -95,7 +95,7 @@ export default function InstantInvoiceStudio() {
               className={`px-4 py-2 rounded-lg text-xs font-bold transition ${
                 docType === type
                   ? 'bg-amber-400 text-slate-900 shadow'
-                  : 'text-emerald-100 hover:text-white'
+                  : 'text-slate-900 hover:text-slate-900'
               }`}
             >
               {type === 'TAX INVOICE' ? '🧾 GST பில் (Invoice)' : '📋 கொட்டேஷன் (Quotation)'}
@@ -236,7 +236,7 @@ export default function InstantInvoiceStudio() {
 
             <button
               onClick={addItem}
-              className="w-full py-2 border-2 border-dashed border-emerald-400 text-emerald-800 rounded-lg text-xs font-bold hover:bg-emerald-50 flex items-center justify-center gap-1.5 transition"
+              className="w-full py-2 border-2 border-dashed border-emerald-200 text-emerald-800 rounded-lg text-xs font-bold hover:bg-emerald-50 flex items-center justify-center gap-1.5 transition"
             >
               <Plus className="w-4 h-4" /> புதிய வரிசை சேர்க்க (Add Item)
             </button>
@@ -247,7 +247,7 @@ export default function InstantInvoiceStudio() {
         <div className="lg:col-span-6 flex flex-col justify-between">
           <div className="border-2 border-slate-300 rounded-xl p-5 bg-white shadow-inner">
             {/* Sheet Top */}
-            <div className="flex justify-between items-start border-b-2 border-emerald-800 pb-4">
+            <div className="flex justify-between items-start border-b-2 border-emerald-200 pb-4">
               <div>
                 <h4 className="text-lg font-extrabold text-emerald-950">{business.name || 'நிறுவனம் பெயர்'}</h4>
                 <p className="text-xs text-slate-600 mt-0.5">{business.address}</p>
@@ -257,7 +257,7 @@ export default function InstantInvoiceStudio() {
                 )}
               </div>
               <div className="text-right">
-                <span className="inline-block bg-emerald-900 text-white text-xs font-extrabold px-3 py-1 rounded">
+                <span className="inline-block bg-emerald-50 text-slate-900 text-xs font-extrabold px-3 py-1 rounded">
                   {docType}
                 </span>
                 <p className="text-xs font-bold text-slate-700 mt-2">எண்: {invoiceNo}</p>
@@ -267,7 +267,7 @@ export default function InstantInvoiceStudio() {
 
             {/* Bill To */}
             <div className="my-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
-              <p className="text-[11px] font-bold uppercase text-slate-400">வாடிக்கையாளர் (BILL TO):</p>
+              <p className="text-[11px] font-bold uppercase text-slate-500">வாடிக்கையாளர் (BILL TO):</p>
               <p className="text-sm font-bold text-slate-900">{customer.name || 'வாடிக்கையாளர் பெயர்'}</p>
               <p className="text-xs text-slate-600">{customer.address} {customer.phone ? `• 📞 ${customer.phone}` : ''}</p>
             </div>
@@ -275,7 +275,7 @@ export default function InstantInvoiceStudio() {
             {/* Table */}
             <table className="w-full text-xs border-collapse my-3">
               <thead>
-                <tr className="bg-emerald-900 text-white">
+                <tr className="bg-emerald-50 text-slate-900">
                   <th className="p-2 text-left rounded-tl">#</th>
                   <th className="p-2 text-left">விவரம்</th>
                   <th className="p-2 text-center">அளவு</th>
@@ -315,7 +315,7 @@ export default function InstantInvoiceStudio() {
                     </div>
                   </>
                 )}
-                <div className="flex justify-between text-sm font-extrabold text-emerald-950 border-t-2 border-emerald-800 pt-2">
+                <div className="flex justify-between text-sm font-extrabold text-emerald-950 border-t-2 border-emerald-200 pt-2">
                   <span>மொத்தத் தொகை (Grand Total):</span>
                   <span>₹{grandTotal.toLocaleString('en-IN')}</span>
                 </div>
@@ -323,7 +323,7 @@ export default function InstantInvoiceStudio() {
             </div>
 
             {/* Footer Note */}
-            <div className="mt-5 pt-3 border-t border-dashed border-slate-300 flex items-center justify-between text-[10px] text-slate-400">
+            <div className="mt-5 pt-3 border-t border-dashed border-slate-300 flex items-center justify-between text-[10px] text-slate-500">
               <span className="flex items-center gap-1 text-emerald-700 font-semibold">
                 <CheckCircle2 className="w-3.5 h-3.5" /> நம்ம பூமி 360° டிஜிட்டல் பில்லிங்
               </span>
@@ -335,9 +335,9 @@ export default function InstantInvoiceStudio() {
           <div className="grid grid-cols-2 gap-3 mt-4 print:hidden">
             <button
               onClick={handlePrint}
-              className="py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs md:text-sm font-bold flex items-center justify-center gap-2 shadow transition"
+              className="py-3 px-4 bg-white shadow-sm hover:bg-slate-100 text-slate-900 rounded-xl text-xs md:text-sm font-bold flex items-center justify-center gap-2 shadow transition"
             >
-              <Printer className="w-4 h-4 text-amber-400" /> Print / PDF சேமிக்க
+              <Printer className="w-4 h-4 text-emerald-800" /> Print / PDF சேமிக்க
             </button>
             <button
               onClick={handleWhatsAppShare}

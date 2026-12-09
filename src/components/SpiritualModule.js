@@ -208,55 +208,55 @@ ${
   return (
     <div className="w-full space-y-8 text-left">
       {/* 1. முதன்மை பேனர் + இன்றைய ராகு காலம் / சுப நேரம் ரேடார் */}
-      <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-amber-950/60 via-slate-900/95 to-slate-950 p-5 md:p-8 shadow-2xl backdrop-blur-md">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+      <div className="rounded-2xl border border-emerald-200 bg-gradient-to-b from-white via-emerald-50/40 to-white p-5 md:p-8 shadow-2xl backdrop-blur-md">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
           <div>
-            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300 bg-amber-950/80 border border-amber-500/40 rounded-full">
+            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-full">
               தமிழ்நாடு 38 மாவட்ட ஆன்மிக & திருக்கோவில் வழிகாட்டி 360°
             </span>
-            <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight mt-2 flex items-center gap-2">
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight mt-2 flex items-center gap-2">
               <span>🛕</span> திருக்கோயில்கள், 12 ராசி-27 நட்சத்திர & 38-மாவட்ட தரிசன மையம்
             </h2>
-            <p className="text-slate-300 text-xs md:text-sm mt-1 max-w-2xl">
+            <p className="text-slate-600 text-xs md:text-sm mt-1 max-w-2xl">
               12 ராசி & 27 நட்சத்திரப் பரிகாரத் தலங்கள், 38 மாவட்ட பிரசித்தி பெற்ற கோவில்கள், நவகிரகம் & அறுபடை வீடுகள், தோஷப் பரிகார ரேடார் & HR&CE சேவைகள்.
             </p>
           </div>
-          <div className="flex items-center gap-3 bg-slate-950/90 px-4 py-3 rounded-xl border border-amber-500/30">
+          <div className="flex items-center gap-3 bg-slate-50 px-4 py-3 rounded-xl border border-emerald-200">
             <span className="text-3xl">🕉️</span>
             <div className="text-xs">
-              <span className="text-amber-400 font-bold block">27 நட்சத்திர & 38 மாவட்டத் தலங்கள்</span>
-              <span className="text-slate-100 text-[11px]">ராசி, நட்சத்திரம் & தெய்வம் வாரியாக AI தேடல்</span>
+              <span className="text-emerald-800 font-bold block">27 நட்சத்திர & 38 மாவட்டத் தலங்கள்</span>
+              <span className="text-slate-700 text-[11px]">ராசி, நட்சத்திரம் & தெய்வம் வாரியாக AI தேடல்</span>
             </div>
           </div>
         </div>
 
         {/* இன்றைய சுப நேரம், ராகு காலம் & எமகண்டம் பார் */}
-        <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5 bg-slate-950/90 p-3.5 rounded-2xl border border-amber-500/20 text-xs">
-          <div className="bg-slate-900/90 p-2.5 rounded-xl border border-emerald-500/30">
-            <span className="text-[10px] text-emerald-400 font-bold block">✨ இன்று ({todayTiming.day}) சுப நேரம்:</span>
-            <span className="text-white font-bold mt-0.5 block">{todayTiming.good}</span>
+        <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-emerald-200 text-xs">
+          <div className="bg-white shadow-sm p-2.5 rounded-xl border border-emerald-200">
+            <span className="text-[10px] text-emerald-700 font-bold block">✨ இன்று ({todayTiming.day}) சுப நேரம்:</span>
+            <span className="text-slate-900 font-bold mt-0.5 block">{todayTiming.good}</span>
           </div>
-          <div className="bg-slate-900/90 p-2.5 rounded-xl border border-rose-500/30">
-            <span className="text-[10px] text-rose-400 font-bold block">⛔ ராகு காலம்:</span>
-            <span className="text-rose-200 font-bold mt-0.5 block">{todayTiming.rahu}</span>
+          <div className="bg-white shadow-sm p-2.5 rounded-xl border border-emerald-200">
+            <span className="text-[10px] text-emerald-800 font-bold block">⛔ ராகு காலம்:</span>
+            <span className="text-emerald-800 font-bold mt-0.5 block">{todayTiming.rahu}</span>
           </div>
-          <div className="bg-slate-900/90 p-2.5 rounded-xl border border-amber-500/30">
-            <span className="text-[10px] text-amber-400 font-bold block">⚠️ எமகண்டம்:</span>
-            <span className="text-amber-200 font-bold mt-0.5 block">{todayTiming.yama}</span>
+          <div className="bg-white shadow-sm p-2.5 rounded-xl border border-emerald-200">
+            <span className="text-[10px] text-emerald-800 font-bold block">⚠️ எமகண்டம்:</span>
+            <span className="text-emerald-800 font-bold mt-0.5 block">{todayTiming.yama}</span>
           </div>
-          <div className="bg-slate-900/90 p-2.5 rounded-xl border border-blue-500/30">
-            <span className="text-[10px] text-blue-400 font-bold block">🌟 குளிகை (சுப வளர்ச்சி):</span>
-            <span className="text-blue-200 font-bold mt-0.5 block">{todayTiming.kuligai}</span>
+          <div className="bg-white shadow-sm p-2.5 rounded-xl border border-emerald-200">
+            <span className="text-[10px] text-emerald-700 font-bold block">🌟 குளிகை (சுப வளர்ச்சி):</span>
+            <span className="text-emerald-700 font-bold mt-0.5 block">{todayTiming.kuligai}</span>
           </div>
         </div>
 
         {/* 2. நேவிகேஷன் டேப்கள் (6 டேப்கள்) */}
-        <div className="flex flex-wrap gap-2 mt-6 border-b border-slate-800 pb-4">
+        <div className="flex flex-wrap gap-2 mt-6 border-b border-slate-200 pb-4">
           <button
             type="button"
             onClick={() => setActiveTab('radar')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'radar' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'radar' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🎯 1. பரிகார ரேடார் (தோஷம் & பிரார்த்தனை)
@@ -265,7 +265,7 @@ ${
             type="button"
             onClick={() => setActiveTab('ai_guide')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'ai_guide' ? 'bg-indigo-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'ai_guide' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🤖 2. 12 ராசி-27 நட்சத்திரம் & 38 மாவட்ட கோவில்கள் (AI)
@@ -274,7 +274,7 @@ ${
             type="button"
             onClick={() => setActiveTab('circuits')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'circuits' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'circuits' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🛕 3. புனித சுற்றுப்பாதைகள் (நவகிரகம் / அறுபடை / பஞ்சபூதம்)
@@ -283,7 +283,7 @@ ${
             type="button"
             onClick={() => setActiveTab('itinerary')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'itinerary' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'itinerary' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             ⏱️ 4. 2-நாள் &apos;ஜீரோ டிராஃபிக்&apos; ரூட் பிளானர்
@@ -292,7 +292,7 @@ ${
             type="button"
             onClick={() => setActiveTab('hrce')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'hrce' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'hrce' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🏛️ 5. HR&CE அரசு தேவஸ்தான சேவைகள்
@@ -301,7 +301,7 @@ ${
             type="button"
             onClick={() => setActiveTab('poosari')}
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'poosari' ? 'bg-amber-600 text-white shadow-lg' : 'bg-slate-900 text-slate-100 hover:text-white border border-slate-800'
+              activeTab === 'poosari' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🙏 6. கிராமப் பூசாரிகள் நலன் & கோவில் உதவி
@@ -314,13 +314,13 @@ ${
           {activeTab === 'radar' && (
             <div className="space-y-6">
               <div>
-                <label className="block text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2">
                   உங்கள் தற்போதைய தேவை அல்லது தோஷப் பரிகாரத்தைத் தேர்ந்தெடுக்கவும்:
                 </label>
                 <select
                   value={selectedDosha}
                   onChange={(e) => setSelectedDosha(e.target.value)}
-                  className="w-full md:w-2/3 bg-slate-900 border border-amber-500/40 rounded-xl px-4 py-2.5 text-sm text-white font-bold focus:outline-none focus:border-amber-400"
+                  className="w-full md:w-2/3 bg-white shadow-sm border border-emerald-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 font-bold focus:outline-none focus:border-emerald-200"
                 >
                   {DOSHA_RADAR.map((item) => (
                     <option key={item.id} value={item.id}>
@@ -330,14 +330,14 @@ ${
                 </select>
               </div>
 
-              <div className="rounded-2xl border border-amber-500/40 bg-slate-950 p-5 md:p-6 space-y-4 shadow-xl">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div className="rounded-2xl border border-emerald-200 bg-slate-50 p-5 md:p-6 space-y-4 shadow-xl">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4">
                   <div>
-                    <span className="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-500/30 rounded">
+                    <span className="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">
                       பரிந்துரைக்கப்படும் முதன்மை பரிகார க்ஷேத்திரம்
                     </span>
-                    <h3 className="text-xl font-black text-white mt-1.5">{matchedDosha.temple}</h3>
-                    <span className="text-xs text-amber-400 font-semibold">📍 இடம்: {matchedDosha.place}</span>
+                    <h3 className="text-xl font-black text-slate-900 mt-1.5">{matchedDosha.temple}</h3>
+                    <span className="text-xs text-emerald-800 font-semibold">📍 இடம்: {matchedDosha.place}</span>
                   </div>
                   <button
                     type="button"
@@ -348,30 +348,30 @@ ${
                       });
                       document.getElementById('spiritual-crm-form')?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-lg transition-all cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-lg transition-all cursor-pointer"
                   >
                     இக்கோவிலுக்கு கார் & தரிசனம் முன்பதிவு ↗
                   </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                  <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                    <span className="text-slate-100 block text-[10px] uppercase">செய்ய வேண்டிய பூஜை:</span>
-                    <span className="font-bold text-white mt-0.5 block">{matchedDosha.pooja}</span>
+                  <div className="bg-white shadow-sm p-3.5 rounded-xl border border-slate-200">
+                    <span className="text-slate-700 block text-[10px] uppercase">செய்ய வேண்டிய பூஜை:</span>
+                    <span className="font-bold text-slate-900 mt-0.5 block">{matchedDosha.pooja}</span>
                   </div>
-                  <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                    <span className="text-slate-100 block text-[10px] uppercase">உகந்த நாள் & காலம்:</span>
-                    <span className="font-bold text-amber-300 mt-0.5 block">{matchedDosha.bestDay}</span>
+                  <div className="bg-white shadow-sm p-3.5 rounded-xl border border-slate-200">
+                    <span className="text-slate-700 block text-[10px] uppercase">உகந்த நாள் & காலம்:</span>
+                    <span className="font-bold text-emerald-800 mt-0.5 block">{matchedDosha.bestDay}</span>
                   </div>
-                  <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                    <span className="text-slate-100 block text-[10px] uppercase">முக்கிய வழிகாட்டல்:</span>
-                    <span className="font-bold text-emerald-400 mt-0.5 block">{matchedDosha.note}</span>
+                  <div className="bg-white shadow-sm p-3.5 rounded-xl border border-slate-200">
+                    <span className="text-slate-700 block text-[10px] uppercase">முக்கிய வழிகாட்டல்:</span>
+                    <span className="font-bold text-emerald-700 mt-0.5 block">{matchedDosha.note}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="border border-slate-800 rounded-xl overflow-hidden">
-                <div className="bg-slate-900 px-4 py-2.5 text-xs font-bold text-slate-300 border-b border-slate-800">
+              <div className="border border-slate-200 rounded-xl overflow-hidden">
+                <div className="bg-white shadow-sm px-4 py-2.5 text-xs font-bold text-slate-600 border-b border-slate-200">
                   அனைத்து முக்கிய பரிகாரத் தலங்கள் ஒரு பார்வையில்:
                 </div>
                 <div className="divide-y divide-slate-800 text-xs">
@@ -379,15 +379,15 @@ ${
                     <div
                       key={d.id}
                       onClick={() => setSelectedDosha(d.id)}
-                      className="p-3 bg-slate-950 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-slate-900/60 transition-colors cursor-pointer"
+                      className="p-3 bg-slate-50 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-white shadow-sm transition-colors cursor-pointer"
                     >
                       <div>
-                        <span className="font-bold text-white block">{d.label}</span>
-                        <span className="text-slate-100 text-[11px]">
+                        <span className="font-bold text-slate-900 block">{d.label}</span>
+                        <span className="text-slate-700 text-[11px]">
                           🛕 {d.temple} ({d.place})
                         </span>
                       </div>
-                      <span className="text-amber-400 font-semibold text-[11px] whitespace-nowrap">✨ {d.pooja}</span>
+                      <span className="text-emerald-800 font-semibold text-[11px] whitespace-nowrap">✨ {d.pooja}</span>
                     </div>
                   ))}
                 </div>
@@ -398,13 +398,13 @@ ${
           {/* TAB 2: 12 ராசி-27 நட்சத்திரம் & 38 மாவட்ட கோவில்கள் AI Explorer */}
           {activeTab === 'ai_guide' && (
             <div className="space-y-6">
-              <div className="bg-slate-950 p-5 rounded-2xl border border-indigo-500/30 space-y-4">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-black text-indigo-300">
+                    <h3 className="text-base font-black text-emerald-700">
                       🤖 12 ராசி - 27 நட்சத்திரப் பரிகார & 38 மாவட்ட திருக்கோவில்கள் (AI Explorer)
                     </h3>
-                    <p className="text-xs text-slate-300 mt-0.5">
+                    <p className="text-xs text-slate-600 mt-0.5">
                       உங்கள் ராசி + நட்சத்திரம் அல்லது 38 மாவட்டங்களில் ஒன்றைத் தேர்வு செய்தால், தமிழ்நாட்டில் உள்ள உரிய பரிகார & பிரசித்தி பெற்ற திருக்கோயில்கள் உடனே கிடைக்கும்.
                     </p>
                   </div>
@@ -412,7 +412,7 @@ ${
                     type="button"
                     onClick={() => handleGetAiSpiritualGuide()}
                     disabled={isAiLoading}
-                    className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg cursor-pointer shrink-0"
+                    className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-lg cursor-pointer shrink-0"
                   >
                     {isAiLoading ? 'கோவில்கள் ஆய்வு நடக்கிறது... ⚡' : '✨ கோவில்கள் பட்டியல் பெறுக'}
                   </button>
@@ -421,11 +421,11 @@ ${
                 {/* 4-அடுக்கு ஸ்மார்ட் ஃபில்டர் (மாவட்டம் + தெய்வம் + 12 ராசி + 27 நட்சத்திரம்) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                   <div>
-                    <label className="text-amber-400 font-bold block mb-1">1. மாவட்டம் / தமிழ்நாடு:</label>
+                    <label className="text-emerald-800 font-bold block mb-1">1. மாவட்டம் / தமிழ்நாடு:</label>
                     <select
                       value={selectedDistrict38}
                       onChange={(e) => setSelectedDistrict38(e.target.value)}
-                      className="w-full bg-slate-900 border border-indigo-500/40 rounded-xl px-3 py-2 text-white font-bold"
+                      className="w-full bg-white shadow-sm border border-emerald-200 rounded-xl px-3 py-2 text-slate-900 font-bold"
                     >
                       {TN_38_DISTRICTS.map((dist) => (
                         <option key={dist} value={dist}>
@@ -436,11 +436,11 @@ ${
                   </div>
 
                   <div>
-                    <label className="text-emerald-400 font-bold block mb-1">2. தெய்வம் / பிரிவு ஃபில்டர்:</label>
+                    <label className="text-emerald-700 font-bold block mb-1">2. தெய்வம் / பிரிவு ஃபில்டர்:</label>
                     <select
                       value={selectedDeity}
                       onChange={(e) => setSelectedDeity(e.target.value)}
-                      className="w-full bg-slate-900 border border-emerald-500/40 rounded-xl px-3 py-2 text-white font-bold"
+                      className="w-full bg-white shadow-sm border border-emerald-200 rounded-xl px-3 py-2 text-slate-900 font-bold"
                     >
                       {DEITY_FILTERS.map((deity) => (
                         <option key={deity.id} value={deity.label}>
@@ -451,7 +451,7 @@ ${
                   </div>
 
                   <div>
-                    <label className="text-pink-400 font-bold block mb-1">3. ராசி தேர்வு (12 ராசிகள்):</label>
+                    <label className="text-emerald-800 font-bold block mb-1">3. ராசி தேர்வு (12 ராசிகள்):</label>
                     <select
                       value={selectedRasi38}
                       onChange={(e) => {
@@ -460,7 +460,7 @@ ${
                         const firstNak = RASI_NAKSHATRA_MAP[newRasi]?.[0] || 'அனைத்து நட்சத்திரங்களும்';
                         setSelectedNakshatra38(firstNak);
                       }}
-                      className="w-full bg-slate-900 border border-pink-500/40 rounded-xl px-3 py-2 text-white font-bold"
+                      className="w-full bg-white shadow-sm border border-emerald-200 rounded-xl px-3 py-2 text-slate-900 font-bold"
                     >
                       {RASI_LIST.map((rasi) => (
                         <option key={rasi} value={rasi}>
@@ -471,11 +471,11 @@ ${
                   </div>
 
                   <div>
-                    <label className="text-cyan-400 font-bold block mb-1">4. நட்சத்திரம் (27 நட்சத்திரங்கள்):</label>
+                    <label className="text-emerald-700 font-bold block mb-1">4. நட்சத்திரம் (27 நட்சத்திரங்கள்):</label>
                     <select
                       value={selectedNakshatra38}
                       onChange={(e) => setSelectedNakshatra38(e.target.value)}
-                      className="w-full bg-slate-900 border border-cyan-500/40 rounded-xl px-3 py-2 text-white font-bold"
+                      className="w-full bg-white shadow-sm border border-emerald-200 rounded-xl px-3 py-2 text-slate-900 font-bold"
                     >
                       {availableNakshatras.map((nak) => (
                         <option key={nak} value={nak}>
@@ -488,7 +488,7 @@ ${
 
                 {/* தெய்வம் வாரியான விரைவு ஃபில்டர் பட்டன்கள் */}
                 <div className="flex flex-wrap gap-2 text-[11px] pt-1">
-                  <span className="text-slate-400 py-1 font-semibold">உடனடித் தேர்வு:</span>
+                  <span className="text-slate-500 py-1 font-semibold">உடனடித் தேர்வு:</span>
                   {DEITY_FILTERS.map((deity) => (
                     <button
                       key={deity.id}
@@ -499,8 +499,8 @@ ${
                       }}
                       className={`px-3 py-1 rounded-lg border transition cursor-pointer font-semibold ${
                         selectedDeity === deity.label
-                          ? 'bg-indigo-600 text-white border-indigo-400'
-                          : 'bg-slate-900 hover:bg-indigo-950 text-indigo-300 border-slate-700'
+                          ? 'bg-emerald-700 text-white border-emerald-200'
+                          : 'bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border-slate-200'
                       }`}
                     >
                       {deity.label}
@@ -509,7 +509,7 @@ ${
                 </div>
 
                 {aiGuideText && (
-                  <div className="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs text-slate-100 whitespace-pre-line leading-relaxed">
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
                     {aiGuideText}
                   </div>
                 )}
@@ -518,25 +518,25 @@ ${
               {/* தினசரி காயத்ரி & போற்றி மந்திரங்கள் */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {SACRED_MANTRAS.map((m, idx) => (
-                  <div key={idx} className="bg-slate-950 p-4 rounded-2xl border border-amber-500/20 space-y-2">
-                    <h4 className="text-xs font-bold text-amber-400">{m.deity}</h4>
-                    <p className="text-xs font-semibold text-white bg-slate-900 p-3 rounded-xl border border-slate-800 leading-relaxed">
+                  <div key={idx} className="bg-slate-50 p-4 rounded-2xl border border-emerald-200 space-y-2">
+                    <h4 className="text-xs font-bold text-emerald-800">{m.deity}</h4>
+                    <p className="text-xs font-semibold text-slate-900 bg-white shadow-sm p-3 rounded-xl border border-slate-200 leading-relaxed">
                       {m.mantra}
                     </p>
-                    <p className="text-[11px] text-emerald-400">✨ பலன்: {m.benefit}</p>
+                    <p className="text-[11px] text-emerald-700">✨ பலன்: {m.benefit}</p>
                   </div>
                 ))}
               </div>
 
               {/* முக்கிய விரத நாட்கள் */}
-              <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3">
-                <h4 className="text-xs font-bold text-amber-400">📅 மாதாந்திர முக்கிய விரத நாட்கள் & பலன்கள்</h4>
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                <h4 className="text-xs font-bold text-emerald-800">📅 மாதாந்திர முக்கிய விரத நாட்கள் & பலன்கள்</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   {VRATHAM_GUIDE.map((v, idx) => (
-                    <div key={idx} className="bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-1">
-                      <div className="font-bold text-white">{v.name}</div>
-                      <div className="text-[11px] text-amber-300">🕒 {v.time}</div>
-                      <div className="text-[11px] text-slate-300">{v.benefit}</div>
+                    <div key={idx} className="bg-white shadow-sm p-3 rounded-xl border border-slate-200 space-y-1">
+                      <div className="font-bold text-slate-900">{v.name}</div>
+                      <div className="text-[11px] text-emerald-800">🕒 {v.time}</div>
+                      <div className="text-[11px] text-slate-600">{v.benefit}</div>
                     </div>
                   ))}
                 </div>
@@ -547,12 +547,12 @@ ${
           {/* TAB 3: புனித சுற்றுப்பாதைகள் */}
           {activeTab === 'circuits' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
+              <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
                 <button
                   type="button"
                   onClick={() => setCircuitType('navagraha')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    circuitType === 'navagraha' ? 'bg-amber-600 text-white' : 'bg-slate-900 text-slate-100'
+                    circuitType === 'navagraha' ? 'bg-emerald-700 text-white' : 'bg-white shadow-sm text-slate-700'
                   }`}
                 >
                   ☀️ நவகிரகத் தலங்கள் (கும்பகோணம் & மயிலாடுதுறை)
@@ -561,7 +561,7 @@ ${
                   type="button"
                   onClick={() => setCircuitType('murugan')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    circuitType === 'murugan' ? 'bg-amber-600 text-white' : 'bg-slate-900 text-slate-100'
+                    circuitType === 'murugan' ? 'bg-emerald-700 text-white' : 'bg-white shadow-sm text-slate-700'
                   }`}
                 >
                   🦚 அறுபடை வீடுகள் (முருகன் க்ஷேத்திரங்கள்)
@@ -570,7 +570,7 @@ ${
                   type="button"
                   onClick={() => setCircuitType('panchabhootham')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    circuitType === 'panchabhootham' ? 'bg-amber-600 text-white' : 'bg-slate-900 text-slate-100'
+                    circuitType === 'panchabhootham' ? 'bg-emerald-700 text-white' : 'bg-white shadow-sm text-slate-700'
                   }`}
                 >
                   🔥 பஞ்சபூத ஸ்தலங்கள் (சிவன் லிங்கங்கள்)
@@ -582,27 +582,27 @@ ${
                   {TEMPLE_CIRCUITS.navagraha.map((item) => (
                     <div
                       key={item.id}
-                      className="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-amber-500/50 transition-all space-y-2.5"
+                      className="bg-slate-50 p-4 rounded-xl border border-slate-200 hover:border-emerald-200 transition-all space-y-2.5"
                     >
                       <div className="flex justify-between items-start">
-                        <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 bg-amber-950 text-amber-300 border border-amber-500/30 rounded">
+                        <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded">
                           {item.planet}
                         </span>
-                        <span className="text-[10px] text-emerald-400 font-semibold">{item.specialDay}</span>
+                        <span className="text-[10px] text-emerald-700 font-semibold">{item.specialDay}</span>
                       </div>
-                      <h4 className="text-sm font-black text-white">{item.name}</h4>
-                      <p className="text-[11px] text-slate-100">📍 {item.place}</p>
-                      <div className="text-[11px] bg-slate-900 p-2 rounded border border-slate-800/80 space-y-1">
+                      <h4 className="text-sm font-black text-slate-900">{item.name}</h4>
+                      <p className="text-[11px] text-slate-700">📍 {item.place}</p>
+                      <div className="text-[11px] bg-white shadow-sm p-2 rounded border border-slate-200 space-y-1">
                         <div>
-                          <span className="text-slate-200">மூலவர்:</span>{' '}
-                          <span className="text-slate-300 font-semibold">{item.deity}</span>
+                          <span className="text-slate-700">மூலவர்:</span>{' '}
+                          <span className="text-slate-600 font-semibold">{item.deity}</span>
                         </div>
                         <div>
-                          <span className="text-slate-200">நடை நேரம்:</span>{' '}
-                          <span className="text-amber-300">{item.timing}</span>
+                          <span className="text-slate-700">நடை நேரம்:</span>{' '}
+                          <span className="text-emerald-800">{item.timing}</span>
                         </div>
                       </div>
-                      <p className="text-[10px] text-slate-100 leading-relaxed italic border-t border-slate-900 pt-1.5">
+                      <p className="text-[10px] text-slate-700 leading-relaxed italic border-t border-slate-200 pt-1.5">
                         💡 {item.highlight}
                       </p>
                     </div>
@@ -613,16 +613,16 @@ ${
               {circuitType === 'murugan' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {TEMPLE_CIRCUITS.murugan.map((m) => (
-                    <div key={m.id} className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+                    <div key={m.id} className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
                       <div className="flex justify-between items-center">
-                        <span className="text-xs font-bold text-amber-400">{m.padai}</span>
-                        <span className="text-[11px] text-slate-100">📍 {m.place}</span>
+                        <span className="text-xs font-bold text-emerald-800">{m.padai}</span>
+                        <span className="text-[11px] text-slate-700">📍 {m.place}</span>
                       </div>
-                      <h4 className="text-sm font-black text-white">{m.name}</h4>
-                      <div className="text-xs text-slate-300 bg-slate-900 p-2 rounded">
-                        🕒 நடை நேரம்: <span className="text-emerald-400 font-semibold">{m.timing}</span>
+                      <h4 className="text-sm font-black text-slate-900">{m.name}</h4>
+                      <div className="text-xs text-slate-600 bg-white shadow-sm p-2 rounded">
+                        🕒 நடை நேரம்: <span className="text-emerald-700 font-semibold">{m.timing}</span>
                       </div>
-                      <p className="text-xs text-slate-100 leading-relaxed">🌟 {m.highlight}</p>
+                      <p className="text-xs text-slate-700 leading-relaxed">🌟 {m.highlight}</p>
                     </div>
                   ))}
                 </div>
@@ -633,18 +633,18 @@ ${
                   {TEMPLE_CIRCUITS.panchabhootham.map((pb) => (
                     <div
                       key={pb.id}
-                      className="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                      className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3"
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 text-[10px] font-black bg-blue-950 text-cyan-300 border border-blue-500/30 rounded">
+                          <span className="px-2 py-0.5 text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 rounded">
                             {pb.element}
                           </span>
-                          <h4 className="text-sm font-black text-white">{pb.temple}</h4>
+                          <h4 className="text-sm font-black text-slate-900">{pb.temple}</h4>
                         </div>
-                        <p className="text-xs text-amber-400 font-semibold">லிங்கம்: {pb.lingam}</p>
-                        <p className="text-xs text-slate-100">நடை நேரம்: {pb.timing}</p>
-                        <p className="text-xs text-emerald-400 font-medium">✨ {pb.highlight}</p>
+                        <p className="text-xs text-emerald-800 font-semibold">லிங்கம்: {pb.lingam}</p>
+                        <p className="text-xs text-slate-700">நடை நேரம்: {pb.timing}</p>
+                        <p className="text-xs text-emerald-700 font-medium">✨ {pb.highlight}</p>
                       </div>
                     </div>
                   ))}
@@ -656,8 +656,8 @@ ${
           {/* TAB 4: 2-நாள் 'ஜீரோ டிராஃபிக்' ரூட் பிளானர் */}
           {activeTab === 'itinerary' && (
             <div className="space-y-5">
-              <div className="p-3.5 bg-amber-950/30 border border-amber-500/30 rounded-xl text-xs text-slate-300 space-y-1">
-                <span className="text-amber-400 font-bold block">💡 நவகிரக யாத்திரை ரகசியம் (Zero-Wasted Kilometers):</span>
+              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-slate-600 space-y-1">
+                <span className="text-emerald-800 font-bold block">💡 நவகிரக யாத்திரை ரகசியம் (Zero-Wasted Kilometers):</span>
                 <p>
                   கிராமப்புற நவகிரகக் கோவில்கள் <strong>மதியம் 12:30 மணி முதல் மாலை 4:00 மணி வரை நடை சாத்தப்படும்</strong>.
                   தவறான வரிசையில் சென்றால் நடுவழியில் காத்திருக்க நேரிடும். கீழே கொடுக்கப்பட்டுள்ள 2 நாள் கால அட்டவணை
@@ -667,20 +667,20 @@ ${
 
               <div className="space-y-4">
                 {KUMB_ITINERARY.map((plan, idx) => (
-                  <div key={idx} className="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
-                    <div className="bg-slate-900/90 px-4 py-2.5 font-bold text-xs text-amber-400 border-b border-slate-800">
+                  <div key={idx} className="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                    <div className="bg-white shadow-sm px-4 py-2.5 font-bold text-xs text-emerald-800 border-b border-slate-200">
                       {plan.day}
                     </div>
                     <div className="divide-y divide-slate-900 text-xs">
                       {plan.slots.map((s, sIdx) => (
                         <div
                           key={sIdx}
-                          className="p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-slate-900/40"
+                          className="p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-white shadow-sm"
                         >
-                          <div className="w-48 text-emerald-400 font-bold tracking-tight">⏱️ {s.time}</div>
+                          <div className="w-48 text-emerald-700 font-bold tracking-tight">⏱️ {s.time}</div>
                           <div className="flex-1">
-                            <span className="font-bold text-white block">{s.temple}</span>
-                            <span className="text-slate-100 text-[11px]">{s.note}</span>
+                            <span className="font-bold text-slate-900 block">{s.temple}</span>
+                            <span className="text-slate-700 text-[11px]">{s.note}</span>
                           </div>
                         </div>
                       ))}
@@ -694,15 +694,15 @@ ${
           {/* TAB 5: HR&CE நேரடி அரசு தேவஸ்தான கவுண்ட்டர் */}
           {activeTab === 'hrce' && (
             <div className="space-y-4">
-              <div className="text-xs text-slate-300">
+              <div className="text-xs text-slate-600">
                 தமிழக அரசின் இந்து சமய அறநிலையத்துறையின் (HR&CE) அதிகாரப்பூர்வ இணையதளம் மூலம் இடைத்தரகர்கள் இன்றி
                 பக்தர்கள் நேரடியாகப் பதிவு செய்ய வேண்டிய நேரடி இணைப்புகள்:
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-                  <span className="text-amber-400 font-bold block text-sm">1. சிறப்பு தரிசன டிக்கெட்</span>
-                  <p className="text-slate-100">
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                  <span className="text-emerald-800 font-bold block text-sm">1. சிறப்பு தரிசன டிக்கெட்</span>
+                  <p className="text-slate-700">
                     பழனி, திருச்செந்தூர், சமயபுரம், திருத்தணி, மற்றும் திருவண்ணாமலை ₹100/₹200 கட்டண விரைவு தரிசன
                     முன்பதிவு.
                   </p>
@@ -710,15 +710,15 @@ ${
                     href="https://hrce.tn.gov.in"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block pt-1 text-emerald-400 font-bold underline"
+                    className="inline-block pt-1 text-emerald-700 font-bold underline"
                   >
                     அரசு HR&CE போர்ட்டல் செல்ல ↗
                   </a>
                 </div>
 
-                <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-                  <span className="text-amber-400 font-bold block text-sm">2. தேவஸ்தான காட்டேஜ் தங்குமிடம்</span>
-                  <p className="text-slate-100">
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                  <span className="text-emerald-800 font-bold block text-sm">2. தேவஸ்தான காட்டேஜ் தங்குமிடம்</span>
+                  <p className="text-slate-700">
                     அரசு தேவஸ்தான விடுதிகளில் பாதுகாப்பான, குறைந்த கட்டண குடும்ப தங்குமிடம் ஆன்லைனில் முன் கூட்டியே
                     பதிவு செய்யும் முறை.
                   </p>
@@ -726,15 +726,15 @@ ${
                     href="https://hrce.tn.gov.in"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block pt-1 text-emerald-400 font-bold underline"
+                    className="inline-block pt-1 text-emerald-700 font-bold underline"
                   >
                     தேவஸ்தான அறை புக் செய்ய ↗
                   </a>
                 </div>
 
-                <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-                  <span className="text-amber-400 font-bold block text-sm">3. ஒரு நாள் அன்னதானத் திட்டம்</span>
-                  <p className="text-slate-100">
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                  <span className="text-emerald-800 font-bold block text-sm">3. ஒரு நாள் அன்னதானத் திட்டம்</span>
+                  <p className="text-slate-700">
                     உங்கள் பிறந்தநாள் அல்லது திருமண நாளில் பக்தர்களுக்கு முழு நாள் அன்னதானம் வழங்க அரசு ரசீதுடன் கூடிய
                     நேரடி பங்களிப்பு.
                   </p>
@@ -742,7 +742,7 @@ ${
                     href="https://hrce.tn.gov.in"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block pt-1 text-emerald-400 font-bold underline"
+                    className="inline-block pt-1 text-emerald-700 font-bold underline"
                   >
                     அன்னதான பங்களிப்பு ↗
                   </a>
@@ -755,15 +755,15 @@ ${
           {activeTab === 'poosari' && (
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="bg-slate-950 p-5 rounded-xl border border-amber-500/30 space-y-3">
-                  <span className="text-amber-400 font-bold block text-sm">
+                <div className="bg-slate-50 p-5 rounded-xl border border-emerald-200 space-y-3">
+                  <span className="text-emerald-800 font-bold block text-sm">
                     📜 தமிழ்நாடு கிராமக் கோவில் பூசாரிகள் நல வாரியம்
                   </span>
-                  <p className="text-slate-300 leading-relaxed">
+                  <p className="text-slate-600 leading-relaxed">
                     அறநிலையத்துறை கட்டுப்பாட்டில் இல்லாத கிராமப்புற சிறு திருக்கோயில்களில் பணிபுரியும் அர்ச்சகர் மற்றும்
                     பூசாரிகளுக்கு அரசு வழங்கும் நலத்திட்டங்கள்:
                   </p>
-                  <ul className="space-y-1.5 text-slate-100 list-disc list-inside">
+                  <ul className="space-y-1.5 text-slate-700 list-disc list-inside">
                     <li>
                       மாதாந்திர ஓய்வூதியம்: <strong>மாதம் ₹4,000</strong> (60 வயது பூர்த்தியடைந்த பூசாரிகளுக்கு).
                     </li>
@@ -779,20 +779,20 @@ ${
                       });
                       document.getElementById('spiritual-crm-form')?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs cursor-pointer"
                   >
                     பூசாரி நலவாரிய விண்ணப்ப உதவி ↗
                   </button>
                 </div>
 
-                <div className="bg-slate-950 p-5 rounded-xl border border-emerald-500/30 space-y-3">
-                  <span className="text-emerald-400 font-bold block text-sm">🪔 ஒரு கால பூசை ஆதரவு & கோவில் தத்தெடுப்பு</span>
-                  <p className="text-slate-300 leading-relaxed">
+                <div className="bg-slate-50 p-5 rounded-xl border border-emerald-200 space-y-3">
+                  <span className="text-emerald-700 font-bold block text-sm">🪔 ஒரு கால பூசை ஆதரவு & கோவில் தத்தெடுப்பு</span>
+                  <p className="text-slate-600 leading-relaxed">
                     தமிழகத்தில் வருமானமின்றி ஒரு கால பூசை கூட நடைபெறச் சிரமப்படும் கிராமப்புற சிவாலயங்கள் மற்றும் அம்மன்
                     கோவில்களுக்கு தீப எண்ணெய், நெய் மற்றும் பூஜைப் பொருட்களை நேரடியாக அனுப்ப விரும்பும் பக்தர்களை
                     இணைக்கிறோம்.
                   </p>
-                  <div className="bg-slate-900 p-3 rounded-lg border border-slate-800 text-[11px] text-slate-300">
+                  <div className="bg-white shadow-sm p-3 rounded-lg border border-slate-200 text-[11px] text-slate-600">
                     🤝 <strong>நேரடி பங்களிப்பு:</strong> எவ்வித நிர்வாகக் கட்டணமும் இன்றி உங்கள் நிதி நேரடியாக அந்தந்த
                     கிராமக் கோவில் அர்ச்சகரின் வங்கிக் கணக்கிற்கே மாற்றப்படும்.
                   </div>
@@ -816,8 +816,8 @@ ${
         </div>
 
         {/* 4. ஆன்மிக யாத்திரை & தரிசன வழிகாட்டல் படிவம் */}
-        <form id="spiritual-crm-form" onSubmit={handleSubmit} className="mt-8 pt-5 border-t border-slate-800">
-          <div className="text-xs font-bold text-slate-200 mb-2 flex items-center gap-2">
+        <form id="spiritual-crm-form" onSubmit={handleSubmit} className="mt-8 pt-5 border-t border-slate-200">
+          <div className="text-xs font-bold text-slate-700 mb-2 flex items-center gap-2">
             <span>🚗</span> ஆன்மிக யாத்திரை கார், தங்குமிடம் மற்றும் தரிசன முன்பதிவு உதவி:
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
@@ -827,7 +827,7 @@ ${
               required
               value={leadForm.name}
               onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             />
             <input
               type="tel"
@@ -836,19 +836,19 @@ ${
               placeholder="வாட்ஸ்அப் எண் *"
               value={leadForm.phone}
               onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value.replace(/\D/g, '') })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             />
             <input
               type="text"
               placeholder="ஊர் / மாவட்டம் (எ.கா: சென்னை / மதுரை)"
               value={leadForm.district}
               onChange={(e) => setLeadForm({ ...leadForm, district: e.target.value })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             />
             <select
               value={leadForm.need}
               onChange={(e) => setLeadForm({ ...leadForm, need: e.target.value })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-600 focus:outline-none focus:border-emerald-200"
             >
               <option value="நவகிரக யாத்திரை கார் & வழிகாட்டி">🚗 நவகிரக யாத்திரை கார் & பிளான்</option>
               <option value="அறுபடை வீடு ஆன்மிக டூர்">🦚 அறுபடை வீடு ஆன்மிக டூர்</option>
@@ -864,14 +864,14 @@ ${
               placeholder="பயணிகள் எண்ணிக்கை (எ.கா: குடும்பத்துடன் 5 நபர்கள்)"
               value={leadForm.members}
               onChange={(e) => setLeadForm({ ...leadForm, members: e.target.value })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             />
             <input
               type="text"
               placeholder="உத்தேச பயண தேதி (எ.கா: அடுத்த மாதம் முதல் வாரம்)"
               value={leadForm.date}
               onChange={(e) => setLeadForm({ ...leadForm, date: e.target.value })}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+              className="bg-white shadow-sm border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-200"
             />
           </div>
 
@@ -879,7 +879,7 @@ ${
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs shadow-lg shadow-amber-950/40 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-6 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-slate-900 font-bold text-xs shadow-lg shadow-amber-950/40 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               {loading ? 'தயாராகிறது...' : 'ஆன்மிக வழிகாட்டல் பெற (WhatsApp) ↗'}
             </button>
@@ -894,14 +894,14 @@ ${
             if (setCurrentModule) setCurrentModule('jobs');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 hover:border-blue-500/50 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
+          className="rounded-xl border border-slate-200 bg-white shadow-sm hover:bg-white shadow-sm hover:border-emerald-200 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
         >
           <span className="text-2xl block group-hover:scale-110 transition-transform">🚗</span>
-          <h4 className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">
+          <h4 className="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
             ஆன்மிக டிராவல்ஸ் ஓட்டுநர்கள்
           </h4>
-          <p className="text-xs text-slate-100">கும்பகோணம், திருச்சி, மதுரை உள்ளூர் கோவில் வழிகாட்டி மற்றும் ஓட்டுநர்கள்.</p>
-          <span className="text-[11px] text-blue-400 font-bold block pt-1 underline">Jobs Hub செல்ல ↗</span>
+          <p className="text-xs text-slate-700">கும்பகோணம், திருச்சி, மதுரை உள்ளூர் கோவில் வழிகாட்டி மற்றும் ஓட்டுநர்கள்.</p>
+          <span className="text-[11px] text-emerald-700 font-bold block pt-1 underline">Jobs Hub செல்ல ↗</span>
         </div>
 
         <div
@@ -909,14 +909,14 @@ ${
             if (setCurrentModule) setCurrentModule('astrology');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 hover:border-purple-500/50 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
+          className="rounded-xl border border-slate-200 bg-white shadow-sm hover:bg-white shadow-sm hover:border-emerald-200 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
         >
           <span className="text-2xl block group-hover:scale-110 transition-transform">🔮</span>
-          <h4 className="text-sm font-bold text-white group-hover:text-purple-400 transition-colors">
+          <h4 className="text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
             AI ஜோதிடம் & ஜாதக ஆய்வு
           </h4>
-          <p className="text-xs text-slate-100">உங்கள் தசா புக்திக்கு ஏற்ற இஷ்ட தெய்வம் மற்றும் கிரக பரிகாரங்களை அறிய.</p>
-          <span className="text-[11px] text-purple-400 font-bold block pt-1 underline">ஜோதிட மையம் செல்ல ↗</span>
+          <p className="text-xs text-slate-700">உங்கள் தசா புக்திக்கு ஏற்ற இஷ்ட தெய்வம் மற்றும் கிரக பரிகாரங்களை அறிய.</p>
+          <span className="text-[11px] text-emerald-800 font-bold block pt-1 underline">ஜோதிட மையம் செல்ல ↗</span>
         </div>
 
         <div
@@ -924,14 +924,14 @@ ${
             if (setCurrentModule) setCurrentModule('tourism');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="rounded-xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 hover:border-emerald-500/50 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
+          className="rounded-xl border border-slate-200 bg-white shadow-sm hover:bg-white shadow-sm hover:border-emerald-200 p-4 space-y-2 cursor-pointer transition-all duration-300 hover:scale-[1.02] group shadow-lg"
         >
           <span className="text-2xl block group-hover:scale-110 transition-transform">🗺️</span>
-          <h4 className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+          <h4 className="text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
             தமிழ்நாடு சுற்றுலா & தங்கும் விடுதி
           </h4>
-          <p className="text-xs text-slate-100">குடும்பச் சுற்றுலா திட்டங்கள், TTDC விடுதிகள் மற்றும் பயண வழித்தடங்கள்.</p>
-          <span className="text-[11px] text-emerald-400 font-bold block pt-1 underline">சுற்றுலா மையம் செல்ல ↗</span>
+          <p className="text-xs text-slate-700">குடும்பச் சுற்றுலா திட்டங்கள், TTDC விடுதிகள் மற்றும் பயண வழித்தடங்கள்.</p>
+          <span className="text-[11px] text-emerald-700 font-bold block pt-1 underline">சுற்றுலா மையம் செல்ல ↗</span>
         </div>
       </div>
     </div>
