@@ -2669,7 +2669,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
             onClick={() => setCurrentModule('insurance')}
             className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${currentModule === 'insurance'
                 ? 'text-emerald-400 font-bold scale-105'
-                : 'text-slate-100 hover:text-slate-800'
+                : 'text-slate-900 hover:text-slate-800'
               }`}
           >
             <span className="text-lg">🛡️</span>
