@@ -83,7 +83,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto my-8 p-6 bg-white border border-slate-200 rounded-3xl backdrop-blur-xl shadow-2xl text-slate-100">
+    <div className="w-full max-w-5xl mx-auto my-8 p-6 bg-white border border-slate-200 rounded-3xl backdrop-blur-xl shadow-2xl text-slate-900">
       {/* தலைப்பு பகுதி */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 pb-5">
         <div>
@@ -132,14 +132,14 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
               className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer ${
                 isActive
                   ? 'bg-emerald-500/15 border-emerald-500 text-slate-900 shadow-lg shadow-emerald-500/10'
-                  : 'bg-slate-100/40 border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+                  : 'bg-white border-slate-200 text-slate-800 hover:bg-emerald-50/40 hover:border-emerald-300 hover:text-slate-900'
               }`}
             >
               <span
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full border mb-1.5 inline-block ${
                   isActive
-                    ? 'bg-emerald-500/20 border-emerald-300 text-emerald-800'
-                    : 'bg-slate-200/40 border-slate-200 text-slate-500'
+                    ? 'bg-emerald-100 border-emerald-300 text-emerald-900'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 }`}
               >
                 {category.badge}
@@ -207,7 +207,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
                 <button
                   type="button"
                   onClick={(e) => triggerFileInput(e, doc.id)}
-                  className="text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-600 px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow cursor-pointer"
+                  className="text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow cursor-pointer"
                 >
                   📤 {fileName ? 'மாற்றுக' : 'பதிவேற்றுக'}
                 </button>
@@ -251,7 +251,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
         <button
           type="button"
           onClick={() => window.print()}
-          className="bg-slate-100 hover:bg-slate-200 text-slate-100 border border-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
+          className="bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
         >
           <span>🖨️</span> A4 PDF பிரிண்ட்
         </button>
