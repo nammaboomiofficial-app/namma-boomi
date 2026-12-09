@@ -99,34 +99,34 @@ export default function FinanceModule() {
   return (
     <div className="w-full space-y-6 text-left">
       {/* 1. ஹெடர் & உடனடி விண்ணப்ப பார் */}
-      <div className="rounded-2xl border border-blue-500/30 bg-gradient-to-b from-blue-950/60 via-slate-900/90 to-slate-950 p-5 md:p-7 shadow-xl backdrop-blur-md">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800">
+      <div className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white via-emerald-50/40 to-white p-5 md:p-7 shadow-xl backdrop-blur-md">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
           <div>
-            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-full">
+            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full">
               360° Smart Financial Desk • வங்கி • NBFC • RBI Digital Loan Apps
             </span>
-            <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight mt-2">
+            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight mt-2">
               உடனடி கடன் & நிதி வழிகாட்டல் மையம் (360° Loan Hub)
             </h2>
-            <p className="text-slate-300 text-xs md:text-sm mt-1 max-w-2xl">
+            <p className="text-slate-600 text-xs md:text-sm mt-1 max-w-2xl">
               பொதுத்துறை & தனியார் வங்கிகள், முன்னணி NBFC நிறுவனங்கள் மற்றும் RBI அங்கீகரிக்கப்பட்ட டிஜிட்டல் கடன் செயலிகளின் முழுமையான ஒப்பீடு.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 text-[11px] text-slate-300">
-            <span className="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg">🛡️ 100% RBI Registered</span>
-            <span className="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg">🚫 முன் கட்டணம் இல்லை</span>
+          <div className="flex flex-wrap gap-2 text-[11px] text-slate-600">
+            <span className="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">🛡️ 100% RBI Registered</span>
+            <span className="bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">🚫 முன் கட்டணம் இல்லை</span>
           </div>
         </div>
 
         {/* விரைவு விண்ணப்ப பார் */}
-        <div className="mt-5 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-col lg:flex-row items-center gap-3">
+        <div className="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col lg:flex-row items-center gap-3">
           <div className="flex-1 w-full">
-            <label className="block text-[11px] font-medium text-slate-300 mb-1">கடன் வகை (9 பிரிவுகள்):</label>
+            <label className="block text-[11px] font-medium text-slate-600 mb-1">கடன் வகை (9 பிரிவுகள்):</label>
             <select
               value={selectedLoan}
               onChange={(e) => setSelectedLoan(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600"
             >
               {LOAN_CARDS.map((c) => (
                 <option key={c.id} value={c.title}>
@@ -137,7 +137,7 @@ export default function FinanceModule() {
           </div>
 
           <div className="w-full lg:w-56">
-            <label className="block text-[11px] font-medium text-slate-300 mb-1">வாட்ஸ்அப் எண் (10 இலக்கம்):</label>
+            <label className="block text-[11px] font-medium text-slate-600 mb-1">வாட்ஸ்அப் எண் (10 இலக்கம்):</label>
             <input
               id="finance-phone-input"
               type="tel"
@@ -145,7 +145,7 @@ export default function FinanceModule() {
               placeholder="எ.கா: 9876543210"
               value={applicantPhone}
               onChange={(e) => setApplicantPhone(e.target.value.replace(/\D/g, ''))}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600"
             />
           </div>
 
@@ -153,21 +153,21 @@ export default function FinanceModule() {
             type="button"
             disabled={loading}
             onClick={() => handleLoanEnquiry(selectedLoan)}
-            className="w-full lg:w-auto lg:mt-5 bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-2.5 rounded-lg text-xs transition shadow-lg cursor-pointer whitespace-nowrap"
+            className="w-full lg:w-auto lg:mt-5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-lg text-xs transition shadow-lg cursor-pointer whitespace-nowrap"
           >
             {loading ? 'இணைகிறது...' : '📲 உடனடி இலவச ஆலோசனை ↗'}
           </button>
         </div>
 
         {/* 4 தெளிவான முதன்மை டேப்கள் */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-6 pt-4 border-t border-slate-800">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-6 pt-4 border-t border-slate-200">
           <button
             type="button"
             onClick={() => setActiveTab('schemes')}
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'schemes'
-                ? 'bg-blue-600 text-white shadow-lg shadow-blue-950/50'
-                : 'bg-slate-900 text-slate-200 hover:text-white border border-slate-800'
+                ? 'bg-emerald-700 text-white shadow-lg shadow-blue-950/50'
+                : 'bg-white text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             💳 1. 360° கடன் வகைகள் (9)
@@ -178,7 +178,7 @@ export default function FinanceModule() {
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'providers'
                 ? 'bg-purple-600 text-white shadow-lg shadow-purple-950/50'
-                : 'bg-slate-900 text-slate-200 hover:text-white border border-slate-800'
+                : 'bg-white text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             🏦 2. வங்கி • NBFC • ஆப் கடன்
@@ -189,7 +189,7 @@ export default function FinanceModule() {
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'calculator'
                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/50'
-                : 'bg-slate-900 text-slate-200 hover:text-white border border-slate-800'
+                : 'bg-white text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             📊 3. EMI & தகுதி கால்குலேட்டர்
@@ -200,7 +200,7 @@ export default function FinanceModule() {
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'documents'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-950/50'
-                : 'bg-slate-900 text-slate-200 hover:text-white border border-slate-800'
+                : 'bg-white text-slate-700 hover:text-white border border-slate-200'
             }`}
           >
             📂 4. ஆவணங்கள் சரிபார்ப்பு
@@ -215,30 +215,30 @@ export default function FinanceModule() {
             {LOAN_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="group rounded-2xl border border-slate-800 bg-slate-900/80 hover:border-blue-500/50 p-5 transition-all flex flex-col justify-between"
+                className="group rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-emerald-400 p-5 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3">
-                    <span className="text-2xl p-2 bg-slate-800/80 rounded-xl border border-slate-700/50">
+                    <span className="text-2xl p-2 bg-emerald-50 rounded-xl border border-emerald-200">
                       {card.icon}
                     </span>
                     <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${card.badgeColor}`}>
                       {card.badge}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-white group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-slate-300 mt-1 line-clamp-2">{card.desc}</p>
+                  <p className="text-xs text-slate-600 mt-1 line-clamp-2">{card.desc}</p>
 
-                  <div className="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-xs">
+                  <div className="mt-4 pt-3 border-t border-slate-200 grid grid-cols-2 gap-2 text-xs">
                     <div>
-                      <span className="text-slate-400 block text-[11px]">கடன் வரம்பு</span>
-                      <span className="text-emerald-400 font-semibold">{card.range}</span>
+                      <span className="text-slate-500 block text-[11px]">கடன் வரம்பு</span>
+                      <span className="text-emerald-700 font-semibold">{card.range}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 block text-[11px]">கால அளவு</span>
-                      <span className="text-slate-200 font-medium">{card.tenure}</span>
+                      <span className="text-slate-500 block text-[11px]">கால அளவு</span>
+                      <span className="text-slate-700 font-medium">{card.tenure}</span>
                     </div>
                   </div>
                 </div>
@@ -251,14 +251,14 @@ export default function FinanceModule() {
                       setTenureYears(card.maxTenureYears || 15);
                       setActiveTab('calculator');
                     }}
-                    className="flex-1 py-2 px-3 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white text-xs font-semibold border border-emerald-500/30 transition cursor-pointer"
+                    className="flex-1 py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white text-xs font-semibold border border-emerald-200 transition cursor-pointer"
                   >
                     EMI கணக்கிடு
                   </button>
                   <button
                     type="button"
                     onClick={() => handleLoanEnquiry(card.title)}
-                    className="flex-1 py-2 px-3 rounded-lg bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white text-xs font-semibold border border-slate-700 transition cursor-pointer"
+                    className="flex-1 py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold border border-slate-300 transition cursor-pointer"
                   >
                     விசாரிக்க ↗
                   </button>
@@ -268,8 +268,8 @@ export default function FinanceModule() {
           </div>
 
           {/* அரசு மானியக் கடன் போர்ட்டல்கள் */}
-          <div className="rounded-2xl border border-emerald-500/30 bg-slate-900/80 p-5 space-y-3">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
+          <div className="rounded-2xl border border-emerald-200 bg-white shadow-sm p-5 space-y-3">
+            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <span>🏛️</span> அரசு மானியக் கடன் & MSME அதிகாரப்பூர்வ இணையதளங்கள்
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -279,10 +279,10 @@ export default function FinanceModule() {
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-2 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 px-3 py-2.5 rounded-xl text-[11px] text-slate-200 hover:text-emerald-300 transition"
+                  className="flex items-center justify-between gap-2 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-500/40 px-3 py-2.5 rounded-xl text-[11px] text-slate-700 hover:text-emerald-800 transition"
                 >
                   <span>{portal.label}</span>
-                  <span className="text-emerald-400 font-bold shrink-0">↗</span>
+                  <span className="text-emerald-700 font-bold shrink-0">↗</span>
                 </a>
               ))}
             </div>
@@ -292,17 +292,17 @@ export default function FinanceModule() {
 
       {/* TAB 2: சுத்தமான Sub-Tab ஃபில்டருடன் வங்கிகள் (8) + NBFC (6) + RBI Loan Apps (6) */}
       {activeTab === 'providers' && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 md:p-6 space-y-5">
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5 md:p-6 space-y-5">
           {/* Sub-Filter Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setProviderFilter('banks')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'banks'
-                    ? 'bg-blue-600 text-white shadow'
-                    : 'bg-slate-950 text-slate-300 border border-slate-800 hover:text-white'
+                    ? 'bg-emerald-700 text-white shadow'
+                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-white'
                 }`}
               >
                 🏦 வங்கிகள் ({BANK_RATES.length})
@@ -313,7 +313,7 @@ export default function FinanceModule() {
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'nbfc'
                     ? 'bg-purple-600 text-white shadow'
-                    : 'bg-slate-950 text-slate-300 border border-slate-800 hover:text-white'
+                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-white'
                 }`}
               >
                 🏢 NBFC நிறுவனங்கள் ({NBFC_RATES.length})
@@ -324,14 +324,14 @@ export default function FinanceModule() {
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'apps'
                     ? 'bg-amber-500 text-slate-950 shadow'
-                    : 'bg-slate-950 text-slate-300 border border-slate-800 hover:text-white'
+                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-white'
                 }`}
               >
                 📱 RBI Digital Loan Apps ({DIGITAL_APPS.length})
               </button>
             </div>
 
-            <span className="text-[11px] text-emerald-400">
+            <span className="text-[11px] text-emerald-700">
               🛡️ அனைத்தும் RBI ஒழுங்குபடுத்தப்பட்ட நிறுவனங்கள்
             </span>
           </div>
@@ -342,21 +342,21 @@ export default function FinanceModule() {
               {BANK_RATES.map((b, idx) => (
                 <div
                   key={idx}
-                  className="bg-slate-950/90 border border-slate-800 hover:border-blue-500/40 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
+                  className="bg-white shadow-sm border border-slate-200 hover:border-emerald-400 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
                 >
                   <div>
-                    <span className="text-[10px] font-semibold text-blue-300 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-800/50 inline-block">
+                    <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block">
                       {b.tag}
                     </span>
-                    <h4 className="text-sm font-bold text-white mt-2">{b.name}</h4>
-                    <p className="text-xs text-slate-300 mt-1">{b.type}</p>
+                    <h4 className="text-sm font-bold text-slate-900 mt-2">{b.name}</h4>
+                    <p className="text-xs text-slate-600 mt-1">{b.type}</p>
                   </div>
-                  <div className="pt-2.5 border-t border-slate-900 flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-emerald-400">{b.rate}</span>
+                  <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between">
+                    <span className="text-xs font-extrabold text-emerald-700">{b.rate}</span>
                     <button
                       type="button"
                       onClick={() => handleLoanEnquiry(`${b.name} வங்கிக் கடன்`)}
-                      className="text-[11px] text-blue-400 hover:underline font-semibold cursor-pointer"
+                      className="text-[11px] text-emerald-700 hover:underline font-semibold cursor-pointer"
                     >
                       விசாரிக்க ↗
                     </button>
@@ -372,18 +372,18 @@ export default function FinanceModule() {
               {NBFC_RATES.map((n, idx) => (
                 <div
                   key={idx}
-                  className="bg-slate-950/90 border border-slate-800 hover:border-purple-500/40 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
+                  className="bg-white shadow-sm border border-slate-200 hover:border-purple-500/40 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
                 >
                   <div>
                     <span className="text-[10px] font-semibold text-purple-300 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800/50 inline-block">
                       {n.tag}
                     </span>
-                    <h4 className="text-sm font-bold text-white mt-2">{n.name}</h4>
-                    <p className="text-xs text-slate-300 mt-1">{n.type}</p>
+                    <h4 className="text-sm font-bold text-slate-900 mt-2">{n.name}</h4>
+                    <p className="text-xs text-slate-600 mt-1">{n.type}</p>
                     <p className="text-[11px] text-amber-300 mt-1.5">★ {n.highlight}</p>
                   </div>
-                  <div className="pt-2.5 border-t border-slate-900 flex items-center justify-between">
-                    <span className="text-xs font-extrabold text-emerald-400">{n.rate}</span>
+                  <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between">
+                    <span className="text-xs font-extrabold text-emerald-700">{n.rate}</span>
                     <button
                       type="button"
                       onClick={() => handleLoanEnquiry(`${n.name} (NBFC கடன்)`)}
@@ -400,31 +400,31 @@ export default function FinanceModule() {
           {/* 3. RBI Digital Loan Apps */}
           {providerFilter === 'apps' && (
             <div className="space-y-3">
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-600">
                 போலி சீன / அங்கீகாரமற்ற செயலிகளைத் தவிர்த்து, RBI-ல் பதிவு செய்யப்பட்ட நம்பகமான NBFC செயலிகள் மூலம் மட்டுமே விண்ணப்பிக்கவும்:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {DIGITAL_APPS.map((app, idx) => (
                   <div
                     key={idx}
-                    className="bg-slate-950/90 border border-slate-800 hover:border-amber-500/40 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
+                    className="bg-white shadow-sm border border-slate-200 hover:border-amber-500/40 rounded-xl p-4 space-y-2 flex flex-col justify-between transition"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-sm font-black text-white">{app.name}</h4>
-                        <span className="text-[10px] text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                        <h4 className="text-sm font-black text-slate-900">{app.name}</h4>
+                        <span className="text-[10px] text-emerald-700 bg-emerald-950/70 border border-emerald-200 px-2 py-0.5 rounded-full">
                           {app.speed}
                         </span>
                       </div>
-                      <p className="text-[10px] text-slate-400 mt-1">{app.rbiPartner}</p>
-                      <p className="text-xs text-slate-200 mt-1.5">{app.loanType}</p>
+                      <p className="text-[10px] text-slate-500 mt-1">{app.rbiPartner}</p>
+                      <p className="text-xs text-slate-700 mt-1.5">{app.loanType}</p>
                     </div>
-                    <div className="pt-2.5 border-t border-slate-900 flex items-center justify-between text-[11px]">
+                    <div className="pt-2.5 border-t border-slate-200 flex items-center justify-between text-[11px]">
                       <span className="text-amber-300 font-bold">{app.amountRange}</span>
                       <button
                         type="button"
                         onClick={() => handleLoanEnquiry(`${app.name} (RBI App கடன்)`)}
-                        className="text-emerald-400 hover:underline font-semibold cursor-pointer"
+                        className="text-emerald-700 hover:underline font-semibold cursor-pointer"
                       >
                         வழிகாட்டல் ↗
                       </button>
@@ -439,10 +439,10 @@ export default function FinanceModule() {
 
       {/* TAB 3: EMI & கடன் தகுதி கால்குலேட்டர் */}
       {activeTab === 'calculator' && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 md:p-6">
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm p-5 md:p-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
-              <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                 கடன் திட்டத்தைத் தேர்ந்தெடுக்கவும்:
               </h3>
               {LOAN_CARDS.map((scheme) => {
@@ -457,12 +457,12 @@ export default function FinanceModule() {
                     className={`p-3 rounded-xl border transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-emerald-500/15 border-emerald-500 text-white'
-                        : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-700'
+                        : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:border-slate-300'
                     }`}
                   >
                     <div className="flex justify-between items-center gap-2">
                       <span className="font-bold text-xs">{scheme.title}</span>
-                      <span className="text-[10px] bg-slate-800 px-2 py-0.5 rounded-full text-emerald-400 font-bold shrink-0">
+                      <span className="text-[10px] bg-slate-100 px-2 py-0.5 rounded-full text-emerald-700 font-bold shrink-0">
                         {scheme.interestRate}% வட்டி
                       </span>
                     </div>
@@ -471,15 +471,15 @@ export default function FinanceModule() {
               })}
             </div>
 
-            <div className="bg-slate-950/70 border border-slate-800 p-5 rounded-2xl space-y-4">
-              <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+            <div className="bg-slate-50/70 border border-slate-200 p-5 rounded-2xl space-y-4">
+              <h3 className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                 உங்கள் வருமானம் & விவரங்கள்:
               </h3>
 
               <div>
                 <div className="flex justify-between items-center text-xs mb-1.5">
-                  <span className="text-slate-300">{uiLabels.incomeLabel || 'மாத வருமானம்'}</span>
-                  <span className="text-emerald-400 font-bold">₹{Number(monthlyIncome).toLocaleString('en-IN')}</span>
+                  <span className="text-slate-600">{uiLabels.incomeLabel || 'மாத வருமானம்'}</span>
+                  <span className="text-emerald-700 font-bold">₹{Number(monthlyIncome).toLocaleString('en-IN')}</span>
                 </div>
                 <input
                   type="range"
@@ -494,7 +494,7 @@ export default function FinanceModule() {
 
               <div>
                 <div className="flex justify-between items-center text-xs mb-1.5">
-                  <span className="text-slate-300">{uiLabels.emiLabel || 'தற்போதைய மாத EMI'}</span>
+                  <span className="text-slate-600">{uiLabels.emiLabel || 'தற்போதைய மாத EMI'}</span>
                   <span className="text-amber-400 font-bold">₹{Number(existingEmi).toLocaleString('en-IN')}</span>
                 </div>
                 <input
@@ -510,8 +510,8 @@ export default function FinanceModule() {
 
               <div>
                 <div className="flex justify-between items-center text-xs mb-1.5">
-                  <span className="text-slate-300">{uiLabels.cibilLabel || 'CIBIL ஸ்கோர்'}</span>
-                  <span className="text-blue-400 font-bold">{cibilScore}</span>
+                  <span className="text-slate-600">{uiLabels.cibilLabel || 'CIBIL ஸ்கோர்'}</span>
+                  <span className="text-emerald-700 font-bold">{cibilScore}</span>
                 </div>
                 <input
                   type="range"
@@ -526,7 +526,7 @@ export default function FinanceModule() {
 
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-slate-300">{uiLabels.tenureLabel || 'கால அளவு'}</span>
+                  <span className="text-slate-600">{uiLabels.tenureLabel || 'கால அளவு'}</span>
                   <span className="font-bold text-purple-400">{tenureYears} ஆண்டுகள்</span>
                 </div>
                 <input
@@ -541,24 +541,24 @@ export default function FinanceModule() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-emerald-950/50 to-slate-950 border border-emerald-500/30 p-5 rounded-2xl flex flex-col justify-between">
+            <div className="bg-gradient-to-br from-emerald-950/50 to-slate-950 border border-emerald-200 p-5 rounded-2xl flex flex-col justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
                   {uiLabels.resultTitle || 'கடன் தகுதி முடிவு'}
                 </span>
                 <div className="mt-4">
-                  <span className="text-xs text-slate-300 block">{uiLabels.maxLoanLabel || 'அதிகபட்ச கடன் தகுதி'}</span>
-                  <h2 className="text-3xl font-black text-emerald-400 mt-1">₹{maxLoanFormatted}</h2>
+                  <span className="text-xs text-slate-600 block">{uiLabels.maxLoanLabel || 'அதிகபட்ச கடன் தகுதி'}</span>
+                  <h2 className="text-3xl font-black text-emerald-700 mt-1">₹{maxLoanFormatted}</h2>
                 </div>
 
-                <div className="mt-4 p-3.5 bg-slate-900/90 rounded-xl border border-slate-800 text-xs space-y-2">
+                <div className="mt-4 p-3.5 bg-white rounded-xl border border-slate-200 text-xs space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-slate-300">{uiLabels.estimatedEmiLabel || 'உத்தேச மாத EMI'}</span>
-                    <span className="font-bold text-white">₹{estEmiFormatted}</span>
+                    <span className="text-slate-600">{uiLabels.estimatedEmiLabel || 'உத்தேச மாத EMI'}</span>
+                    <span className="font-bold text-slate-900">₹{estEmiFormatted}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-300">{uiLabels.approvalStatusLabel || 'ஒப்புதல் நிலை'}</span>
-                    <span className={`font-bold ${eligibility?.eligible ? 'text-emerald-400' : 'text-amber-400'}`}>
+                    <span className="text-slate-600">{uiLabels.approvalStatusLabel || 'ஒப்புதல் நிலை'}</span>
+                    <span className={`font-bold ${eligibility?.eligible ? 'text-emerald-700' : 'text-amber-400'}`}>
                       {eligibility?.eligible ? '✓ தகுதியானது' : 'ஆலோசனை தேவை'}
                     </span>
                   </div>
@@ -569,7 +569,7 @@ export default function FinanceModule() {
                 <button
                   type="button"
                   onClick={handleShareEligibility}
-                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition cursor-pointer"
+                  className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition cursor-pointer"
                 >
                   📲 கடன் தகுதி அறிக்கையைப் பகிர்க (WhatsApp)
                 </button>
