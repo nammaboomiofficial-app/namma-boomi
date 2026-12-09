@@ -674,7 +674,7 @@ export default function LegalAuditPromo() {
         {activeTab === 'stamp_calc' && (
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 space-y-4 text-xs">
-              <h3 className="text-sm font-bold text-amber-400">
+              <h3 className="text-sm font-bold text-emerald-800">
                 🧮 தமிழ்நாடு பத்திரப் பதிவு & முத்திரைத் தாள் கட்டணக் கணிப்பான்
               </h3>
               <div>
@@ -698,14 +698,14 @@ export default function LegalAuditPromo() {
                   step={50000}
                   value={propertyValue}
                   onChange={(e) => setPropertyValue(Number(e.target.value))}
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-amber-700 font-bold text-sm"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-emerald-800 font-bold text-sm"
                 />
               </div>
               <p className="text-[11px] text-slate-600">{stampDutyStats.note}</p>
             </div>
 
-            <div className="lg:col-span-6 bg-white p-5 rounded-2xl border border-amber-500/30 space-y-3 text-xs">
-              <span className="text-xs font-bold text-amber-400">அரசு பத்திரப் பதிவுக் கட்டண விவரம்</span>
+            <div className="lg:col-span-6 bg-white p-5 rounded-2xl border border-emerald-200 space-y-3 text-xs">
+              <span className="text-xs font-bold text-emerald-800">அரசு பத்திரப் பதிவுக் கட்டண விவரம்</span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                 <div className="bg-white p-3 rounded-xl border border-slate-200">
                   <span className="text-slate-600 block text-[10px]">முத்திரைத் தாள் (Stamp Duty):</span>
