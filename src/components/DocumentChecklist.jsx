@@ -83,26 +83,26 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto my-8 p-6 bg-slate-900/80 border border-slate-800 rounded-3xl backdrop-blur-xl shadow-2xl text-slate-100">
+    <div className="w-full max-w-5xl mx-auto my-8 p-6 bg-white border border-slate-200 rounded-3xl backdrop-blur-xl shadow-2xl text-slate-100">
       {/* தலைப்பு பகுதி */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 pb-5">
         <div>
-          <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+          <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
             📂 ஆவண தயாரிப்பு வழிகாட்டி
           </span>
-          <h3 className="text-xl sm:text-2xl font-black text-white mt-2">
+          <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-2">
             கடன் ஒப்புதலுக்கான ஆவணங்கள் சரிபார்ப்புப் பட்டியல்
           </h3>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
             உங்கள் கடனுக்குத் தேவையான ஆவணங்களை முன்கூட்டியே சரிபார்த்து உடனடி ஒப்புதலைப் பெறுங்கள்.
           </p>
         </div>
 
         {/* முன்னேற்ற நிலை (Progress Bar) */}
-        <div className="w-full sm:w-52 bg-slate-800/80 p-3 rounded-2xl border border-slate-700/60 text-right">
+        <div className="w-full sm:w-52 bg-slate-50 p-3 rounded-2xl border border-slate-200/60 text-right">
           <div className="flex justify-between items-center text-xs mb-1">
-            <span className="text-slate-400">தயார் நிலை:</span>
-            <span className="font-bold text-emerald-400">
+            <span className="text-slate-500">தயார் நிலை:</span>
+            <span className="font-bold text-emerald-700">
               {readyDocs} / {totalDocs} ({progressPercent}%)
             </span>
           </div>
@@ -113,7 +113,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
             />
           </div>
           {allMandatoryReady && (
-            <span className="text-[10px] font-bold text-emerald-300 block mt-1.5">
+            <span className="text-[10px] font-bold text-emerald-800 block mt-1.5">
               🎉 கட்டாய ஆவணங்கள் அனைத்தும் தயார்!
             </span>
           )}
@@ -132,14 +132,14 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
               className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer ${
                 isActive
                   ? 'bg-emerald-500/15 border-emerald-500 text-white shadow-lg shadow-emerald-500/10'
-                  : 'bg-slate-800/40 border-slate-800 text-slate-400 hover:bg-slate-800/80 hover:text-slate-200'
+                  : 'bg-slate-100/40 border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700'
               }`}
             >
               <span
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full border mb-1.5 inline-block ${
                   isActive
-                    ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                    : 'bg-slate-700/40 border-slate-700 text-slate-400'
+                    ? 'bg-emerald-500/20 border-emerald-300 text-emerald-800'
+                    : 'bg-slate-700/40 border-slate-200 text-slate-500'
                 }`}
               >
                 {category.badge}
@@ -162,8 +162,8 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
               onClick={() => toggleDoc(doc.id)}
               className={`p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer select-none ${
                 isDone
-                  ? 'bg-emerald-950/30 border-emerald-500/40 text-white'
-                  : 'bg-slate-800/50 border-slate-800 text-slate-300 hover:border-slate-700'
+                  ? 'bg-emerald-950/30 border-emerald-300 text-white'
+                  : 'bg-slate-100/50 border-slate-200 text-slate-600 hover:border-slate-200'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -178,16 +178,16 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
                     {idx + 1}. {doc.name}
                   </span>
                   <div className="flex flex-wrap items-center gap-2 mt-0.5">
-                    <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                    <span className="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
                       வகை: {doc.type}
                     </span>
                     {doc.mandatory ? (
                       <span className="text-[10px] text-red-400 font-bold">* கட்டாயம்</span>
                     ) : (
-                      <span className="text-[10px] text-slate-400">கூடுதல் ஆவணம்</span>
+                      <span className="text-[10px] text-slate-500">கூடுதல் ஆவணம்</span>
                     )}
                     {fileName && (
-                      <span className="text-[10px] text-emerald-400 bg-emerald-900/50 border border-emerald-700/50 px-2 py-0.5 rounded truncate max-w-[160px]">
+                      <span className="text-[10px] text-emerald-700 bg-emerald-900/50 border border-emerald-700/50 px-2 py-0.5 rounded truncate max-w-[160px]">
                         📎 {fileName}
                       </span>
                     )}
@@ -207,16 +207,16 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
                 <button
                   type="button"
                   onClick={(e) => triggerFileInput(e, doc.id)}
-                  className="text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow cursor-pointer"
+                  className="text-[11px] font-medium bg-slate-100 hover:bg-slate-700 text-slate-700 border border-slate-600 px-2.5 py-1 rounded-lg transition flex items-center gap-1 shadow cursor-pointer"
                 >
                   📤 {fileName ? 'மாற்றுக' : 'பதிவேற்றுக'}
                 </button>
 
                 <div className="text-xs font-bold min-w-[75px] text-right">
                   {isDone ? (
-                    <span className="text-emerald-400">✓ தயார்</span>
+                    <span className="text-emerald-700">✓ தயார்</span>
                   ) : (
-                    <span className="text-slate-400">நிலுவை</span>
+                    <span className="text-slate-500">நிலுவை</span>
                   )}
                 </div>
               </div>
@@ -226,8 +226,8 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
       </div>
 
       {/* அரசு ஆவண பதிவிறக்க நேரடி லிங்க்குகள் */}
-      <div className="mt-6 pt-5 border-t border-slate-800 space-y-2.5">
-        <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider block">
+      <div className="mt-6 pt-5 border-t border-slate-200 space-y-2.5">
+        <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">
           🏛️ ஆவணங்கள் இல்லையா? அதிகாரப்பூர்வ அரசு தளங்களில் உடனே பதிவிறக்கவும்:
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -237,21 +237,21 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
               href={portal.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-2 bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 px-3 py-2 rounded-xl text-[11px] text-slate-200 hover:text-emerald-300 transition"
+              className="flex items-center justify-between gap-2 bg-slate-50 hover:bg-white shadow-sm border border-slate-200 hover:border-emerald-300 px-3 py-2 rounded-xl text-[11px] text-slate-700 hover:text-emerald-800 transition"
             >
               <span>{portal.label}</span>
-              <span className="text-emerald-400 font-bold shrink-0">↗</span>
+              <span className="text-emerald-700 font-bold shrink-0">↗</span>
             </a>
           ))}
         </div>
       </div>
 
       {/* A4 பிரிண்ட் & WhatsApp பகிர்வு பொத்தான்கள் */}
-      <div className="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-end gap-3">
+      <div className="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-end gap-3">
         <button
           type="button"
           onClick={() => window.print()}
-          className="bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
+          className="bg-slate-100 hover:bg-slate-700 text-slate-100 border border-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
         >
           <span>🖨️</span> A4 PDF பிரிண்ட்
         </button>
