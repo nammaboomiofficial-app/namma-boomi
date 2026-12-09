@@ -266,7 +266,7 @@ export default function LegalAuditPromo() {
 
   return (
     <section className="py-6 px-2 sm:px-4 max-w-6xl mx-auto text-left space-y-6" id="legal-audit-service">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 border border-emerald-500/30 p-5 sm:p-10 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-emerald-50/40 to-emerald-950 border border-emerald-500/30 p-5 sm:p-10 shadow-2xl">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
