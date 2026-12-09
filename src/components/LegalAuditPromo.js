@@ -739,17 +739,16 @@ export default function LegalAuditPromo() {
                 className="bg-white p-4 rounded-2xl border border-slate-200 hover:border-blue-500/40 flex flex-col justify-between space-y-3 transition"
               >
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-950 text-emerald-700 border border-blue-500/30 inline-block">
-                    {portal.code}
+                  <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold tracking-wide mb-1.5">
                   </span>
                   <h4 className="text-xs font-bold text-slate-900 leading-snug">{portal.name}</h4>
-                  <p className="text-[11px] text-emerald-700">{portal.tag}</p>
+                  <p className="text-[11px] text-slate-600 font-medium leading-relaxed">{portal.tag}</p>
                 </div>
                 <a
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 px-3 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-emerald-700 hover:text-slate-900 border border-blue-500/30 text-xs font-bold text-center transition"
+                  className="w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-700 shadow-sm text-xs font-bold text-center transition"
                 >
                   தளம் செல்ல ↗
                 </a>
