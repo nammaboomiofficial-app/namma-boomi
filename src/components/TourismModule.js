@@ -288,7 +288,7 @@ export default function TourismModule({ setCurrentModule }) {
     <div
       style={{
         minHeight: '100vh',
-        background: 'linear-gradient(180deg, #ffffff 0%, #0f172a 100%)',
+        background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
         color: '#0f172a',
         padding: '16px 12px',
         fontFamily: 'system-ui, -apple-system, sans-serif'
@@ -313,7 +313,7 @@ export default function TourismModule({ setCurrentModule }) {
               onClick={() => setCurrentModule && setCurrentModule('home')}
               style={{
                 padding: '8px 16px',
-                background: '#ffffff',
+                background: '#0f172a',
                 color: '#047857',
                 border: '1px solid #e2e8f0',
                 borderRadius: '10px',
@@ -335,7 +335,7 @@ export default function TourismModule({ setCurrentModule }) {
           </div>
 
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <span style={{ fontSize: '12px', color: '#475569' }}>பயணிகள்:</span>
+            <span style={{ fontSize: '12px', color: '#334155' }}>பயணிகள்:</span>
             <input
               type="number"
               min="1"
@@ -375,7 +375,7 @@ export default function TourismModule({ setCurrentModule }) {
                 border: 'none',
                 background:
                   activeTab === tab.id ? 'linear-gradient(135deg, #047857 0%, #065f46 100%)' : '#0f172a',
-                color: activeTab === tab.id ? '#ffffff' : '#64748b',
+                color: activeTab === tab.id ? '#0f172a' : '#64748b',
                 fontWeight: 'bold',
                 fontSize: '13px',
                 cursor: 'pointer',
@@ -390,7 +390,7 @@ export default function TourismModule({ setCurrentModule }) {
 
         {/* TAB 2: AI CUSTOM TRIP PLANNER */}
         {activeTab === 'ai_trip' && (
-          <div style={{ background: '#ffffff', border: '1px solid #a7f3d0', borderRadius: '16px', padding: '20px', marginBottom: '24px' }}>
+          <div style={{ background: '#0f172a', border: '1px solid #a7f3d0', borderRadius: '16px', padding: '20px', marginBottom: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
               <div>
                 <h3 style={{ color: '#065f46', fontSize: '18px', fontWeight: 'bold', margin: '0 0 4px 0' }}>
@@ -407,7 +407,7 @@ export default function TourismModule({ setCurrentModule }) {
                 style={{
                   padding: '10px 18px',
                   background: '#047857',
-                  color: '#fff',
+                  color: '#0f172a',
                   border: 'none',
                   borderRadius: '10px',
                   fontWeight: 'bold',
@@ -421,29 +421,29 @@ export default function TourismModule({ setCurrentModule }) {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px', marginBottom: '16px' }}>
               <div>
-                <label style={{ fontSize: '11px', color: '#475569', display: 'block', marginBottom: '4px' }}>புறப்படும் ஊர்:</label>
+                <label style={{ fontSize: '11px', color: '#334155', display: 'block', marginBottom: '4px' }}>புறப்படும் ஊர்:</label>
                 <input
                   type="text"
                   value={aiTripForm.fromCity}
                   onChange={(e) => setAiTripForm({ ...aiTripForm, fromCity: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #475569', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
+                  style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #334155', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: '11px', color: '#475569', display: 'block', marginBottom: '4px' }}>செல்ல விரும்பும் இடம் / மாவட்டம்:</label>
+                <label style={{ fontSize: '11px', color: '#334155', display: 'block', marginBottom: '4px' }}>செல்ல விரும்பும் இடம் / மாவட்டம்:</label>
                 <input
                   type="text"
                   value={aiTripForm.destination}
                   onChange={(e) => setAiTripForm({ ...aiTripForm, destination: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #475569', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
+                  style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #334155', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: '11px', color: '#475569', display: 'block', marginBottom: '4px' }}>பயண நாட்கள்:</label>
+                <label style={{ fontSize: '11px', color: '#334155', display: 'block', marginBottom: '4px' }}>பயண நாட்கள்:</label>
                 <select
                   value={aiTripForm.days}
                   onChange={(e) => setAiTripForm({ ...aiTripForm, days: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #475569', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
+                  style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #334155', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
                 >
                   <option value="1 நாள் (One Day Trip)">1 நாள் (One Day Trip)</option>
                   <option value="2 நாட்கள் / 1 இரவு">2 நாட்கள் / 1 இரவு</option>
@@ -452,12 +452,12 @@ export default function TourismModule({ setCurrentModule }) {
                 </select>
               </div>
               <div>
-                <label style={{ fontSize: '11px', color: '#475569', display: 'block', marginBottom: '4px' }}>சுற்றுலா வகை:</label>
+                <label style={{ fontSize: '11px', color: '#334155', display: 'block', marginBottom: '4px' }}>சுற்றுலா வகை:</label>
                 <input
                   type="text"
                   value={aiTripForm.tripStyle}
                   onChange={(e) => setAiTripForm({ ...aiTripForm, tripStyle: e.target.value })}
-                  style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #475569', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
+                  style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #334155', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
                 />
               </div>
             </div>
@@ -472,7 +472,7 @@ export default function TourismModule({ setCurrentModule }) {
 
         {/* TAB 4: HIGHWAY PITSTOPS & LEGENDARY FOODS */}
         {activeTab === 'highway' && (
-          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px' }}>
+          <div style={{ background: '#0f172a', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <h3 style={{ color: '#047857', fontSize: '18px', fontWeight: 'bold', margin: '0 0 4px 0' }}>
@@ -506,7 +506,7 @@ export default function TourismModule({ setCurrentModule }) {
               </div>
             </div>
 
-            <div style={{ background: 'linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%)', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', marginBottom: '20px' }}>
+            <div style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', marginBottom: '20px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <div>
                   <h4 style={{ fontSize: '18px', fontWeight: 'bold', color: '#047857', margin: '0 0 4px 0' }}>{activeHighwayData.name}</h4>
@@ -517,7 +517,7 @@ export default function TourismModule({ setCurrentModule }) {
                 </div>
               </div>
 
-              <div style={{ marginTop: '12px', background: '#0f172a', padding: '10px 14px', borderRadius: '8px', border: '1px dashed #e2e8f0', fontSize: '12px', color: '#475569' }}>
+              <div style={{ marginTop: '12px', background: '#0f172a', padding: '10px 14px', borderRadius: '8px', border: '1px dashed #e2e8f0', fontSize: '12px', color: '#334155' }}>
                 <span style={{ color: '#059669', fontWeight: 'bold' }}>💡 குடும்பப் பயணிகள் குறிப்பு: </span>
                 கீழே குறிப்பிடப்பட்டுள்ள அனைத்து பிட்ஸ்டாப்களும் பெண்கள் மற்றும் முதியோர்களுக்கான{' '}
                 <strong>சுத்தமான கழிப்பறை வசதி (Clean Washrooms)</strong>, போதுமான கார் பார்க்கிங் மற்றும் 24 மணி நேரமும் செயல்படும் எரிபொருள் நிலையங்களைக் கொண்டவை.
@@ -529,7 +529,7 @@ export default function TourismModule({ setCurrentModule }) {
                 <div key={idx} style={{ background: '#0f172a', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <span style={{ background: '#047857', color: '#fff', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 'bold' }}>
+                      <span style={{ background: '#047857', color: '#0f172a', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 'bold' }}>
                         {stop.km}
                       </span>
                       <span style={{ fontSize: '16px', fontWeight: 'bold', color: '#0f172a' }}>{stop.spot}</span>
@@ -544,16 +544,16 @@ export default function TourismModule({ setCurrentModule }) {
                     </button>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', fontSize: '12px', color: '#475569' }}>
-                    <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', fontSize: '12px', color: '#334155' }}>
+                    <div style={{ background: '#0f172a', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                       <div style={{ color: '#059669', fontWeight: 'bold', marginBottom: '4px' }}>🚻 கழிப்பறை தரம்:</div>
                       <div>{stop.restrooms}</div>
                     </div>
-                    <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                    <div style={{ background: '#0f172a', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                       <div style={{ color: '#b45309', fontWeight: 'bold', marginBottom: '4px' }}>🍲 பிரசித்தி பெற்ற உணவகங்கள்:</div>
                       <div>{stop.food}</div>
                     </div>
-                    <div style={{ background: '#ffffff', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                    <div style={{ background: '#0f172a', padding: '10px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                       <div style={{ color: '#047857', fontWeight: 'bold', marginBottom: '4px' }}>⛽ பெட்ரோல் & EV சார்ஜிங்:</div>
                       <div>{stop.fuel}</div>
                     </div>
@@ -635,13 +635,13 @@ export default function TourismModule({ setCurrentModule }) {
             </div>
 
             {/* CIRCUIT HERO BANNER */}
-            <div style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)', border: `1px solid ${currentCircuit.accentColor}`, borderRadius: '16px', padding: '20px', marginBottom: '24px' }}>
+            <div style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', border: `1px solid ${currentCircuit.accentColor}`, borderRadius: '16px', padding: '20px', marginBottom: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
                   <span style={{ background: 'rgba(255, 255, 255, 0.1)', color: currentCircuit.accentColor, padding: '4px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: 'bold', textTransform: 'uppercase' }}>
                     {currentCircuit.heroTag}
                   </span>
-                  <h2 style={{ fontSize: '22px', fontWeight: '900', color: '#ffffff', margin: '8px 0 4px 0' }}>{currentCircuit.title}</h2>
+                  <h2 style={{ fontSize: '22px', fontWeight: '900', color: '#0f172a', margin: '8px 0 4px 0' }}>{currentCircuit.title}</h2>
                   <div style={{ fontSize: '13px', color: '#64748b' }}>📍 {currentCircuit.subtitle}</div>
                 </div>
 
@@ -657,14 +657,14 @@ export default function TourismModule({ setCurrentModule }) {
                 <button
                   type="button"
                   onClick={handleWhatsAppShare}
-                  style={{ flex: 1, minWidth: '180px', padding: '12px 18px', background: '#16a34a', color: '#fff', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 'bold', fontSize: '13px' }}
+                  style={{ flex: 1, minWidth: '180px', padding: '12px 18px', background: '#16a34a', color: '#0f172a', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 'bold', fontSize: '13px' }}
                 >
                   <span>📲</span> வாட்ஸ்அப்பில் பயணத் திட்டம் பகிர்க
                 </button>
                 <button
                   type="button"
                   onClick={handleGoogleMapsRoute}
-                  style={{ flex: 1, minWidth: '180px', padding: '12px 18px', background: '#047857', color: '#fff', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 'bold', fontSize: '13px' }}
+                  style={{ flex: 1, minWidth: '180px', padding: '12px 18px', background: '#047857', color: '#0f172a', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 'bold', fontSize: '13px' }}
                 >
                   <span>🗺️</span> கூகுள் மேப் முழு வழித்தடம்
                 </button>
@@ -679,7 +679,7 @@ export default function TourismModule({ setCurrentModule }) {
 
               <div style={{ display: 'grid', gap: '20px' }}>
                 {currentCircuit?.itinerary?.map((dayPlan, dIdx) => (
-                  <div key={dIdx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '18px' }}>
+                  <div key={dIdx} style={{ background: '#0f172a', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '18px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid #e2e8f0', paddingBottom: '10px' }}>
                       <div style={{ fontSize: '16px', fontWeight: 'bold', color: '#047857' }}>{dayPlan.day}</div>
                       <div style={{ fontSize: '12px', color: currentCircuit.accentColor }}>{dayPlan.zone}</div>
@@ -750,9 +750,9 @@ export default function TourismModule({ setCurrentModule }) {
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '14px' }}>
                 {currentCircuit?.tips?.map((tip, tIdx) => (
-                  <div key={tIdx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '14px' }}>
+                  <div key={tIdx} style={{ background: '#0f172a', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '14px' }}>
                     <div style={{ color: '#047857', fontWeight: 'bold', fontSize: '13px', marginBottom: '6px' }}>{tip.title}</div>
-                    <div style={{ color: '#475569', fontSize: '12px', lineHeight: '1.5' }}>{tip.desc}</div>
+                    <div style={{ color: '#334155', fontSize: '12px', lineHeight: '1.5' }}>{tip.desc}</div>
                   </div>
                 ))}
               </div>
@@ -765,7 +765,7 @@ export default function TourismModule({ setCurrentModule }) {
                 marginBottom: '24px',
                 padding: '20px 24px',
                 borderRadius: '16px',
-                background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%)',
+                background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
                 border: '1px solid rgba(56, 189, 248, 0.25)',
                 boxShadow: '0 8px 32px #0f172a',
                 display: 'flex',
@@ -782,7 +782,7 @@ export default function TourismModule({ setCurrentModule }) {
                     சுற்றுலா & தங்குமிடம் நடத்துவோரா நீங்கள்?
                   </h4>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: '1.5' }}>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: '#334155', lineHeight: '1.5' }}>
                   உங்கள் ஹோட்டல், இயற்கை பண்ணை இல்லம் (Farmstay) அல்லது சுற்றுலா வாகனங்களை &apos;நம்ம பூமி&apos; தளத்தில் இணைத்து பயணிகளை நேரடியாகச் சென்றடைய எங்களைத் தொடர்பு கொள்ளவும்.
                 </p>
               </div>
@@ -799,7 +799,7 @@ export default function TourismModule({ setCurrentModule }) {
                     padding: '10px 18px',
                     borderRadius: '10px',
                     backgroundColor: '#25D366',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.9rem',
                     fontWeight: '600',
                     textDecoration: 'none',
@@ -816,7 +816,7 @@ export default function TourismModule({ setCurrentModule }) {
 
         {/* TAB 3: DISTRICT EXPLORER (38 முழுமையான மாவட்டங்கள்) */}
         {activeTab === 'districts' && (
-          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px' }}>
+          <div style={{ background: '#0f172a', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <h3 style={{ color: '#047857', fontSize: '18px', fontWeight: 'bold', margin: '0 0 4px 0' }}>
@@ -832,7 +832,7 @@ export default function TourismModule({ setCurrentModule }) {
                   placeholder="🔍 இம்மாவட்டத்தில் தேடுக..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  style={{ background: '#0f172a', color: '#fff', border: '1px solid #e2e8f0', padding: '8px 12px', borderRadius: '8px', fontSize: '12px' }}
+                  style={{ background: '#0f172a', color: '#0f172a', border: '1px solid #e2e8f0', padding: '8px 12px', borderRadius: '8px', fontSize: '12px' }}
                 />
                 <select
                   value={selectedDistrict}
@@ -861,7 +861,7 @@ export default function TourismModule({ setCurrentModule }) {
               </div>
             </div>
 
-            <div style={{ background: 'linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%)', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', marginBottom: '20px' }}>
+            <div style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', marginBottom: '20px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <div>
                   <h4 style={{ fontSize: '20px', fontWeight: 'bold', color: '#0f172a', margin: '0 0 4px 0' }}>{selectedDistrict}</h4>
@@ -871,7 +871,7 @@ export default function TourismModule({ setCurrentModule }) {
                   <button
                     type="button"
                     onClick={() => window.open(`https://www.google.com/maps/search/${activeDistrictData.mapQuery}`, '_blank')}
-                    style={{ padding: '8px 16px', background: '#047857', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
+                    style={{ padding: '8px 16px', background: '#047857', color: '#0f172a', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
                   >
                     🗺️ இந்த மாவட்டத்தின் மேப்
                   </button>
@@ -916,7 +916,7 @@ export default function TourismModule({ setCurrentModule }) {
         {/* TAB 5: EXPENSES, SPLIT CALCULATOR & TTDC GOVT PORTALS */}
         {activeTab === 'expenses' && (
           <div style={{ display: 'grid', gap: '20px' }}>
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px' }}>
+            <div style={{ background: '#0f172a', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px' }}>
               <h3 style={{ color: '#047857', fontSize: '18px', fontWeight: 'bold', marginBottom: '16px' }}>
                 💰 டூர் நேரடி பட்ஜெட் & செலவு கணக்கீட்டுக் கருவி ({currentCircuit.title})
               </h3>
@@ -944,21 +944,21 @@ export default function TourismModule({ setCurrentModule }) {
                   placeholder="செலவு விபரம் (எ.கா: மதிய உணவு / டிக்கெட்)"
                   value={newExp.title}
                   onChange={(e) => setNewExp({ ...newExp, title: e.target.value })}
-                  style={{ flex: '2', minWidth: '160px', padding: '10px 14px', background: '#0f172a', border: '1px solid #475569', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
+                  style={{ flex: '2', minWidth: '160px', padding: '10px 14px', background: '#0f172a', border: '1px solid #334155', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
                 />
                 <input
                   type="number"
                   placeholder="தொகை ₹"
                   value={newExp.amount}
                   onChange={(e) => setNewExp({ ...newExp, amount: e.target.value })}
-                  style={{ flex: '1', minWidth: '100px', padding: '10px 14px', background: '#0f172a', border: '1px solid #475569', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
+                  style={{ flex: '1', minWidth: '100px', padding: '10px 14px', background: '#0f172a', border: '1px solid #334155', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
                 />
                 <input
                   type="text"
                   placeholder="கட்டியவர் பெயர்"
                   value={newExp.paidBy}
                   onChange={(e) => setNewExp({ ...newExp, paidBy: e.target.value })}
-                  style={{ flex: '1', minWidth: '100px', padding: '10px 14px', background: '#0f172a', border: '1px solid #475569', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
+                  style={{ flex: '1', minWidth: '100px', padding: '10px 14px', background: '#0f172a', border: '1px solid #334155', color: '#0f172a', borderRadius: '8px', fontSize: '13px' }}
                 />
                 <button
                   type="submit"
@@ -982,7 +982,7 @@ export default function TourismModule({ setCurrentModule }) {
             </div>
 
             {/* TTDC & அரசு சுற்றுலா போர்ட்டல்கள் */}
-            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px' }}>
+            <div style={{ background: '#0f172a', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '20px' }}>
               <h4 style={{ color: '#047857', fontSize: '16px', fontWeight: 'bold', marginBottom: '12px' }}>
                 🏛️ தமிழ்நாடு அரசு (TTDC) & வனத்துறை அதிகாரப்பூர்வ சுற்றுலா முன்பதிவு தளங்கள்
               </h4>
@@ -991,14 +991,14 @@ export default function TourismModule({ setCurrentModule }) {
                   <div key={portal.url} style={{ background: '#0f172a', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '14px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '10px' }}>
                     <div>
                       <span style={{ fontSize: '10px', fontWeight: 'bold', color: '#047857' }}>{portal.code}</span>
-                      <div style={{ fontSize: '13px', fontWeight: 'bold', color: '#fff', marginTop: '4px' }}>{portal.name}</div>
+                      <div style={{ fontSize: '13px', fontWeight: 'bold', color: '#0f172a', marginTop: '4px' }}>{portal.name}</div>
                       <div style={{ fontSize: '11px', color: '#059669', marginTop: '4px' }}>{portal.tag}</div>
                     </div>
                     <a
                       href={portal.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ padding: '8px 12px', background: '#047857', color: '#fff', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', textAlign: 'center', textDecoration: 'none' }}
+                      style={{ padding: '8px 12px', background: '#047857', color: '#0f172a', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', textAlign: 'center', textDecoration: 'none' }}
                     >
                       அதிகாரப்பூர்வ தளம் செல்ல ↗
                     </a>
