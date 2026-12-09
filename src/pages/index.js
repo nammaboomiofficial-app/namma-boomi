@@ -1024,11 +1024,11 @@ window.open(url, '_blank');
                             </div>
                             <div className="flex items-center gap-1">
                               <span className="text-emerald-400">📜</span>
-                              <span>சர்வே எண்: <strong className="text-slate-800">#{land.survey_number || land.surveyNo || '-'}</strong></span>
+                              <span class=text-slate-800>சர்வே எண்: <strong className="text-slate-800">#{land.survey_number || land.surveyNo || '-'}</strong></span>
                             </div>
                             <div className="flex items-center gap-1">
-                              <span className="text-sky-400">💧</span>
-                              <span>{land.waterNote}</span>
+                              <span className="text-sky-700">💧</span>
+                              <span class=text-slate-800>{land.waterNote}</span>
                             </div>
                           </div>
                         </div>
