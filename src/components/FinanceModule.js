@@ -167,7 +167,7 @@ export default function FinanceModule() {
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'schemes'
                 ? 'bg-emerald-700 text-white shadow-lg shadow-blue-950/50'
-                : 'bg-white text-slate-700 hover:text-white border border-slate-200'
+                : 'bg-white text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
             💳 1. 360° கடன் வகைகள் (9)
@@ -178,7 +178,7 @@ export default function FinanceModule() {
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'providers'
                 ? 'bg-purple-600 text-white shadow-lg shadow-purple-950/50'
-                : 'bg-white text-slate-700 hover:text-white border border-slate-200'
+                : 'bg-white text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
             🏦 2. வங்கி • NBFC • ஆப் கடன்
@@ -189,7 +189,7 @@ export default function FinanceModule() {
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'calculator'
                 ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/50'
-                : 'bg-white text-slate-700 hover:text-white border border-slate-200'
+                : 'bg-white text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
             📊 3. EMI & தகுதி கால்குலேட்டர்
@@ -200,7 +200,7 @@ export default function FinanceModule() {
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'documents'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-950/50'
-                : 'bg-white text-slate-700 hover:text-white border border-slate-200'
+                : 'bg-white text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
             📂 4. ஆவணங்கள் சரிபார்ப்பு
@@ -302,7 +302,7 @@ export default function FinanceModule() {
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'banks'
                     ? 'bg-emerald-700 text-white shadow'
-                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-white'
+                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-emerald-800 hover:bg-emerald-50'
                 }`}
               >
                 🏦 வங்கிகள் ({BANK_RATES.length})
@@ -313,7 +313,7 @@ export default function FinanceModule() {
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'nbfc'
                     ? 'bg-purple-600 text-white shadow'
-                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-white'
+                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-emerald-800 hover:bg-emerald-50'
                 }`}
               >
                 🏢 NBFC நிறுவனங்கள் ({NBFC_RATES.length})
@@ -324,7 +324,7 @@ export default function FinanceModule() {
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'apps'
                     ? 'bg-amber-500 text-slate-950 shadow'
-                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-white'
+                    : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-emerald-800 hover:bg-emerald-50'
                 }`}
               >
                 📱 RBI Digital Loan Apps ({DIGITAL_APPS.length})
