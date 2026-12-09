@@ -222,7 +222,7 @@ export default function FinanceModule() {
                     <span className="text-2xl p-2 bg-emerald-50 rounded-xl border border-emerald-200">
                       {card.icon}
                     </span>
-                    <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${card.badgeColor}`}>
+                    <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-300`}>
                       {card.badge}
                     </span>
                   </div>
