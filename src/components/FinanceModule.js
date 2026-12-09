@@ -177,7 +177,7 @@ export default function FinanceModule() {
             onClick={() => setActiveTab('providers')}
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'providers'
-                ? 'bg-purple-600 text-white shadow-lg shadow-purple-950/50'
+                ? 'bg-emerald-700 text-white shadow-lg shadow-purple-950/50'
                 : 'bg-white text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
@@ -199,7 +199,7 @@ export default function FinanceModule() {
             onClick={() => setActiveTab('documents')}
             className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center ${
               activeTab === 'documents'
-                ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-950/50'
+                ? 'bg-emerald-700 text-slate-950 shadow-lg shadow-amber-950/50'
                 : 'bg-white text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
@@ -312,7 +312,7 @@ export default function FinanceModule() {
                 onClick={() => setProviderFilter('nbfc')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'nbfc'
-                    ? 'bg-purple-600 text-white shadow'
+                    ? 'bg-emerald-700 text-white shadow'
                     : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-emerald-800 hover:bg-emerald-50'
                 }`}
               >
@@ -323,7 +323,7 @@ export default function FinanceModule() {
                 onClick={() => setProviderFilter('apps')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                   providerFilter === 'apps'
-                    ? 'bg-amber-500 text-slate-950 shadow'
+                    ? 'bg-emerald-700 text-slate-950 shadow'
                     : 'bg-slate-50 text-slate-600 border border-slate-200 hover:text-emerald-800 hover:bg-emerald-50'
                 }`}
               >
@@ -456,7 +456,7 @@ export default function FinanceModule() {
                     }}
                     className={`p-3 rounded-xl border transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-emerald-50 border-emerald-500 text-white'
+                        ? 'bg-emerald-50 border-emerald-500 text-slate-900'
                         : 'bg-slate-50/70 border-slate-200 text-slate-600 hover:border-slate-300'
                     }`}
                   >
@@ -541,7 +541,7 @@ export default function FinanceModule() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-emerald-950/50 to-slate-950 border border-emerald-200 p-5 rounded-2xl flex flex-col justify-between">
+            <div className="bg-gradient-to-br from-emerald-50 to-slate-50 border border-emerald-200 p-5 rounded-2xl flex flex-col justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                   {uiLabels.resultTitle || 'கடன் தகுதி முடிவு'}

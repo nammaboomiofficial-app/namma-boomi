@@ -131,7 +131,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
               onClick={() => setSelectedLoanId(category.id)}
               className={`text-left p-3.5 rounded-2xl border transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-emerald-500/15 border-emerald-500 text-white shadow-lg shadow-emerald-500/10'
+                  ? 'bg-emerald-500/15 border-emerald-500 text-slate-900 shadow-lg shadow-emerald-500/10'
                   : 'bg-slate-100/40 border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700'
               }`}
             >
@@ -162,7 +162,7 @@ ${pendingList || 'அனைத்தும் தயாராக உள்ளன
               onClick={() => toggleDoc(doc.id)}
               className={`p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer select-none ${
                 isDone
-                  ? 'bg-emerald-950/30 border-emerald-300 text-white'
+                  ? 'bg-emerald-950/30 border-emerald-300 text-slate-900'
                   : 'bg-slate-100/50 border-slate-200 text-slate-600 hover:border-slate-200'
               }`}
             >
