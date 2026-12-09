@@ -739,7 +739,7 @@ export default function LegalAuditPromo() {
                 className="bg-white p-4 rounded-2xl border border-slate-200 hover:border-blue-500/40 flex flex-col justify-between space-y-3 transition"
               >
                 <div className="space-y-1.5">
-                  <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold tracking-wide mb-1.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-extrabold tracking-wide mb-1.5">{portal.code}
                   </span>
                   <h4 className="text-xs font-bold text-slate-900 leading-snug">{portal.name}</h4>
                   <p className="text-[11px] text-slate-600 font-medium leading-relaxed">{portal.tag}</p>
