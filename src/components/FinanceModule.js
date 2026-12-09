@@ -153,7 +153,7 @@ export default function FinanceModule() {
             type="button"
             disabled={loading}
             onClick={() => handleLoanEnquiry(selectedLoan)}
-            className="w-full lg:w-auto lg:mt-5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-lg text-xs transition shadow-lg cursor-pointer whitespace-nowrap"
+            className="w-full lg:w-auto lg:mt-5 bg-emerald-700 hover:bg-emerald-50 text-white font-bold px-5 py-2.5 rounded-lg text-xs transition shadow-lg cursor-pointer whitespace-nowrap"
           >
             {loading ? 'இணைகிறது...' : '📲 உடனடி இலவச ஆலோசனை ↗'}
           </button>
@@ -258,7 +258,7 @@ export default function FinanceModule() {
                   <button
                     type="button"
                     onClick={() => handleLoanEnquiry(card.title)}
-                    className="flex-1 py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold border border-slate-300 transition cursor-pointer"
+                    className="flex-1 py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-50 text-white text-xs font-semibold border border-slate-300 transition cursor-pointer"
                   >
                     விசாரிக்க ↗
                   </button>
@@ -412,7 +412,7 @@ export default function FinanceModule() {
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <h4 className="text-sm font-black text-slate-900">{app.name}</h4>
-                        <span className="text-[10px] text-emerald-700 bg-emerald-950/70 border border-emerald-200 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                           {app.speed}
                         </span>
                       </div>
@@ -569,7 +569,7 @@ export default function FinanceModule() {
                 <button
                   type="button"
                   onClick={handleShareEligibility}
-                  className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition cursor-pointer"
+                  className="w-full bg-emerald-700 hover:bg-emerald-50 text-white font-bold py-2.5 px-4 rounded-xl text-xs transition cursor-pointer"
                 >
                   📲 கடன் தகுதி அறிக்கையைப் பகிர்க (WhatsApp)
                 </button>
