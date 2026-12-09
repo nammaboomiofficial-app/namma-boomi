@@ -266,7 +266,7 @@ export default function LegalAuditPromo() {
 
   return (
     <section className="py-6 px-2 sm:px-4 max-w-6xl mx-auto text-left space-y-6" id="legal-audit-service">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-emerald-50/40 to-emerald-950 border border-emerald-500/30 p-5 sm:p-10 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-emerald-50/40 to-emerald-50/60 border border-slate-200 p-5 sm:p-10 shadow-2xl">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -277,8 +277,8 @@ export default function LegalAuditPromo() {
             onClick={() => setActiveTab('audit')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'audit'
-                ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/25'
-                : 'bg-emerald-50 text-slate-800 hover:text-slate-900 border border-slate-200'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 border border-slate-200'
             }`}
           >
             🛡️ 1. ₹{config.priceDiscounted} நில ஆவண தணிக்கை (8-Layer Audit)
@@ -288,8 +288,8 @@ export default function LegalAuditPromo() {
             onClick={() => setActiveTab('petition_studio')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'petition_studio'
-                ? 'bg-indigo-600 text-slate-900 shadow-lg shadow-indigo-950/50'
-                : 'bg-emerald-50 text-slate-800 hover:text-slate-900 border border-slate-200'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 border border-slate-200'
             }`}
           >
             📝 2. AI அரசு மனு & RTI உருவாக்கி (A4 PDF)
@@ -299,8 +299,8 @@ export default function LegalAuditPromo() {
             onClick={() => setActiveTab('stamp_calc')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'stamp_calc'
-                ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-950/50'
-                : 'bg-emerald-50 text-slate-800 hover:text-slate-900 border border-slate-200'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 border border-slate-200'
             }`}
           >
             🧮 3. பத்திரப் பதிவு & முத்திரைத் தாள் கணிப்பான்
@@ -310,8 +310,8 @@ export default function LegalAuditPromo() {
             onClick={() => setActiveTab('legal_portals')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === 'legal_portals'
-                ? 'bg-blue-600 text-slate-900 shadow-lg shadow-blue-950/50'
-                : 'bg-emerald-50 text-slate-800 hover:text-slate-900 border border-slate-200'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-900 border border-slate-200'
             }`}
           >
             🏛️ 4. TNREGINET, பட்டா & சட்ட போர்ட்டல்கள் (8)
@@ -323,12 +323,12 @@ export default function LegalAuditPromo() {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* இடதுபுறம்: சேவையின் விவரங்கள் */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-slate-200 text-emerald-700 text-xs font-bold uppercase tracking-wider">
                 {uiLabels.badge}
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
-                {uiLabels.mainTitle} <span className="text-emerald-400">{uiLabels.mainTitleHighlight}</span>
+                {uiLabels.mainTitle} <span className="text-emerald-700">{uiLabels.mainTitleHighlight}</span>
               </h2>
 
               <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
@@ -341,7 +341,7 @@ export default function LegalAuditPromo() {
                     key={idx}
                     className="flex items-center gap-2.5 text-xs text-slate-800 bg-slate-50/60 p-3 rounded-xl border border-slate-200/50"
                   >
-                    <span className="text-emerald-400 font-black text-base">✓</span>
+                    <span className="text-emerald-700 font-black text-base">✓</span>
                     <span>{feature}</span>
                   </div>
                 ))}
@@ -351,7 +351,7 @@ export default function LegalAuditPromo() {
                 <button
                   type="button"
                   onClick={() => setShowSample(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-700 text-emerald-400 border border-emerald-500/40 text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-500/40 text-xs sm:text-sm font-bold transition-all shadow-md cursor-pointer"
                 >
                   {uiLabels.viewSampleBtn}
                 </button>
@@ -367,7 +367,7 @@ export default function LegalAuditPromo() {
                 </div>
                 <div className="text-right">
                   <span className="text-xs text-slate-600 line-through block">₹{config.priceOriginal}</span>
-                  <span className="text-xl font-extrabold text-emerald-400">₹{config.priceDiscounted}</span>
+                  <span className="text-xl font-extrabold text-emerald-700">₹{config.priceDiscounted}</span>
                 </div>
               </div>
 
@@ -482,7 +482,7 @@ export default function LegalAuditPromo() {
 
                 <button
                   type="submit"
-                  className="w-full py-3 mt-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-sm transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 mt-2 bg-emerald-700 hover:bg-emerald-800 text-white font-black rounded-xl text-sm transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {submitButtonText}
                 </button>
@@ -497,7 +497,7 @@ export default function LegalAuditPromo() {
         {activeTab === 'petition_studio' && (
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 space-y-3 text-xs">
-              <h3 className="text-sm font-bold text-indigo-300">
+              <h3 className="text-sm font-bold text-emerald-700">
                 📝 1. அரசு மனு / RTI / சட்ட நோட்டீஸ் விவரங்கள்
               </h3>
               <div>
@@ -698,7 +698,7 @@ export default function LegalAuditPromo() {
                   step={50000}
                   value={propertyValue}
                   onChange={(e) => setPropertyValue(Number(e.target.value))}
-                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-amber-300 font-bold text-sm"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-amber-700 font-bold text-sm"
                 />
               </div>
               <p className="text-[11px] text-slate-600">{stampDutyStats.note}</p>
@@ -715,13 +715,13 @@ export default function LegalAuditPromo() {
                 </div>
                 <div className="bg-white p-3 rounded-xl border border-slate-200">
                   <span className="text-slate-600 block text-[10px]">பதிவுக் கட்டணம் (Reg Fee):</span>
-                  <span className="text-base font-black text-blue-300">
+                  <span className="text-base font-black text-emerald-700">
                     ₹{stampDutyStats.regFee.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="bg-white p-3 rounded-xl border border-emerald-500/30">
-                  <span className="text-emerald-400 block text-[10px]">மொத்த அரசு கட்டணம்:</span>
-                  <span className="text-lg font-black text-emerald-400">
+                <div className="bg-white p-3 rounded-xl border border-slate-200">
+                  <span className="text-emerald-700 block text-[10px]">மொத்த அரசு கட்டணம்:</span>
+                  <span className="text-lg font-black text-emerald-700">
                     ₹{stampDutyStats.total.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -739,17 +739,17 @@ export default function LegalAuditPromo() {
                 className="bg-white p-4 rounded-2xl border border-slate-200 hover:border-blue-500/40 flex flex-col justify-between space-y-3 transition"
               >
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-950 text-blue-300 border border-blue-500/30 inline-block">
+                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-950 text-emerald-700 border border-blue-500/30 inline-block">
                     {portal.code}
                   </span>
                   <h4 className="text-xs font-bold text-slate-900 leading-snug">{portal.name}</h4>
-                  <p className="text-[11px] text-emerald-400">{portal.tag}</p>
+                  <p className="text-[11px] text-emerald-700">{portal.tag}</p>
                 </div>
                 <a
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 px-3 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-slate-900 border border-blue-500/30 text-xs font-bold text-center transition"
+                  className="w-full py-2 px-3 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-emerald-700 hover:text-slate-900 border border-blue-500/30 text-xs font-bold text-center transition"
                 >
                   தளம் செல்ல ↗
                 </a>
