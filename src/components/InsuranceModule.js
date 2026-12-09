@@ -528,7 +528,7 @@ export default function InsuranceModule({ setCurrentModule }) {
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-slate-900 font-bold text-xs shadow-lg shadow-cyan-950/40 transition-all flex items-center gap-1.5"
+              className="px-6 py-2 rounded-lg bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold text-xs shadow-lg shadow-cyan-950/40 transition-all flex items-center gap-1.5"
             >
               {loading ? 'தயாராகிறது...' : 'பாலிசி & அரசு திட்ட விவரம் பெற (WhatsApp) ↗'}
             </button>
