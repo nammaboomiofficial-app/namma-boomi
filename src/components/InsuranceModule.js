@@ -245,7 +245,7 @@ export default function InsuranceModule({ setCurrentModule }) {
                 <button
                   onClick={() => setFamilyType('nuclear')}
                   className={`w-full text-left p-3 rounded-xl border transition-all ${
-                    familyType === 'nuclear' ? 'bg-emerald-700/15 border-emerald-200 text-white' : 'bg-white shadow-sm border-slate-200 text-slate-600'
+                    familyType === 'nuclear' ? 'bg-emerald-50 border-emerald-200 text-slate-900' : 'bg-white shadow-sm border-slate-200 text-slate-600'
                   }`}
                 >
                   <div className="text-xs font-bold">கணவன், மனைவி & குழந்தைகள் (Family Floater)</div>
@@ -254,7 +254,7 @@ export default function InsuranceModule({ setCurrentModule }) {
                 <button
                   onClick={() => setFamilyType('individual')}
                   className={`w-full text-left p-3 rounded-xl border transition-all ${
-                    familyType === 'individual' ? 'bg-emerald-700/15 border-emerald-200 text-white' : 'bg-white shadow-sm border-slate-200 text-slate-600'
+                    familyType === 'individual' ? 'bg-emerald-50 border-emerald-200 text-slate-900' : 'bg-white shadow-sm border-slate-200 text-slate-600'
                   }`}
                 >
                   <div className="text-xs font-bold">தனிநபர் காப்பீடு (Individual Cover)</div>
@@ -263,7 +263,7 @@ export default function InsuranceModule({ setCurrentModule }) {
                 <button
                   onClick={() => setFamilyType('parents')}
                   className={`w-full text-left p-3 rounded-xl border transition-all ${
-                    familyType === 'parents' ? 'bg-emerald-700/15 border-emerald-200 text-white' : 'bg-white shadow-sm border-slate-200 text-slate-600'
+                    familyType === 'parents' ? 'bg-emerald-50 border-emerald-200 text-slate-900' : 'bg-white shadow-sm border-slate-200 text-slate-600'
                   }`}
                 >
                   <div className="text-xs font-bold">பெற்றோர் & முதியோர் (Senior Citizen)</div>
@@ -380,7 +380,7 @@ export default function InsuranceModule({ setCurrentModule }) {
                     key={veh.id}
                     onClick={() => setSelectedVehicle(veh.id)}
                     className={`w-full text-left p-3 rounded-xl border transition-all ${
-                      selectedVehicle === veh.id ? 'bg-emerald-700/15 border-emerald-200 text-white' : 'bg-white shadow-sm border-slate-200 text-slate-600'
+                      selectedVehicle === veh.id ? 'bg-emerald-50 border-emerald-200 text-slate-900' : 'bg-white shadow-sm border-slate-200 text-slate-600'
                     }`}
                   >
                     <div className="text-xs font-bold">{veh.name}</div>
