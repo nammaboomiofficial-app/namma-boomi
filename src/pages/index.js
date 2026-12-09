@@ -537,7 +537,7 @@ window.open(url, '_blank');
               icon: '🚗',
               bg: 'from-sky-950/40 via-emerald-50/40 to-white',
               border: 'border-sky-500/30',
-              accent: 'text-sky-400',
+              accent: 'text-sky-700',
               btn: 'bg-sky-600 hover:bg-sky-500',
               badge: 'bg-sky-500/10 text-sky-300 border-sky-500/20',
               tags: ['டூர் பேக்கேஜ்', 'கால் டாக்ஸி', 'ஹோட்டல் ரூம்கள்', 'ஹில் ஸ்டேஷன் ட்ரிப்']
@@ -1028,7 +1028,7 @@ window.open(url, '_blank');
                             </div>
                             <div className="flex items-center gap-1">
                               <span className="text-sky-700">💧</span>
-                              <span class=text-slate-800>{land.waterNote}</span>
+                              <span class=text-slate-800><span class=text-slate-800>{land.waterNote || land.water || " நிலத்தடி நீர் / பாசன விவரம்}</span></span>
                             </div>
                           </div>
                         </div>
@@ -1477,7 +1477,7 @@ window.open(url, '_blank');
                         <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-start gap-2.5">
                           <span className="text-xl">💧</span>
                           <div>
-                            <strong className="text-sky-400 block mb-0.5">நிலத்தடி நீர் மட்டம்</strong>
+                            <strong className="text-sky-700 block mb-0.5">நிலத்தடி நீர் மட்டம்</strong>
                             <p className="text-slate-800 text-[11px]">{surveyResult.waterLevel}</p>
                           </div>
                         </div>
