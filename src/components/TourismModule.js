@@ -37,7 +37,6 @@ export default function TourismModule({ setCurrentModule }) {
   const [selectedHighway, setSelectedHighway] = useState('nh45');
   const [travelersCount, setTravelersCount] = useState(4);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFilter, setSelectedFilter] = useState('அனைத்தும்');
 
   // AI தனிப்பயன் பயணத் திட்டமிடல் (Custom AI Trip Planner)
   const [aiTripForm, setAiTripForm] = useState({
@@ -229,7 +228,7 @@ export default function TourismModule({ setCurrentModule }) {
           },
           selectedForm: '360 Tamil Nadu AI Custom Trip Planner',
           applicationMode: 'education',
-          customNote: `????????? ???????? ????????????, ${aiTripForm.fromCity}-???????? ${aiTripForm.destination} ???????? ${aiTripForm.days} ???????????? ?????????? ????????? 5 ????????????? ????: 1) ???? 1, 2, 3 ??????? ???????, 2) ??????? ???????, 3) ${travelersCount} ???????????? ?????? ?????.`
+          customNote: `தமிழ்நாடு சுற்றுலா வழிகாட்டியாக, ${aiTripForm.fromCity}-லிருந்து ${aiTripForm.destination}-க்கு ${aiTripForm.days} பயணத்திற்கான முழுமையான 360° அட்டவணையைத் தருக.`
         })
       });
       const data = await res.json();
@@ -283,6 +282,14 @@ export default function TourismModule({ setCurrentModule }) {
         s.type?.toLowerCase().includes(q)
     );
   }, [activeDistrictData, searchQuery]);
+
+  // AI பதிலைப் பகுப்பாய்வு செய்து தனித்தனி கார்டுகளாகப் பிரிக்கும் Smart Formatter
+  const formattedCards = useMemo(() => {
+    if (!aiTripPlan) return [];
+    // பத்திகள் அல்லது எண்களின் அடிப்படையில் பிரிக்கிறது
+    const rawBlocks = aiTripPlan.split(/(?=\n\d+\.|\nநாள்|\nஉள்ளூர்|\nசெலவு)/g);
+    return rawBlocks.map(b => b.trim()).filter(Boolean);
+  }, [aiTripPlan]);
 
   return (
     <div
@@ -463,36 +470,26 @@ export default function TourismModule({ setCurrentModule }) {
             {aiTripPlan && (
               <div style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div style={{ fontSize: '16px', fontWeight: 'bold', color: '#047857', borderBottom: '2px solid #047857', paddingBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  ??? <span>??????????? 360� AI ????? ??????? & ??? ???????</span>
+                  🗺️ <span>உங்களுக்கான 360° AI பயணத் திட்டம் & நேர அட்டவணை</span>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '14px' }}>
-                  {aiTripPlan.split('
-
-').map((block, idx) => {
-                    const trimmed = block.trim();
-                    if (!trimmed) return null;
-
-                    const isDayHeader = trimmed.startsWith('1.') || trimmed.startsWith('????') || trimmed.includes('???? 1') || trimmed.includes('???? 2') || trimmed.includes('???? 3') || trimmed.includes('???? 4');
-                    const isFoodHeader = trimmed.includes('????') || trimmed.startsWith('2.');
-                    const isBudgetHeader = trimmed.includes('?????') || trimmed.startsWith('3.');
-
+                  {formattedCards.map((block, idx) => {
+                    const isFoodHeader = block.includes('உணவு') || block.includes('2. உள்ளூர்');
+                    const isBudgetHeader = block.includes('செலவு') || block.includes('3. உத்தேச');
+                    
                     let cardBg = '#ffffff';
-                    let borderLeftColor = '#047857';
-                    let titleIcon = '??';
+                    let borderLeftColor = '#059669';
+                    let titleIcon = '🗓️';
 
-                    if (isDayHeader) {
-                      cardBg = '#ffffff';
-                      borderLeftColor = '#059669';
-                      titleIcon = '???';
-                    } else if (isFoodHeader) {
+                    if (isFoodHeader) {
                       cardBg = '#f0fdf4';
                       borderLeftColor = '#16a34a';
-                      titleIcon = '??';
+                      titleIcon = '🍲';
                     } else if (isBudgetHeader) {
                       cardBg = '#ecfdf5';
                       borderLeftColor = '#047857';
-                      titleIcon = '??';
+                      titleIcon = '💰';
                     }
 
                     return (
@@ -511,7 +508,7 @@ export default function TourismModule({ setCurrentModule }) {
                       >
                         <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.7', fontSize: '13px', color: '#0f172a', fontWeight: '500' }}>
                           <span style={{ fontSize: '15px', marginRight: '6px' }}>{titleIcon}</span>
-                          {trimmed}
+                          {block}
                         </div>
                       </div>
                     );
@@ -932,7 +929,7 @@ export default function TourismModule({ setCurrentModule }) {
 
               <div style={{ marginTop: '12px', background: '#ffffff', padding: '10px 14px', borderRadius: '8px', border: '1px dashed #e2e8f0' }}>
                 <span style={{ fontSize: '12px', color: '#b45309', fontWeight: 'bold' }}>🍲 புகழ்பெற்ற உள்ளூர் உணவுகள் & ஸ்பெஷல்: </span>
-                <span style={{ fontSize: '12px', color: '#e2e8f0' }}>{activeDistrictData.famousFood}</span>
+                <span style={{ fontSize: '12px', color: '#0f172a' }}>{activeDistrictData.famousFood}</span>
               </div>
             </div>
 
