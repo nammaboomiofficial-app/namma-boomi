@@ -283,15 +283,16 @@ export default function TourismModule({ setCurrentModule }) {
     );
   }, [activeDistrictData, searchQuery]);
 
-  // AI பதிலைத் துல்லியமாகப் பகுப்பாய்வு செய்து எமரால்டு கார்டுகளாகப் பிரிக்கும் Smart Formatter
-  const formattedCards = useMemo(() => {
+  // AI பதிலில் உள்ள 3 பிரதான பகுதிகளை மட்டும் துல்லியமாகப் பிரிக்கும் Advanced Section Logic
+  const mainSections = useMemo(() => {
     if (!aiTripPlan) return [];
-    
-    // AI உரையில் உள்ள நாள் மற்றும் தலைப்புகளை வைத்துப் பிரித்தல்
-    const splitRegex = /(?=\n?\b(?:1\.|2\.|3\.|நாள்\s*\d+|உள்ளூர்|சுற்றுலா|செலவு|குறிப்புகள்)\b)/gi;
-    const rawBlocks = aiTripPlan.split(splitRegex);
 
-    return rawBlocks.map(b => b.trim()).filter(Boolean);
+    // '1. பார்க்க', '2. உள்ளூர்', '3. சுற்றுலா' ஆகிய பிரதான தலைப்புகளை வைத்து மட்டும் பிரிக்கிறது
+    const sectionRegex = /(?=\n?\b(?:1\.\s*பார்க்க|2\.\s*உள்ளூர்|3\.\s*சுற்றுலா|1\.\s*முக்கிய|2\.\s*சிறப்பு|3\.\s*உத்தேச)\b)/gi;
+    const blocks = aiTripPlan.split(sectionRegex).map(b => b.trim()).filter(Boolean);
+
+    if (blocks.length > 0) return blocks;
+    return [aiTripPlan]; // Fallback
   }, [aiTripPlan]);
 
   return (
@@ -476,20 +477,20 @@ export default function TourismModule({ setCurrentModule }) {
                   🗺️ <span>உங்களுக்கான 360° AI பயணத் திட்டம் & நேர அட்டவணை</span>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '14px' }}>
-                  {formattedCards.map((block, idx) => {
-                    const isFoodHeader = block.includes('உணவு') || block.includes('2. உள்ளூர்');
-                    const isBudgetHeader = block.includes('செலவு') || block.includes('3. உத்தேச');
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '16px' }}>
+                  {mainSections.map((sectionText, idx) => {
+                    const isFoodSection = sectionText.includes('உணவு') || sectionText.includes('2.');
+                    const isBudgetSection = sectionText.includes('செலவு') || sectionText.includes('3.');
                     
                     let cardBg = '#ffffff';
                     let borderLeftColor = '#059669';
                     let titleIcon = '🗓️';
 
-                    if (isFoodHeader) {
+                    if (isFoodSection) {
                       cardBg = '#f0fdf4';
                       borderLeftColor = '#16a34a';
                       titleIcon = '🍲';
-                    } else if (isBudgetHeader) {
+                    } else if (isBudgetSection) {
                       cardBg = '#ecfdf5';
                       borderLeftColor = '#047857';
                       titleIcon = '💰';
@@ -499,19 +500,19 @@ export default function TourismModule({ setCurrentModule }) {
                       <div
                         key={idx}
                         style={{
-                          padding: '16px 18px',
+                          padding: '18px 20px',
                           background: cardBg,
-                          borderRadius: '12px',
-                          borderLeft: `5px solid ${borderLeftColor}`,
+                          borderRadius: '14px',
+                          borderLeft: `6px solid ${borderLeftColor}`,
                           borderTop: '1px solid #cbd5e1',
                           borderRight: '1px solid #cbd5e1',
                           borderBottom: '1px solid #cbd5e1',
-                          boxShadow: '0 2px 6px rgba(0,0,0,0.04)'
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
                         }}
                       >
-                        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.7', fontSize: '13px', color: '#0f172a', fontWeight: '500' }}>
-                          <span style={{ fontSize: '15px', marginRight: '6px' }}>{titleIcon}</span>
-                          {block}
+                        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.8', fontSize: '13px', color: '#0f172a', fontWeight: '500' }}>
+                          <span style={{ fontSize: '16px', marginRight: '6px' }}>{titleIcon}</span>
+                          {sectionText}
                         </div>
                       </div>
                     );
