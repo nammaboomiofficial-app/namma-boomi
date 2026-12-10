@@ -373,9 +373,8 @@ export default function TourismModule({ setCurrentModule }) {
                 padding: '10px 18px',
                 borderRadius: '10px',
                 border: 'none',
-                background:
-                  activeTab === tab.id ? 'linear-gradient(135deg, #047857 0%, #065f46 100%)' : '#ffffff',
-                color: activeTab === tab.id ? '#ffffff' : '#64748b',
+                background: activeTab === tab.id ? 'linear-gradient(135deg, #047857 0%, #065f46 100%)' : '#ffffff',
+                color: activeTab === tab.id ? '#ffffff' : '#334155',
                 fontWeight: 'bold',
                 fontSize: '13px',
                 cursor: 'pointer',
