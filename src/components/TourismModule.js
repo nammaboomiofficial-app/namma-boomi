@@ -405,8 +405,7 @@ export default function TourismModule({ setCurrentModule }) {
                 disabled={isAiTripLoading}
                 style={{
                   padding: '10px 18px',
-                  background: '#047857',
-                  color: '#0f172a',
+                  background: '#047857', color: '#ffffff',
                   border: 'none',
                   borderRadius: '10px',
                   fontWeight: 'bold',
@@ -528,7 +527,7 @@ export default function TourismModule({ setCurrentModule }) {
                 <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <span style={{ background: '#047857', color: '#0f172a', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 'bold' }}>
+                      <span style={{ background: '#047857', color: '#ffffff', padding: '4px 10px', borderRadius: '6px', fontSize: '12px', fontWeight: 'bold' }}>
                         {stop.km}
                       </span>
                       <span style={{ fontSize: '16px', fontWeight: 'bold', color: '#0f172a' }}>{stop.spot}</span>
@@ -566,7 +565,7 @@ export default function TourismModule({ setCurrentModule }) {
         {/* TAB 1: AI TOUR PLANNER & CIRCUITS */}
         {activeTab === 'planner' && (
           <div>
-            <div style={{ background: '#ffffff', border: '1px solid #1f2937', borderRadius: '16px', padding: '16px', marginBottom: '24px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '16px', marginBottom: '24px' }}>
               <div style={{ fontSize: '13px', color: '#64748b', marginBottom: '12px', fontWeight: 'bold' }}>
                 தமிழ்நாடு முதன்மை சுற்றுலா சுற்றுகள் (Choose Your Circuit):
               </div>
@@ -592,7 +591,7 @@ export default function TourismModule({ setCurrentModule }) {
                     padding: '14px',
                     borderRadius: '12px',
                     cursor: 'pointer',
-                    background: selectedCircuit === 'arupadai' ? 'linear-gradient(135deg, #854d0e 0%, #0f172a 100%)' : '#ffffff',
+                    background: selectedCircuit === 'arupadai' ? '#047857' : '#ffffff',
                     border: selectedCircuit === 'arupadai' ? '2px solid #047857' : '1px solid #e2e8f0'
                   }}
                 >
@@ -607,7 +606,7 @@ export default function TourismModule({ setCurrentModule }) {
                     padding: '14px',
                     borderRadius: '12px',
                     cursor: 'pointer',
-                    background: selectedCircuit === 'hills_falls' ? 'linear-gradient(135deg, #065f46 0%, #0f172a 100%)' : '#ffffff',
+                    background: selectedCircuit === 'hills_falls' ? '#047857' : '#ffffff',
                     border: selectedCircuit === 'hills_falls' ? '2px solid #34d399' : '1px solid #e2e8f0'
                   }}
                 >
@@ -622,7 +621,7 @@ export default function TourismModule({ setCurrentModule }) {
                     padding: '14px',
                     borderRadius: '12px',
                     cursor: 'pointer',
-                    background: selectedCircuit === 'agri' ? 'linear-gradient(135deg, #14532d 0%, #0f172a 100%)' : '#ffffff',
+                    background: selectedCircuit === 'agri' ? '#047857' : '#ffffff',
                     border: selectedCircuit === 'agri' ? '2px solid #059669' : '1px solid #e2e8f0'
                   }}
                 >
@@ -644,7 +643,7 @@ export default function TourismModule({ setCurrentModule }) {
                   <div style={{ fontSize: '13px', color: '#64748b' }}>📍 {currentCircuit.subtitle}</div>
                 </div>
 
-                <div style={{ textAlign: 'right', background: 'rgba(0, 0, 0, 0.4)', padding: '12px 18px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
+                <div style={{ textAlign: 'right', background: '#f8fafc', padding: '12px 18px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
                   <div style={{ fontSize: '11px', color: '#64748b' }}>மொத்த திட்ட மதிப்பீடு ({travelersCount} நபர்)</div>
                   <div style={{ fontSize: '22px', fontWeight: '900', color: '#059669' }}>₹{grandTotalBudget.toLocaleString()}</div>
                   <div style={{ fontSize: '11px', color: '#047857' }}>தனிநபர் பங்கு: ₹{Math.round(grandTotalBudget / travelersCount).toLocaleString()}</div>
@@ -656,14 +655,14 @@ export default function TourismModule({ setCurrentModule }) {
                 <button
                   type="button"
                   onClick={handleWhatsAppShare}
-                  style={{ flex: 1, minWidth: '180px', padding: '12px 18px', background: '#16a34a', color: '#0f172a', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 'bold', fontSize: '13px' }}
+                  style={{ flex: 1, minWidth: '180px', padding: '12px 18px', background: '#16a34a', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 'bold', fontSize: '13px' }}
                 >
                   <span>📲</span> வாட்ஸ்அப்பில் பயணத் திட்டம் பகிர்க
                 </button>
                 <button
                   type="button"
                   onClick={handleGoogleMapsRoute}
-                  style={{ flex: 1, minWidth: '180px', padding: '12px 18px', background: '#047857', color: '#0f172a', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 'bold', fontSize: '13px' }}
+                  style={{ flex: 1, minWidth: '180px', padding: '12px 18px', background: '#047857', color: '#ffffff', border: 'none', borderRadius: '10px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontWeight: 'bold', fontSize: '13px' }}
                 >
                   <span>🗺️</span> கூகுள் மேப் முழு வழித்தடம்
                 </button>
@@ -870,7 +869,7 @@ export default function TourismModule({ setCurrentModule }) {
                   <button
                     type="button"
                     onClick={() => window.open(`https://www.google.com/maps/search/${activeDistrictData.mapQuery}`, '_blank')}
-                    style={{ padding: '8px 16px', background: '#047857', color: '#0f172a', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
+                    style={{ padding: '8px 16px', background: '#047857', color: '#ffffff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: 'bold' }}
                   >
                     🗺️ இந்த மாவட்டத்தின் மேப்
                   </button>
@@ -997,7 +996,7 @@ export default function TourismModule({ setCurrentModule }) {
                       href={portal.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ padding: '8px 12px', background: '#047857', color: '#0f172a', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', textAlign: 'center', textDecoration: 'none' }}
+                      style={{ padding: '8px 12px', background: '#047857', color: '#ffffff', borderRadius: '8px', fontSize: '12px', fontWeight: 'bold', textAlign: 'center', textDecoration: 'none' }}
                     >
                       அதிகாரப்பூர்வ தளம் செல்ல ↗
                     </a>
