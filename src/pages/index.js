@@ -331,6 +331,11 @@ window.open(url, '_blank');
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-24">
       <AppInstallBanner />
+      {/* நம்ம பூமி 360 AI - A to Z மனுக்கள் & NOC மையம் */}
+<div className="max-w-6xl mx-auto my-4 px-4">
+  <PetitionModule />
+</div>
+
       {/* 1. பிரதான ஹெடர் & பிராண்டிங் */}
       <header className="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
