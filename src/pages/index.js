@@ -50,6 +50,8 @@ const HeroOrbitBanner = dynamic(() => import('../components/HeroOrbitBanner'), {
 const SuperAppHubGrid = dynamic(() => import('../components/SuperAppHubGrid'), { ssr: false, loading: () => null });
 const LiveDistrictAds = dynamic(() => import('../components/LiveDistrictAds'), { ssr: false, loading: () => null });
 const AiStudioHub = dynamic(() => import('../components/AiStudioHub'), { ssr: false, loading: () => null });
+const PetitionModule = dynamic(() => import('../components/PetitionModule'), { ssr: false });
+
 const SellLandModal = dynamic(() => import('../components/SellLandModal'), { ssr: false, loading: () => null });
 const BuyerRequirementModal = dynamic(() => import('../components/BuyerRequirementModal'), { ssr: false, loading: () => null });
 export default function Home() {
@@ -2688,15 +2690,12 @@ window.open(getWhatsAppUrl(msg), '_blank');
           </a>
         </div>
       </div>
-      {/* 360° Pro Studios & Official Govt Portals Directory */}
-      {currentModule === 'home' && (
-  <>
-    {/* <SuperAppHubGrid onSelectModule={(mod) => setCurrentModule(mod)} /> */}
-    
-  </>
-)}
-      {/* ₹499 லீகல் ஆடிட் முன்பதிவு பிரிவு */}
-{(currentModule === 'land' || currentModule === 'patta') && <LegalAuditPromo />}
+              {/* 360° Pro Studios & Official Govt Portals Directory */}
+        <PetitionModule />
+
+        {/* ₹499 லீகல் ஆடிட் முன்பதிவு பிரிவு */}
+        {(currentModule === 'land' || currentModule === 'patta') && <LegalAuditPromo />}
+
 <div className="fixed bottom-24 md:bottom-6 right-4 z-40">
         <FloatingWhatsApp />
       </div>
