@@ -461,8 +461,62 @@ export default function TourismModule({ setCurrentModule }) {
             </div>
 
             {aiTripPlan && (
-              <div style={{ background: '#f8fafc', border: '1px solid #a7f3d0', borderRadius: '12px', padding: '16px', fontSize: '13px', color: '#0f172a', whiteSpace: 'pre-line', lineHeight: '1.6' }}>
-                {aiTripPlan}
+              <div style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ fontSize: '16px', fontWeight: 'bold', color: '#047857', borderBottom: '2px solid #047857', paddingBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  ??? <span>??????????? 360� AI ????? ??????? & ??? ???????</span>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '14px' }}>
+                  {aiTripPlan.split('
+
+').map((block, idx) => {
+                    const trimmed = block.trim();
+                    if (!trimmed) return null;
+
+                    const isDayHeader = trimmed.startsWith('1.') || trimmed.startsWith('????') || trimmed.includes('???? 1') || trimmed.includes('???? 2') || trimmed.includes('???? 3') || trimmed.includes('???? 4');
+                    const isFoodHeader = trimmed.includes('????') || trimmed.startsWith('2.');
+                    const isBudgetHeader = trimmed.includes('?????') || trimmed.startsWith('3.');
+
+                    let cardBg = '#ffffff';
+                    let borderLeftColor = '#047857';
+                    let titleIcon = '??';
+
+                    if (isDayHeader) {
+                      cardBg = '#ffffff';
+                      borderLeftColor = '#059669';
+                      titleIcon = '???';
+                    } else if (isFoodHeader) {
+                      cardBg = '#f0fdf4';
+                      borderLeftColor = '#16a34a';
+                      titleIcon = '??';
+                    } else if (isBudgetHeader) {
+                      cardBg = '#ecfdf5';
+                      borderLeftColor = '#047857';
+                      titleIcon = '??';
+                    }
+
+                    return (
+                      <div
+                        key={idx}
+                        style={{
+                          padding: '16px 18px',
+                          background: cardBg,
+                          borderRadius: '12px',
+                          borderLeft: `5px solid ${borderLeftColor}`,
+                          borderTop: '1px solid #cbd5e1',
+                          borderRight: '1px solid #cbd5e1',
+                          borderBottom: '1px solid #cbd5e1',
+                          boxShadow: '0 2px 6px rgba(0,0,0,0.04)'
+                        }}
+                      >
+                        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.7', fontSize: '13px', color: '#0f172a', fontWeight: '500' }}>
+                          <span style={{ fontSize: '15px', marginRight: '6px' }}>{titleIcon}</span>
+                          {trimmed}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
