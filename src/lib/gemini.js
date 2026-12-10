@@ -17,7 +17,7 @@ function selectBestModel(queryText, requestedMode = 'auto') {
     'பத்திரம்', 'pathiram', 'பட்டா', 'patta', 'சிட்டா', 'chitta', 'fmb', 'வில்லங்கம்', 'ec', 'encumbrance',
     'deed', 'சர்வே', 'survey', 'legal', 'audit', 'நிலம்', 'nilam', 'land', 'plot', 'bhoomi',
     'ஜோதிடம்', 'jothidam', 'ஜாதகம்', 'jathagam', 'ராசி', 'rasi', 'நட்சத்திரம்', 'nakshatra', 'astrology', 'horoscope',
-    'resume', 'ats', 'ரெஸ்யூம்', 'விவசாயம்', 'vivasayam', 'மண்வளம்', 'பயிர்', 'agriculture', 'crop',
+    'resume', 'ats', 'ரெஸ்யூம்', 'விவசாயம்', 'vivasayam', 'மண்வளம்', 'பயிர்', 'agriculture', 'crop', '????????', '?????', 'tour', 'trip', 'travel', 'itinerary', 'namma-boomi-tourist',
     'சுற்றுலா', 'பயணம்', 'சுற்றுலா வழிகாட்டி', 'tour', 'trip', 'travel', 'itinerary', 'namma-boomi-tourist', 'tamil tourism guide mentor'
   ];
 

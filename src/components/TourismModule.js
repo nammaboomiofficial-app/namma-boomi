@@ -286,29 +286,28 @@ export default function TourismModule({ setCurrentModule }) {
   // AI பதிலில் உள்ள 3 பிரதான பிரிவுகளை (1. பார்க்க வேண்டியவை, 2. உணவுகள், 3. செலவுகள்) மட்டும் துல்லியமாகப் பிரிக்கும் எளிய தர்க்கம்
   const parsedSections = useMemo(() => {
     if (!aiTripPlan) return [];
-
-    let scheduleText = '';
-    let foodText = '';
-    let budgetText = '';
-
     const text = aiTripPlan.trim();
 
-    // 2. உள்ளூர் மற்றும் 3. சுற்றுலா பகுதிகளைக் கண்டறிதல்
-    const foodIndex = text.search(/\n?\s*(?:2\.|2\s*-)\s*உள்ளூர்/i);
-    const budgetIndex = text.search(/\n?\s*(?:3\.|3\s*-)\s*சுற்றுலா/i);
+    const foodIndex = text.search(/\n?\s*(?:2\.|2\s*-)\s*???????/i);
+    const budgetIndex = text.search(/\n?\s*(?:3\.|3\s*-)\s*????????/i);
+
+    let scheduleText = text;
+    let foodText = '';
+    let budgetText = '';
 
     if (foodIndex !== -1 && budgetIndex !== -1 && budgetIndex > foodIndex) {
       scheduleText = text.substring(0, foodIndex).trim();
       foodText = text.substring(foodIndex, budgetIndex).trim();
       budgetText = text.substring(budgetIndex).trim();
-    } else {
-      scheduleText = text;
+    } else if (foodIndex !== -1) {
+      scheduleText = text.substring(0, foodIndex).trim();
+      foodText = text.substring(foodIndex).trim();
     }
 
     const sections = [];
-    if (scheduleText) sections.push({ type: 'schedule', title: '🗓️ 360° பயண அட்டவணை', text: scheduleText });
-    if (foodText) sections.push({ type: 'food', title: '🍲 உள்ளூர் சிறப்பு உணவுகள்', text: foodText });
-    if (budgetText) sections.push({ type: 'budget', title: '💰 உத்தேச செலவுகள் & குறிப்புகள்', text: budgetText });
+    if (scheduleText) sections.push({ type: 'schedule', title: '??? 360� ??? ???????', text: scheduleText });
+    if (foodText) sections.push({ type: 'food', title: '?? ??????? ??????? ???????', text: foodText });
+    if (budgetText) sections.push({ type: 'budget', title: '?? ?????? ???????? & ???????????', text: budgetText });
 
     return sections;
   }, [aiTripPlan]);
