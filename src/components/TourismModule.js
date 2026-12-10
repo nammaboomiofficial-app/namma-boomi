@@ -228,7 +228,7 @@ export default function TourismModule({ setCurrentModule }) {
           },
           selectedForm: '360 Tamil Nadu AI Custom Trip Planner',
           applicationMode: 'education',
-          customNote: `தமிழ்நாடு சுற்றுலா வழிகாட்டியாக, ${aiTripForm.fromCity}-லிருந்து ${aiTripForm.destination}-க்கு ${aiTripForm.days} பயணத்திற்கான முழுமையான 360° அட்டவணையைத் தருக.`
+          customNote: `தமிழ்நாடு 360 சுற்றுலா வழிகாட்டியாக, ${aiTripForm.fromCity}-லிருந்து ${aiTripForm.destination}-க்கு ${aiTripForm.days} பயணத்திற்கான 100% முழுமையான அட்டவணையைத் தருக.`
         })
       });
       const data = await res.json();
@@ -283,11 +283,14 @@ export default function TourismModule({ setCurrentModule }) {
     );
   }, [activeDistrictData, searchQuery]);
 
-  // AI பதிலைப் பகுப்பாய்வு செய்து தனித்தனி கார்டுகளாகப் பிரிக்கும் Smart Formatter
+  // AI பதிலைத் துல்லியமாகப் பகுப்பாய்வு செய்து எமரால்டு கார்டுகளாகப் பிரிக்கும் Smart Formatter
   const formattedCards = useMemo(() => {
     if (!aiTripPlan) return [];
-    // பத்திகள் அல்லது எண்களின் அடிப்படையில் பிரிக்கிறது
-    const rawBlocks = aiTripPlan.split(/(?=\n\d+\.|\nநாள்|\nஉள்ளூர்|\nசெலவு)/g);
+    
+    // AI உரையில் உள்ள நாள் மற்றும் தலைப்புகளை வைத்துப் பிரித்தல்
+    const splitRegex = /(?=\n?\b(?:1\.|2\.|3\.|நாள்\s*\d+|உள்ளூர்|சுற்றுலா|செலவு|குறிப்புகள்)\b)/gi;
+    const rawBlocks = aiTripPlan.split(splitRegex);
+
     return rawBlocks.map(b => b.trim()).filter(Boolean);
   }, [aiTripPlan]);
 
