@@ -283,16 +283,34 @@ export default function TourismModule({ setCurrentModule }) {
     );
   }, [activeDistrictData, searchQuery]);
 
-  // AI பதிலில் உள்ள 3 பிரதான பகுதிகளை மட்டும் துல்லியமாகப் பிரிக்கும் Advanced Section Logic
-  const mainSections = useMemo(() => {
+  // AI பதிலில் உள்ள 3 பிரதான பிரிவுகளை (1. பார்க்க வேண்டியவை, 2. உணவுகள், 3. செலவுகள்) மட்டும் துல்லியமாகப் பிரிக்கும் எளிய தர்க்கம்
+  const parsedSections = useMemo(() => {
     if (!aiTripPlan) return [];
 
-    // '1. பார்க்க', '2. உள்ளூர்', '3. சுற்றுலா' ஆகிய பிரதான தலைப்புகளை வைத்து மட்டும் பிரிக்கிறது
-    const sectionRegex = /(?=\n?\b(?:1\.\s*பார்க்க|2\.\s*உள்ளூர்|3\.\s*சுற்றுலா|1\.\s*முக்கிய|2\.\s*சிறப்பு|3\.\s*உத்தேச)\b)/gi;
-    const blocks = aiTripPlan.split(sectionRegex).map(b => b.trim()).filter(Boolean);
+    let scheduleText = '';
+    let foodText = '';
+    let budgetText = '';
 
-    if (blocks.length > 0) return blocks;
-    return [aiTripPlan]; // Fallback
+    const text = aiTripPlan.trim();
+
+    // 2. உள்ளூர் மற்றும் 3. சுற்றுலா பகுதிகளைக் கண்டறிதல்
+    const foodIndex = text.search(/\n?\s*(?:2\.|2\s*-)\s*உள்ளூர்/i);
+    const budgetIndex = text.search(/\n?\s*(?:3\.|3\s*-)\s*சுற்றுலா/i);
+
+    if (foodIndex !== -1 && budgetIndex !== -1 && budgetIndex > foodIndex) {
+      scheduleText = text.substring(0, foodIndex).trim();
+      foodText = text.substring(foodIndex, budgetIndex).trim();
+      budgetText = text.substring(budgetIndex).trim();
+    } else {
+      scheduleText = text;
+    }
+
+    const sections = [];
+    if (scheduleText) sections.push({ type: 'schedule', title: '🗓️ 360° பயண அட்டவணை', text: scheduleText });
+    if (foodText) sections.push({ type: 'food', title: '🍲 உள்ளூர் சிறப்பு உணவுகள்', text: foodText });
+    if (budgetText) sections.push({ type: 'budget', title: '💰 உத்தேச செலவுகள் & குறிப்புகள்', text: budgetText });
+
+    return sections;
   }, [aiTripPlan]);
 
   return (
@@ -472,47 +490,43 @@ export default function TourismModule({ setCurrentModule }) {
             </div>
 
             {aiTripPlan && (
-              <div style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
                 <div style={{ fontSize: '16px', fontWeight: 'bold', color: '#047857', borderBottom: '2px solid #047857', paddingBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  🗺️ <span>உங்களுக்கான 360° AI பயணத் திட்டம் & நேர அட்டவணை</span>
+                  🗺️ <span>உங்களுக்கான 360° AI பயணத் திட்டம்</span>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '16px' }}>
-                  {mainSections.map((sectionText, idx) => {
-                    const isFoodSection = sectionText.includes('உணவு') || sectionText.includes('2.');
-                    const isBudgetSection = sectionText.includes('செலவு') || sectionText.includes('3.');
-                    
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '18px' }}>
+                  {parsedSections.map((sec, idx) => {
                     let cardBg = '#ffffff';
                     let borderLeftColor = '#059669';
-                    let titleIcon = '🗓️';
 
-                    if (isFoodSection) {
+                    if (sec.type === 'food') {
                       cardBg = '#f0fdf4';
                       borderLeftColor = '#16a34a';
-                      titleIcon = '🍲';
-                    } else if (isBudgetSection) {
+                    } else if (sec.type === 'budget') {
                       cardBg = '#ecfdf5';
                       borderLeftColor = '#047857';
-                      titleIcon = '💰';
                     }
 
                     return (
                       <div
                         key={idx}
                         style={{
-                          padding: '18px 20px',
+                          padding: '20px 22px',
                           background: cardBg,
                           borderRadius: '14px',
                           borderLeft: `6px solid ${borderLeftColor}`,
                           borderTop: '1px solid #cbd5e1',
                           borderRight: '1px solid #cbd5e1',
                           borderBottom: '1px solid #cbd5e1',
-                          boxShadow: '0 4px 12px rgba(0,0,0,0.05)'
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.04)'
                         }}
                       >
+                        <div style={{ fontSize: '15px', fontWeight: 'bold', color: borderLeftColor, marginBottom: '10px' }}>
+                          {sec.title}
+                        </div>
                         <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.8', fontSize: '13px', color: '#0f172a', fontWeight: '500' }}>
-                          <span style={{ fontSize: '16px', marginRight: '6px' }}>{titleIcon}</span>
-                          {sectionText}
+                          {sec.text}
                         </div>
                       </div>
                     );
