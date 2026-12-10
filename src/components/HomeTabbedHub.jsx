@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import LiveDistrictAds from './LiveDistrictAds';
 import BusinessMonetizationHub from './BusinessMonetizationHub';
+import PetitionModule from './PetitionModule';
 
 const GOVT_PORTAL_GROUPS = [
   {
