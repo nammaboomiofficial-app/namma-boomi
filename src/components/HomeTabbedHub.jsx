@@ -96,7 +96,7 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
 
       {/* டேப் 1: முக்கிய சேவைகள் */}
       {activeTab === 'core' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Link
             href="/resume"
             className="group bg-gradient-to-br bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
@@ -143,28 +143,10 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
             </div>
           </Link>
 
-          <Link
-            href="/applications"
-            className="group bg-gradient-to-br bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="p-2.5 rounded-xl bg-cyan-50 text-cyan-700">
-                  <Building2 className="w-5 h-5" />
-                </span>
-                <span className="text-[10px] font-extrabold text-cyan-800 bg-cyan-50 px-2.5 py-0.5 rounded-full border border-cyan-200">
-                  REVENUE • EB • BANK • NOC
-                </span>
-              </div>
-              <h3 className="text-base font-extrabold">அரசு & வங்கி விண்ணப்ப மையம்</h3>
-              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                பட்டா பெயர் மாற்றம், EB இணைப்பு, வங்கி வாரிசு உரிமை மற்றும் RTI மனுக்கள் ஒரே இடத்தில்.
-              </p>
-            </div>
-            <div className="mt-5 w-full py-2.5 rounded-xl bg-cyan-700 group-hover:bg-emerald-50 text-slate-900 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              விண்ணப்பம் உருவாக்குக <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </Link>
+          {/* முழு அகலத்தில் A to Z மனுக்கள் மையம் */}
+          <div className="md:col-span-2 w-full mt-4">
+            <PetitionModule />
+          </div>
         </div>
       )}
 
