@@ -331,7 +331,7 @@ window.open(url, '_blank');
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-24">
       <AppInstallBanner />
-      
+
       {/* 1. பிரதான ஹெடர் & பிராண்டிங் */}
       <header className="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -2691,9 +2691,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
           </a>
         </div>
       </div>
-              {/* 360° Pro Studios & Official Govt Portals Directory */}
-        <PetitionModule />
-
+              
         {/* ₹499 லீகல் ஆடிட் முன்பதிவு பிரிவு */}
         {(currentModule === 'land' || currentModule === 'patta') && <LegalAuditPromo />}
 

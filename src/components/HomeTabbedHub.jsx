@@ -144,10 +144,6 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
             </div>
           </Link>
 
-          {/* முழு அகலத்தில் A to Z மனுக்கள் மையம் */}
-          <div className="md:col-span-2 w-full mt-4">
-            <PetitionModule />
-          </div>
         </div>
       )}
 
