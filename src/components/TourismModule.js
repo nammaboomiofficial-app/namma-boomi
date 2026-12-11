@@ -288,8 +288,8 @@ export default function TourismModule({ setCurrentModule }) {
     if (!aiTripPlan) return [];
     const text = aiTripPlan.trim();
 
-    const foodIndex = text.search(/\n?\s*(?:2\.|2\s*-)\s*???????/i);
-    const budgetIndex = text.search(/\n?\s*(?:3\.|3\s*-)\s*????????/i);
+    const foodIndex = text.search(/\n?\s*(?:2\.|2\s*-)\s*(.*)/i);
+const budgetIndex = text.search(/\n?\s*(?:3\.|3\s*-)\s*(.*)/i);
 
     let scheduleText = text;
     let foodText = '';
@@ -305,9 +305,9 @@ export default function TourismModule({ setCurrentModule }) {
     }
 
     const sections = [];
-    if (scheduleText) sections.push({ type: 'schedule', title: '??? 360� ??? ???????', text: scheduleText });
-    if (foodText) sections.push({ type: 'food', title: '?? ??????? ??????? ???????', text: foodText });
-    if (budgetText) sections.push({ type: 'budget', title: '?? ?????? ???????? & ???????????', text: budgetText });
+  if (scheduleText) sections.push({ type: 'schedule', title: 'பயணத் திட்டம்', text: scheduleText });
+  if (foodText) sections.push({ type: 'food', title: 'உணவுகள்', text: foodText });
+  if (budgetText) sections.push({ type: 'budget', title: 'பட்ஜெட் & செலவுகள்', text: budgetText });
 
     return sections;
   }, [aiTripPlan]);

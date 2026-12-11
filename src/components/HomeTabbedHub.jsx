@@ -5,9 +5,9 @@ import {
   FileText, Briefcase, Building2, Store,
   Compass, Palette, ExternalLink, ArrowRight
 } from 'lucide-react';
-import LiveDistrictAds from './LiveDistrictAds';
-import BusinessMonetizationHub from './BusinessMonetizationHub';
 import dynamic from 'next/dynamic';
+const LiveDistrictAds = dynamic(() => import('./LiveDistrictAds'), { ssr: false });
+const BusinessMonetizationHub = dynamic(() => import('./BusinessMonetizationHub'), { ssr: false });
 const PetitionModule = dynamic(() => import('./PetitionModule'), { ssr: false });
 
 const GOVT_PORTAL_GROUPS = [
