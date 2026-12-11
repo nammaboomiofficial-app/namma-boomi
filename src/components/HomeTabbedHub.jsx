@@ -7,7 +7,8 @@ import {
 } from 'lucide-react';
 import LiveDistrictAds from './LiveDistrictAds';
 import BusinessMonetizationHub from './BusinessMonetizationHub';
-import PetitionModule from './PetitionModule';
+import dynamic from 'next/dynamic';
+const PetitionModule = dynamic(() => import('./PetitionModule'), { ssr: false });
 
 const GOVT_PORTAL_GROUPS = [
   {
