@@ -98,6 +98,10 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
       {/* டேப் 1: முக்கிய சேவைகள் */}
       {activeTab === 'core' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* முழு அகலத்தில் A to Z மனுக்கள் மையம் */}
+      <div className="md:col-span-2 w-full mb-4">
+        <PetitionModule />
+      </div>
           <Link
             href="/resume"
             className="group bg-gradient-to-br bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
