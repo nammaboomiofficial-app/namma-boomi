@@ -36,7 +36,7 @@ import ModuleAdsSection from '../components/ModuleAdsSection';
 import PostAdModal from '../components/PostAdModal';
 import HomeTabbedHub from '../components/HomeTabbedHub';
 import FooterTrustHub from '../components/FooterTrustHub';
-
+import SimpleAdCreator from '../components/SimpleAdCreator';
 // கனமான காம்போனென்ட்கள் மட்டும் தேவைப்படும்போது லோட் ஆகும்
 const BusinessMonetizationHub = dynamic(() => import('../components/BusinessMonetizationHub'), { ssr: false, loading: () => null });
 const PwaInstallTracker = dynamic(() => import('../components/PwaInstallTracker'), { ssr: false, loading: () => null });
@@ -680,6 +680,9 @@ window.open(url, '_blank');
                 </div>
               </div> */}
               {/* <DailyLiveTicker setCurrentModule={setCurrentModule} /> */}
+              <div className="max-w-7xl mx-auto px-4 mb-2 mt-4">
+          <SimpleAdCreator />
+        </div>
               <HomeTabbedHub onOpenAstrology={() => setCurrentModule('astro')} />
            {/* <HeroOrbitBanner
   onSelectModule={(modName) => {
