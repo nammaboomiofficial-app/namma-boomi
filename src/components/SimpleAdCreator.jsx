@@ -59,10 +59,16 @@ export default function SimpleAdCreator() {
               உங்கள் கடையின் 15 செகண்ட் வீடியோவை இங்கே அப்லோட் செய்யவும்.
             </p>
             
-            {/* கேலரியைத் திறப்பதற்கான பட்டன் */}
-            <button className="w-full bg-red-600 text-white font-bold py-3 rounded-xl hover:bg-red-700 transition shadow-md">
+                       {/* 🪄 உண்மையாகவே கேலரியைத் திறக்கும் மேஜிக் பட்டன் */}
+            <label className="w-full bg-red-600 text-white font-bold py-3 rounded-xl hover:bg-red-700 transition shadow-md block text-center cursor-pointer">
               கேலரியைத் திறக்க
-            </button>
+              <input 
+                type="file" 
+                accept="video/*" 
+                className="hidden" 
+              />
+            </label>
+
           </div>
         </div>
       )}
