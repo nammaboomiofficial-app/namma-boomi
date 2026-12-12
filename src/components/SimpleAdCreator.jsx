@@ -4,7 +4,6 @@ export default function SimpleAdCreator() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [selectedVideo, setSelectedVideo] = useState(null);
   
-  // 📝 வாடிக்கையாளர் முழு விவரங்களைச் சேமிக்க புதிய ஸ்விட்ச்கள்
   const [ownerName, setOwnerName] = useState('');
   const [shopName, setShopName] = useState('');
   const [mobileNumber, setMobileNumber] = useState('');
@@ -12,15 +11,20 @@ export default function SimpleAdCreator() {
   const [village, setVillage] = useState('');
   const [taluk, setTaluk] = useState('');
   const [district, setDistrict] = useState('');
+  const [pincode, setPincode] = useState('');
+  const [mapLocation, setMapLocation] = useState('');
+  
+  // 🚨 வார்னிங் மெசேஜ் காட்டப் பயன்படும் புதிய ஸ்விட்ச்
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleVideoSelect = (event) => {
     const file = event.target.files[0];
     if (file) {
       setSelectedVideo(file);
+      setErrorMessage(''); // புதிய வீடியோ தேர்ந்தெடுத்தால் வார்னிங்கை அழிக்க
     }
   };
 
-  // பாப்-அப் மூடும்போது பழைய டேட்டாவை அழிக்க
   const resetForm = () => {
     setIsVideoModalOpen(false);
     setSelectedVideo(null);
@@ -31,6 +35,22 @@ export default function SimpleAdCreator() {
     setVillage('');
     setTaluk('');
     setDistrict('');
+    setPincode('');
+    setMapLocation('');
+    setErrorMessage('');
+  };
+
+  // 🛡️ பட்டனை அழுத்தும்போது விவரங்கள் சரியாக உள்ளதா எனச் சரிபார்க்கும் மேஜிக்!
+  const handleSubmit = () => {
+    // முக்கிய கட்டங்கள் காலியாக இருந்தால்...
+    if (!ownerName || !shopName || !mobileNumber || !village || !district) {
+      setErrorMessage('தயவுசெய்து பெயர், கடை பெயர், மொபைல் எண் மற்றும் ஊர் விவரங்களைக் கட்டாயம் நிரப்பவும்! ⚠️');
+      return; // இதற்கு மேல் கீழே செல்ல விடாமல் தடுத்துவிடும்
+    }
+    
+    // எல்லாம் சரியாக இருந்தால் வார்னிங்கை அழித்துவிடலாம்
+    setErrorMessage('');
+    alert("அனைத்து விவரங்களும் சரியாக உள்ளன! (அடுத்து வாட்ஸ்அப்பிற்கு அனுப்பும் வேலையைச் செய்ய வேண்டும்)");
   };
 
   return (
@@ -40,7 +60,6 @@ export default function SimpleAdCreator() {
       </h2>
       
       <div className="grid grid-cols-1 gap-4">
-        {/* வீடியோ விளம்பரம் */}
         <button 
           onClick={() => setIsVideoModalOpen(true)}
           className="flex items-center p-4 bg-red-50 border-2 border-red-200 rounded-xl hover:bg-red-100 transition w-full text-left shadow-sm"
@@ -52,7 +71,6 @@ export default function SimpleAdCreator() {
           </div>
         </button>
 
-        {/* ஆடியோ விளம்பரம் */}
         <button className="flex items-center p-4 bg-blue-50 border-2 border-blue-200 rounded-xl hover:bg-blue-100 transition w-full text-left shadow-sm">
           <span className="text-4xl mr-4">🎤</span>
           <div>
@@ -61,7 +79,6 @@ export default function SimpleAdCreator() {
           </div>
         </button>
 
-        {/* புகைப்பட விளம்பரம் */}
         <button className="flex items-center p-4 bg-purple-50 border-2 border-purple-200 rounded-xl hover:bg-purple-100 transition w-full text-left shadow-sm">
           <span className="text-4xl mr-4">🖼️</span>
           <div>
@@ -71,7 +88,6 @@ export default function SimpleAdCreator() {
         </button>
       </div>
 
-      {/* 🎬 வீடியோ பாப்-அப் (Modal) */}
       {isVideoModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-fade-in-up max-h-[90vh] overflow-y-auto">
@@ -104,27 +120,39 @@ export default function SimpleAdCreator() {
                 <p className="text-sm font-bold text-green-700 mb-1 text-center">✅ வீடியோ தயார்: {selectedVideo.name}</p>
                 <p className="text-xs text-center text-gray-500 mb-4">விளம்பர மாடல்: <b>வீடியோ விளம்பரம்</b></p>
                 
-                {/* 📝 முழு விவரங்கள் கேட்கும் ஃபார்ம் */}
-                <div className="space-y-3 mt-4 mb-6">
-                  <input type="text" placeholder="உங்கள் பெயர்" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={ownerName} onChange={(e) => setOwnerName(e.target.value)} />
-                  <input type="text" placeholder="கடை / நிறுவனத்தின் பெயர்" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={shopName} onChange={(e) => setShopName(e.target.value)} />
+                <div className="space-y-3 mt-4 mb-4">
+                  <input type="text" placeholder="உங்கள் பெயர் *" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={ownerName} onChange={(e) => setOwnerName(e.target.value)} />
+                  <input type="text" placeholder="கடை / நிறுவனத்தின் பெயர் *" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={shopName} onChange={(e) => setShopName(e.target.value)} />
                   
-                  {/* இரண்டு நம்பர்களும் அருகருகே வர (flex) */}
                   <div className="flex gap-2">
-                    <input type="tel" placeholder="மொபைல் நம்பர்" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={mobileNumber} onChange={(e) => setMobileNumber(e.target.value)} />
+                    <input type="tel" placeholder="மொபைல் நம்பர் *" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={mobileNumber} onChange={(e) => setMobileNumber(e.target.value)} />
                     <input type="tel" placeholder="வாட்ஸ்அப் நம்பர்" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={whatsappNumber} onChange={(e) => setWhatsappNumber(e.target.value)} />
                   </div>
                   
-                  <input type="text" placeholder="ஊர் / கிராமம் / நகரம்" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={village} onChange={(e) => setVillage(e.target.value)} />
+                  <input type="text" placeholder="ஊர் / கிராமம் / நகரம் *" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={village} onChange={(e) => setVillage(e.target.value)} />
                   
-                  {/* தாலுகா மற்றும் மாவட்டம் அருகருகே வர */}
                   <div className="flex gap-2">
                     <input type="text" placeholder="வட்டம் / தாலுகா" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={taluk} onChange={(e) => setTaluk(e.target.value)} />
-                    <input type="text" placeholder="மாவட்டம்" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={district} onChange={(e) => setDistrict(e.target.value)} />
+                    <input type="text" placeholder="மாவட்டம் *" className="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={district} onChange={(e) => setDistrict(e.target.value)} />
+                  </div>
+
+                  <div className="flex gap-2">
+                    <input type="text" placeholder="பின்கோடு" className="w-1/3 p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={pincode} onChange={(e) => setPincode(e.target.value)} />
+                    <input type="text" placeholder="கூகுள் மேப் லொகேஷன் (Link)" className="w-2/3 p-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" value={mapLocation} onChange={(e) => setMapLocation(e.target.value)} />
                   </div>
                 </div>
 
-                <button className="w-full bg-green-600 text-white font-bold py-3 rounded-xl hover:bg-green-700 transition shadow-md">
+                {/* 🚨 வார்னிங் மெசேஜ் காட்டும் இடம் */}
+                {errorMessage && (
+                  <div className="mb-3 text-red-600 text-sm font-bold text-center bg-red-50 p-2 rounded-lg border border-red-200">
+                    {errorMessage}
+                  </div>
+                )}
+
+                <button 
+                  onClick={handleSubmit} 
+                  className="w-full bg-green-600 text-white font-bold py-3 rounded-xl hover:bg-green-700 transition shadow-md"
+                >
                   விளம்பரத்தை வெளியிடு 🚀
                 </button>
               </div>
