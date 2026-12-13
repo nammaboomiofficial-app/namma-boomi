@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { getWhatsAppUrl } from '../config';
-import PostAdModal from './PostAdModal';
 import DISTRICT_TALUKS from '../data/tnTaluksData.json';
-import BulkUploadModal from './BulkUploadModal';
 
-// 12 முக்கிய வணிகப் பிரிவுகள்
 const MODULE_CATEGORIES = [
   { key: 'all', label: 'அனைத்தும்', icon: '🌐' },
   { key: 'realestate', label: 'ரியல் எஸ்டேட்', icon: '🏡' },
@@ -72,8 +69,6 @@ export default function ModuleAdsSection({
   const [currentDistrict, setCurrentDistrict] = useState(propDistrict || 'அனைத்தும்');
   const [selectedTaluk, setSelectedTaluk] = useState('அனைத்தும்');
   const [revealedNumbers, setRevealedNumbers] = useState({});
-  const [isPostModalOpen, setIsPostModalOpen] = useState(false);
-  const [isBulkOpen, setIsBulkOpen] = useState(false);
 
   useEffect(() => {
     setActiveCategory(moduleKey);
@@ -89,7 +84,7 @@ export default function ModuleAdsSection({
     setSelectedTaluk('அனைத்தும்');
   }, [currentDistrict]);
 
-  // 🛡️ Supabase-லிருந்து 'approved' ஆன விளம்பரங்களை மட்டும் நேரடியாக எடுக்கும் பகுதி!
+  // 🛡️ Supabase-லிருந்து 'approved' ஆன விளம்பரங்களை மட்டும் நேரடியாக எடுக்கும் பகுதி (API தேவையில்லை!)
   useEffect(() => {
     async function fetchApprovedAds() {
       try {
