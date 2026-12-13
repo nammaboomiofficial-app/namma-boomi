@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { supabase } from '../lib/supabase'; // 👈 புதிய இணைப்பு
 
 export default function SimpleAdCreator() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
@@ -14,14 +15,13 @@ export default function SimpleAdCreator() {
   const [pincode, setPincode] = useState('');
   const [mapLocation, setMapLocation] = useState('');
   
-  // 🚨 வார்னிங் மெசேஜ் காட்டப் பயன்படும் புதிய ஸ்விட்ச்
   const [errorMessage, setErrorMessage] = useState('');
 
   const handleVideoSelect = (event) => {
     const file = event.target.files[0];
     if (file) {
       setSelectedVideo(file);
-      setErrorMessage(''); // புதிய வீடியோ தேர்ந்தெடுத்தால் வார்னிங்கை அழிக்க
+      setErrorMessage(''); 
     }
   };
 
@@ -40,17 +40,46 @@ export default function SimpleAdCreator() {
     setErrorMessage('');
   };
 
-  // 🛡️ பட்டனை அழுத்தும்போது விவரங்கள் சரியாக உள்ளதா எனச் சரிபார்க்கும் மேஜிக்!
-  const handleSubmit = () => {
-    // முக்கிய கட்டங்கள் காலியாக இருந்தால்...
+  // 🛡️ Supabase-க்கு டேட்டாவை அனுப்பும் புதிய மேஜிக்!
+  const handleSubmit = async () => {
     if (!ownerName || !shopName || !mobileNumber || !village || !district) {
       setErrorMessage('தயவுசெய்து பெயர், கடை பெயர், மொபைல் எண் மற்றும் ஊர் விவரங்களைக் கட்டாயம் நிரப்பவும்! ⚠️');
-      return; // இதற்கு மேல் கீழே செல்ல விடாமல் தடுத்துவிடும்
+      return; 
     }
     
-    // எல்லாம் சரியாக இருந்தால் வார்னிங்கை அழித்துவிடலாம்
-    setErrorMessage('');
-    alert("அனைத்து விவரங்களும் சரியாக உள்ளன! (அடுத்து வாட்ஸ்அப்பிற்கு அனுப்பும் வேலையைச் செய்ய வேண்டும்)");
+    setErrorMessage('டேட்டாபேஸிற்கு அனுப்பிக் கொண்டிருக்கிறோம்... ⏳');
+
+    try {
+      const { error } = await supabase
+        .from('module_advertisements')
+        .insert([
+          {
+            contact_person: ownerName,
+            business_name: shopName,
+            phone_number: mobileNumber,
+            whatsapp_number: whatsappNumber,
+            district: district,
+            taluk: taluk,
+            module_key: 'video_ad', 
+            status: 'pending', 
+            extra_details: {
+              village: village,
+              pincode: pincode,
+              mapLocation: mapLocation
+            }
+          }
+        ]);
+
+      if (error) throw error; 
+      
+      setErrorMessage('');
+      alert("அற்புதம்! உங்கள் விளம்பரம் டேட்டாபேஸில் வெற்றிகரமாகச் சேமிக்கப்பட்டது! 🎉");
+      resetForm(); 
+      
+    } catch (error) {
+      console.error("Error inserting data:", error);
+      setErrorMessage('டேட்டாபேஸில் சேமிக்க முடியவில்லை. இன்டர்நெட் இணைப்பைச் சரிபார்க்கவும். ❌');
+    }
   };
 
   return (
@@ -142,7 +171,6 @@ export default function SimpleAdCreator() {
                   </div>
                 </div>
 
-                {/* 🚨 வார்னிங் மெசேஜ் காட்டும் இடம் */}
                 {errorMessage && (
                   <div className="mb-3 text-red-600 text-sm font-bold text-center bg-red-50 p-2 rounded-lg border border-red-200">
                     {errorMessage}
