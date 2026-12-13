@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { supabase } from '../lib/supabase'; // 👈 புதிய இணைப்பு
+import { supabase } from '../lib/supabase'; 
 
 export default function SimpleAdCreator() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
@@ -62,6 +62,7 @@ export default function SimpleAdCreator() {
             taluk: taluk,
             module_key: 'video_ad', 
             status: 'pending', 
+            ad_title: shopName + ' - வீடியோ விளம்பரம்', // 👈 பிழையைச் சரிசெய்யச் சேர்த்த புதிய வரி!
             extra_details: {
               village: village,
               pincode: pincode,
