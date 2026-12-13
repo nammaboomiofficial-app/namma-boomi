@@ -60,9 +60,10 @@ export default function SimpleAdCreator() {
             whatsapp_number: whatsappNumber,
             district: district,
             taluk: taluk,
-            module_key: 'video_ad', 
-            status: 'pending', 
-            ad_title: shopName + ' - வீடியோ விளம்பரம்', // 👈 பிழையைச் சரிசெய்யச் சேர்த்த புதிய வரி!
+            module_key: 'video_ad',
+            status: 'pending',
+            ad_title: shopName + ' - வீடியோ விளம்பரம்',
+            ad_description: shopName + ' வழங்கும் சிறப்பு வீடியோ விளம்பரம்',
             extra_details: {
               village: village,
               pincode: pincode,
