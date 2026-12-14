@@ -237,6 +237,18 @@ export default function ModuleAdsSection({
             const isRevealed = revealedNumbers[ad.id];
             return (
               <div key={ad.id} className="relative bg-slate-100/90 rounded-xl overflow-hidden flex flex-col h-full border border-slate-300/60 shadow-sm">
+                
+                {/* 🎬 விளம்பரத்தில் வீடியோ இருந்தால் பிளே செய்யும் பகுதி */}
+                {ad.video_url && (
+                  <div className="w-full h-40 bg-black overflow-hidden relative border-b border-slate-300">
+                    <video
+                      src={ad.video_url}
+                      controls
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold px-2 py-0.5 rounded">
