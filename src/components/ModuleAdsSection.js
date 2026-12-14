@@ -109,6 +109,9 @@ export default function ModuleAdsSection({
         const { data, error } = await query;
         if (error) throw error;
 
+        // 🔍 டேட்டாபேஸில் இருந்து என்ன தரவுகள் வருகிறது என்பதைப் பார்க்க
+        console.log("Supabase விளம்பரங்கள் தரவு:", data);
+
         setAds(data || []);
       } catch (err) {
         console.warn('விளம்பரங்கள் பெறுவதில் பிழை:', err);
