@@ -115,6 +115,7 @@ export default async function handler(req, res) {
   contact_person,
   phone_number,
   whatsapp_number,
+  video_url,
   ad_title,
   ad_description,
   location_address,
@@ -174,7 +175,7 @@ const paymentStatus = isFeatured ? 'pending_verification' : 'free';
     payment_status, transaction_ref, latitude, longitude,
     featured_until
   ) VALUES (
-    $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20
+    $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20,$21
   ) RETURNING *;
 `;
 
@@ -187,6 +188,7 @@ const paymentStatus = isFeatured ? 'pending_verification' : 'free';
   contact_person || null,
   cleanPhone,
   whatsapp_number ? whatsapp_number.trim() : null,
+  video_url || null,
   ad_title,
   ad_description || null,
   location_address || null,
