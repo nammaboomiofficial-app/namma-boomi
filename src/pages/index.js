@@ -11,7 +11,7 @@ import {
   generateMockLandSurvey,
   getWhatsAppUrl
 } from '../config';
-
+import { supabase } from '../lib/supabase';
 import LandGovtServices from '../components/LandGovtServices';
 import LandCalculator from '../components/LandCalculator';
 import contactConfig from '../data/contactConfig';
@@ -85,10 +85,14 @@ export default function Home() {
   useEffect(() => {
     async function loadDatabaseLands() {
       try {
-        const res = await fetch('/api/lands');
-        const data = await res.json();
-        if (data.success && data.lands && data.lands.length > 0) {
-          setListedLands(prev => [...data.lands, ...prev]);
+        const { data, error } = await supabase
+          .from('lands')
+          .select('*');
+
+        if (error) throw error;
+
+        if (data && data.length > 0) {
+          setListedLands(prev => [...data, ...prev]);
         }
       } catch (err) {
         console.error('டேட்டாபேஸ் தகவல் எடுப்பதில் பிழை:', err);
