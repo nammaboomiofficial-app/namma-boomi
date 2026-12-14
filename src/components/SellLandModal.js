@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { getWhatsAppLink } from '../data/contactConfig';
 import sellConfig from '../data/sellLandConfig.json';
-
+import { supabase } from '../lib/supabase';
 export default function SellLandModal({ isOpen, onClose }) {
   const {
     uiLabels = {},
@@ -50,18 +50,16 @@ export default function SellLandModal({ isOpen, onClose }) {
         images: []
       };
 
-      const res = await fetch('/api/lands', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
+      // 🛡️ Supabase டேபிளில் நேரடியாக நிலத்தைப் பதிவேற்றும் பகுதி
+        const { data, error } = await supabase
+          .from('lands')
+          .insert([payload]);
 
-      const data = await res.json();
-      if (!data.success) {
-        alert('டேட்டாபேஸ் பிழை: ' + data.error);
-        console.error('டேட்டாபேஸ் பிழை:', data.error);
-        return;
-      }
+        if (error) {
+          alert('டேட்டாபேஸ் பிழை: ' + error.message);
+          console.error('டேட்டாபேஸ் பிழை:', error.message);
+          return;
+        }
     } catch (err) {
       console.error('API அழைப்பில் பிழை:', err);
     }
