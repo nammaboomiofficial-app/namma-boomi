@@ -640,6 +640,7 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
     contact_person: '',
     phone_number: '',
     whatsapp_number: '',
+    video_url: '',
     ad_title: '',
     ad_description: '',
     location_address: '',
@@ -1180,6 +1181,18 @@ export default function PostAdModal({ isOpen, onClose, currentDistrict = 'செ
                 className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-200"
               />
             </div>
+                    <div className="mt-3">
+          <label className="block mb-1 text-slate-600 font-medium">🎬 வீடியோ விளம்பர லிங்க் (Optional MP4 URL)</label>
+          <input
+            type="url"
+            name="video_url"
+            value={formData.video_url || ''}
+            onChange={handleChange}
+            placeholder="https://example.com/video.mp4"
+            className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-900 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
 
             <div>
               <label className="block mb-1 text-slate-600 font-medium">WhatsApp எண்</label>
