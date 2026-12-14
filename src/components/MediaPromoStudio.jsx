@@ -18,7 +18,7 @@ const POSTER_TEMPLATES = [
 ];
 
 export default function MediaPromoStudio({ setCurrentModule }) {
-  const [activeTab, setActiveTab] = useState('poster'); // 'poster' | 'adcopy' | 'aiprompts' | 'visitingcard'
+  const [activeTab, setActiveTab] = useState('poster'); 
   const [selectedCat, setSelectedCat] = useState(BUSINESS_CATEGORIES[0]);
   const [selectedTemplate, setSelectedTemplate] = useState(POSTER_TEMPLATES[0]);
 
@@ -59,14 +59,12 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     canvas.width = W;
     canvas.height = H;
 
-    // பின்னணி Gradient
     const grad = ctx.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, selectedTemplate.bg1);
     grad.addColorStop(1, selectedTemplate.bg2);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // அலங்கார வட்டங்கள்
     ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.beginPath();
     ctx.arc(W - 80, 100, 220, 0, Math.PI * 2);
@@ -75,7 +73,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.arc(80, H - 80, 200, 0, Math.PI * 2);
     ctx.fill();
 
-    // தங்க நிற Border Frame
     ctx.strokeStyle = selectedTemplate.accent;
     ctx.lineWidth = 8;
     ctx.strokeRect(24, 24, W - 48, H - 48);
@@ -84,7 +81,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.lineWidth = 2;
     ctx.strokeRect(38, 38, W - 76, H - 76);
 
-    // மேல் Badge
     ctx.fillStyle = selectedTemplate.accent;
     ctx.fillRect(210, 62, 380, 44);
     ctx.fillStyle = '#0f172a';
@@ -92,12 +88,10 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.textAlign = 'center';
     ctx.fillText(selectedCat.badge, W / 2, 91);
 
-    // நிறுவனத்தின் பெயர்
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 30px sans-serif';
     wrapText(ctx, posterData.businessName || 'நம்ம பூமி 360°', W / 2, 165, 680, 40);
 
-    // பிரிப்புக் கோடு
     ctx.strokeStyle = selectedTemplate.accent;
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -105,12 +99,10 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.lineTo(620, 225);
     ctx.stroke();
 
-    // முதன்மைத் தலைப்பு (Headline)
     ctx.fillStyle = selectedTemplate.accent;
     ctx.font = 'bold 42px sans-serif';
     wrapText(ctx, posterData.headline || 'சிறப்பு அறிவிப்பு!', W / 2, 305, 680, 54);
 
-    // சலுகை / சிறப்பம்சம் Box
     ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
     ctx.fillRect(70, 430, W - 140, 125);
     ctx.strokeStyle = 'rgba(255,255,255,0.25)';
@@ -121,25 +113,22 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.font = 'bold 24px sans-serif';
     wrapText(ctx, posterData.offerText || 'தரமான சேவை • நியாயமான விலை', W / 2, 480, 620, 36);
 
-    // இடம் / மாவட்டம்
     ctx.fillStyle = '#e2e8f0';
     ctx.font = 'bold 22px sans-serif';
     wrapText(ctx, `📍 ${posterData.location || 'தமிழ்நாடு'}`, W / 2, 605, 680, 32);
 
-    // தொடர்பு எண் & CTA பட்டன்
     ctx.fillStyle = selectedTemplate.accent;
     ctx.fillRect(110, 645, W - 220, 68);
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 28px sans-serif';
     ctx.fillText(`📞 ${posterData.phone || '98400 00000'}`, W / 2, 688);
 
-    // Footer Branding
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     ctx.font = '16px sans-serif';
     ctx.fillText('நம்ம பூமி 360° டிஜிட்டல் விளம்பர ஸ்டுடியோ • தமிழ்நாடு', W / 2, 752);
   }, [activeTab, posterData, selectedTemplate, selectedCat]);
 
-  // 2. 4-வது டேப்: Digital Visiting Card + WhatsApp QR Code வரைதல்
+  // 2. 4-வது டேப்: Digital Visiting Card + WhatsApp QR Code
   useEffect(() => {
     if (activeTab !== 'visitingcard') return;
     const canvas = cardCanvasRef.current;
@@ -150,19 +139,16 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     canvas.width = W;
     canvas.height = H;
 
-    // பின்னணி Gradient
     const grad = ctx.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, selectedTemplate.bg1);
     grad.addColorStop(1, '#090d16');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // தங்க நிற Border
     ctx.strokeStyle = selectedTemplate.accent;
     ctx.lineWidth = 6;
     ctx.strokeRect(18, 18, W - 36, H - 36);
 
-    // வலதுபுறம் QR Code-க்கான வெள்ளை பெட்டி
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(635, 115, 200, 200);
     ctx.fillStyle = selectedTemplate.accent;
@@ -170,7 +156,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.textAlign = 'center';
     ctx.fillText('📲 Scan for WhatsApp', 735, 342);
 
-    // இடதுபுறம் பெயர் & விவரங்கள்
     ctx.textAlign = 'left';
     ctx.fillStyle = selectedTemplate.accent;
     ctx.font = 'bold 20px sans-serif';
@@ -184,7 +169,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.font = 'bold 19px sans-serif';
     ctx.fillText(cardData.designation || 'தொழில் ஆலோசகர்', 55, 178);
 
-    // பிரிப்புக் கோடு
     ctx.strokeStyle = selectedTemplate.accent;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -192,12 +176,10 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.lineTo(580, 202);
     ctx.stroke();
 
-    // சேவைகள்
     ctx.fillStyle = '#f8fafc';
     ctx.font = '18px sans-serif';
     wrapText(ctx, `✨ ${cardData.services}`, 55, 242, 530, 28);
 
-    // தொடர்பு விவரங்கள்
     ctx.fillStyle = selectedTemplate.accent;
     ctx.font = 'bold 22px sans-serif';
     ctx.fillText(`📞 ${cardData.phone}`, 55, 330);
@@ -207,12 +189,10 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     ctx.fillText(`✉️ ${cardData.email}`, 55, 368);
     wrapText(ctx, `📍 ${cardData.address}`, 55, 405, 550, 26);
 
-    // Footer
     ctx.fillStyle = 'rgba(255,255,255,0.65)';
     ctx.font = '14px sans-serif';
     ctx.fillText('Powered by நம்ம பூமி 360° Digital Business Suite', 55, 475);
 
-    // நேரடி WhatsApp QR Code படம் ஏற்றுதல்
     const cleanPhone = (cardData.phone || '9840000000').replace(/\D/g, '');
     const waLink = encodeURIComponent(`https://wa.me/91${cleanPhone.slice(-10)}`);
     const qrImg = new Image();
@@ -320,6 +300,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
   return (
     <div className="w-full space-y-8 text-left">
       <div className="rounded-2xl border border-emerald-200 bg-gradient-to-b from-white via-emerald-50/40 to-white p-5 md:p-8 shadow-2xl backdrop-blur-md">
+        
         {/* 1. முதன்மை பேனர் */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
           <div>
@@ -385,6 +366,16 @@ export default function MediaPromoStudio({ setCurrentModule }) {
             }`}
           >
             🪪 4. Digital Visiting Card + QR
+          </button>
+          {/* புதிய 5-வது டேப் பட்டன் */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('smartvideo')}
+            className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'smartvideo' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'
+            }`}
+          >
+            🎥 5. Smart AI Video Reel (இலவசம்)
           </button>
         </div>
 
@@ -559,7 +550,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
 
           {activeTab === 'aiprompts' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              {/* 1. AI Image Prompt பெட்டி + நேரடி இணைப்புகள் */}
               <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex justify-between items-center gap-2">
                   <h4 className="text-sm font-black text-emerald-700">🎨 AI Image Prompt (விளம்பரப் படங்கள்)</h4>
@@ -579,35 +569,13 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                     🚀 Copy செய்த பின் நேரடியாகப் படம் உருவாக்கத் திறக்கவும்:
                   </span>
                   <div className="flex flex-wrap gap-2">
-                    <a
-                      href="https://gemini.google.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition"
-                    >
-                      ✨ Google Gemini ↗
-                    </a>
-                    <a
-                      href="https://ideogram.ai/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition"
-                    >
-                      🖼️ Ideogram AI ↗
-                    </a>
-                    <a
-                      href="https://www.canva.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition"
-                    >
-                      🎨 Canva AI ↗
-                    </a>
+                    <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition">✨ Google Gemini ↗</a>
+                    <a href="https://ideogram.ai/" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition">🖼️ Ideogram AI ↗</a>
+                    <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold transition">🎨 Canva AI ↗</a>
                   </div>
                 </div>
               </div>
 
-              {/* 2. AI Video Reels Prompt பெட்டி + நேரடி இணைப்புகள் */}
               <div className="bg-slate-50 p-5 rounded-2xl border border-emerald-200 space-y-4">
                 <div className="flex justify-between items-center gap-2">
                   <h4 className="text-sm font-black text-emerald-800">🎬 AI Video Reels Prompt (வீடியோ விளம்பரம்)</h4>
@@ -627,30 +595,9 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                     🎥 Copy செய்த பின் நேரடியாக Reels வீடியோ உருவாக்கத் திறக்கவும்:
                   </span>
                   <div className="flex flex-wrap gap-2">
-                    <a
-                      href="https://klingai.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition"
-                    >
-                      🎬 Kling AI ↗
-                    </a>
-                    <a
-                      href="https://runwayml.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition"
-                    >
-                      🎥 Runway ML ↗
-                    </a>
-                    <a
-                      href="https://hailuoai.video/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition"
-                    >
-                      ⚡ Hailuo AI ↗
-                    </a>
+                    <a href="https://klingai.com/" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition">🎬 Kling AI ↗</a>
+                    <a href="https://runwayml.com/" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition">🎥 Runway ML ↗</a>
+                    <a href="https://hailuoai.video/" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-lg bg-white shadow-sm hover:bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold transition">⚡ Hailuo AI ↗</a>
                   </div>
                 </div>
               </div>
@@ -659,91 +606,163 @@ export default function MediaPromoStudio({ setCurrentModule }) {
 
           {activeTab === 'visitingcard' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* இடது பக்கம்: விவரங்கள் */}
               <div className="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3 text-xs">
                 <h3 className="text-sm font-black text-emerald-800">🪪 விசிட்டிங் கார்டு விவரங்கள்:</h3>
                 <div>
                   <label className="text-slate-600 font-bold block mb-1">உங்கள் பெயர்:</label>
-                  <input
-                    type="text"
-                    value={cardData.personName}
-                    onChange={(e) => setCardData({ ...cardData, personName: e.target.value })}
-                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
-                  />
+                  <input type="text" value={cardData.personName} onChange={(e) => setCardData({ ...cardData, personName: e.target.value })} className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900" />
                 </div>
                 <div>
                   <label className="text-slate-600 font-bold block mb-1">பதவி / தொழில் பிரிவு:</label>
-                  <input
-                    type="text"
-                    value={cardData.designation}
-                    onChange={(e) => setCardData({ ...cardData, designation: e.target.value })}
-                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
-                  />
+                  <input type="text" value={cardData.designation} onChange={(e) => setCardData({ ...cardData, designation: e.target.value })} className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900" />
                 </div>
                 <div>
                   <label className="text-slate-600 font-bold block mb-1">நிறுவனம் பெயர்:</label>
-                  <input
-                    type="text"
-                    value={cardData.companyName}
-                    onChange={(e) => setCardData({ ...cardData, companyName: e.target.value })}
-                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
-                  />
+                  <input type="text" value={cardData.companyName} onChange={(e) => setCardData({ ...cardData, companyName: e.target.value })} className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900" />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="text-slate-600 font-bold block mb-1">WhatsApp எண் (QR):</label>
-                    <input
-                      type="text"
-                      value={cardData.phone}
-                      onChange={(e) => setCardData({ ...cardData, phone: e.target.value })}
-                      className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
-                    />
+                    <input type="text" value={cardData.phone} onChange={(e) => setCardData({ ...cardData, phone: e.target.value })} className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900" />
                   </div>
                   <div>
                     <label className="text-slate-600 font-bold block mb-1">மின்னஞ்சல் (Email):</label>
-                    <input
-                      type="text"
-                      value={cardData.email}
-                      onChange={(e) => setCardData({ ...cardData, email: e.target.value })}
-                      className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
-                    />
+                    <input type="text" value={cardData.email} onChange={(e) => setCardData({ ...cardData, email: e.target.value })} className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900" />
                   </div>
                 </div>
                 <div>
                   <label className="text-slate-600 font-bold block mb-1">முக்கிய சேவைகள்:</label>
-                  <input
-                    type="text"
-                    value={cardData.services}
-                    onChange={(e) => setCardData({ ...cardData, services: e.target.value })}
-                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
-                  />
+                  <input type="text" value={cardData.services} onChange={(e) => setCardData({ ...cardData, services: e.target.value })} className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900" />
                 </div>
                 <div>
                   <label className="text-slate-600 font-bold block mb-1">முகவரி / ஊர்:</label>
-                  <input
-                    type="text"
-                    value={cardData.address}
-                    onChange={(e) => setCardData({ ...cardData, address: e.target.value })}
-                    className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900"
-                  />
+                  <input type="text" value={cardData.address} onChange={(e) => setCardData({ ...cardData, address: e.target.value })} className="w-full bg-white shadow-sm border border-slate-200 rounded-xl px-3 py-2 text-slate-900" />
                 </div>
               </div>
 
-              {/* வலது பக்கம்: Live Digital Card + QR Preview */}
               <div className="lg:col-span-7 bg-slate-50 p-5 rounded-2xl border border-emerald-200 flex flex-col items-center space-y-4">
                 <div className="w-full flex justify-between items-center text-xs">
                   <span className="font-bold text-emerald-800">✨ நேரடி Digital Visiting Card + WhatsApp QR</span>
-                  <button
-                    type="button"
-                    onClick={handleDownloadCard}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-lg cursor-pointer"
-                  >
-                    ⬇️ விசிட்டிங் கார்டு டவுன்லோட் (PNG)
-                  </button>
+                  <button type="button" onClick={handleDownloadCard} className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-lg cursor-pointer">⬇️ விசிட்டிங் கார்டு டவுன்லோட் (PNG)</button>
                 </div>
-
                 <div className="w-full rounded-xl overflow-hidden border border-slate-200 shadow-2xl">
                   <canvas ref={cardCanvasRef} className="w-full h-auto object-contain" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* புதிய 5-வது டேப்: Smart Video Reel */}
+          {activeTab === 'smartvideo' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start animate-fade-in">
+              <style>{`
+                @keyframes slideUpFade {
+                  0% { opacity: 0; transform: translateY(40px) scale(0.9); }
+                  100% { opacity: 1; transform: translateY(0) scale(1); }
+                }
+                @keyframes pulseGlow {
+                  0%, 100% { box-shadow: 0 0 15px ${selectedTemplate.accent}80; }
+                  50% { box-shadow: 0 0 30px ${selectedTemplate.accent}; }
+                }
+                .anim-step-1 { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+                .anim-step-2 { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both; }
+                .anim-step-3 { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.5s both; }
+                .anim-step-4 { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 3.5s both; }
+                .anim-step-5 { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 4.5s both; }
+                .music-scroll { display: inline-block; white-space: nowrap; animation: scrollText 5s linear infinite; }
+                @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+              `}</style>
+
+              <div className="lg:col-span-5 bg-slate-50 p-6 rounded-2xl border border-emerald-200 space-y-5 shadow-sm">
+                <div>
+                  <h3 className="text-lg font-black text-emerald-800 flex items-center gap-2">
+                    <span className="text-2xl animate-bounce">🎬</span> Smart AI Video Reel
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-2">
+                    API செலவுகள் ஏதுமின்றி, React & CSS அனிமேஷன் மூலம் உருவாக்கப்பட்ட டைனமிக் வீடியோ!
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-emerald-100/60 border border-emerald-300 rounded-xl space-y-3">
+                  <h4 className="font-bold text-emerald-900 text-sm">💡 இதை எப்படிப் பயன்படுத்துவது?</h4>
+                  <ul className="text-xs text-emerald-800 space-y-2 font-medium">
+                    <li>1️⃣ போஸ்டர் டேப்பில் உங்கள் கடை விவரங்களை டைப் செய்யவும்.</li>
+                    <li>2️⃣ உங்கள் மொபைலில் <b>Screen Record</b> (ஸ்கிரீன் ரெக்கார்ட்) ஆன் செய்யவும்.</li>
+                    <li>3️⃣ வீடியோ மீண்டும் இயங்க <b>Replay</b> பட்டனை அழுத்தவும்.</li>
+                    <li>4️⃣ ரெக்கார்ட் செய்த வீடியோவை WhatsApp Status அல்லது Instagram Reels-ல் பதிவிடவும்!</li>
+                  </ul>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById('smart-video-container');
+                    if(el) {
+                      el.style.animation = 'none';
+                      el.offsetHeight; 
+                      el.style.animation = null;
+                      setActiveTab('');
+                      setTimeout(() => setActiveTab('smartvideo'), 10);
+                    }
+                  }}
+                  className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-lg transition-transform active:scale-95 flex justify-center items-center gap-2 cursor-pointer"
+                >
+                  🔄 வீடியோவை முதலில் இருந்து இயக்கு
+                </button>
+              </div>
+
+              <div className="lg:col-span-7 flex justify-center" id="smart-video-container">
+                <div className="relative w-[320px] h-[568px] bg-black rounded-[2.5rem] border-[10px] border-slate-900 shadow-2xl overflow-hidden flex flex-col justify-between">
+                  <div className="absolute inset-0 opacity-90" style={{ background: `linear-gradient(135deg, ${selectedTemplate.bg1}, ${selectedTemplate.bg2})` }}></div>
+                  <div className="absolute top-[-50px] right-[-50px] w-40 h-40 bg-white/5 rounded-full blur-2xl"></div>
+                  <div className="absolute bottom-[-50px] left-[-50px] w-40 h-40 bg-white/5 rounded-full blur-2xl"></div>
+
+                  <div className="relative z-10 flex justify-between items-center p-4">
+                    <span className="text-white font-bold text-sm tracking-wide drop-shadow-md">Reels</span>
+                    <span className="text-white text-xl drop-shadow-md">📷</span>
+                  </div>
+
+                  <div className="relative z-10 flex-1 flex flex-col items-center justify-center p-5 text-center space-y-6">
+                    <div className="anim-step-1 px-4 py-1.5 rounded-full bg-black/40 border backdrop-blur-sm text-xs font-bold text-white shadow-lg" style={{ borderColor: selectedTemplate.accent }}>
+                      {selectedCat.badge}
+                    </div>
+                    <h2 className="anim-step-2 text-2xl font-black text-white leading-snug drop-shadow-xl" style={{ textShadow: `0 2px 10px ${selectedTemplate.bg2}` }}>
+                      {posterData.businessName || 'நம்ம பூமி 360°'}
+                    </h2>
+                    <div className="anim-step-3 text-3xl font-extrabold drop-shadow-2xl" style={{ color: selectedTemplate.accent }}>
+                      {posterData.headline || 'சிறப்பு அறிவிப்பு!'}
+                    </div>
+                    <div className="anim-step-4 w-full p-4 rounded-xl bg-black/50 backdrop-blur-md border border-white/20 shadow-xl" style={{ animationName: 'slideUpFade, pulseGlow', animationDuration: '0.8s, 2s', animationIterationCount: '1, infinite', animationDelay: '3.5s, 4.3s' }}>
+                      <p className="text-white text-sm font-bold leading-relaxed">
+                        {posterData.offerText || 'தரமான சேவை • நியாயமான விலை'}
+                      </p>
+                    </div>
+                    <div className="anim-step-5 space-y-3 w-full">
+                      <div className="text-white/90 text-sm font-bold bg-white/10 py-2 rounded-lg backdrop-blur-sm">📍 {posterData.location || 'தமிழ்நாடு'}</div>
+                      <div className="text-slate-900 text-lg font-black py-2 rounded-lg shadow-xl" style={{ backgroundColor: selectedTemplate.accent }}>📞 {posterData.phone || '98400 00000'}</div>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 p-4 bg-gradient-to-t from-black/80 to-transparent flex justify-between items-end">
+                    <div className="flex-1 overflow-hidden mr-4">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-8 rounded-full bg-slate-300 border border-white flex items-center justify-center text-xs">👤</div>
+                        <span className="text-white text-xs font-bold">{posterData.businessName.substring(0,15)}...</span>
+                        <span className="px-2 py-0.5 border border-white/50 rounded-full text-[9px] text-white">Follow</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-white text-[10px]">
+                        <span>🎵</span>
+                        <div className="w-32 overflow-hidden relative h-4">
+                          <span className="absolute music-scroll">நம்ம பூமி 360° Original Audio - Trending Song</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-center gap-4 text-white text-2xl drop-shadow-md">
+                      <div className="flex flex-col items-center gap-1"><span className="cursor-pointer hover:scale-110 transition">🤍</span><span className="text-[10px]">12K</span></div>
+                      <div className="flex flex-col items-center gap-1"><span className="cursor-pointer hover:scale-110 transition">💬</span><span className="text-[10px]">450</span></div>
+                      <div className="flex flex-col items-center gap-1"><span className="cursor-pointer hover:scale-110 transition">↗️</span><span className="text-[10px]">Share</span></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
