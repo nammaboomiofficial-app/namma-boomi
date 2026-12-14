@@ -82,22 +82,34 @@ export default function Home() {
   const [filterListingType, setFilterListingType] = useState('all');
   const [isHeritageModalOpen, setIsHeritageModalOpen] = useState(false);
   const [isPostAdModalOpen, setIsPostAdModalOpen] = useState(false);
-  useEffect(() => {
+    useEffect(() => {
     async function loadDatabaseLands() {
       try {
         const { data, error } = await supabase
-          .from('lands')
+          .from('land_records')
           .select('*');
 
         if (error) throw error;
 
         if (data && data.length > 0) {
-          setListedLands(prev => [...data, ...prev]);
+          // 🔄 டேட்டாபேஸ் காலம்களை UI-க்கு ஏற்ப மாற்றுதல் (Mapping)
+          const formattedLands = data.map(item => ({
+            id: item.id,
+            title: item.village ? `${item.village} நிலம் (சர்வே: ${item.survey_no || 'N/A'})` : 'நில விவரம்',
+            price: item.cost ? `₹${item.cost}` : 'விலை தகவல் இல்லை',
+            location: item.village || '',
+            extent: item.extent || '',
+            owner: item.owner || '',
+            status: item.status || 'approved'
+          }));
+
+          setListedLands(prev => [...formattedLands, ...prev]);
         }
       } catch (err) {
         console.error('டேட்டாபேஸ் தகவல் எடுப்பதில் பிழை:', err);
       }
     }
+
     loadDatabaseLands();
   }, []);
 
