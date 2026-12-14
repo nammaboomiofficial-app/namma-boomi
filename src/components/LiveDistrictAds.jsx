@@ -400,13 +400,22 @@ export default function LiveDistrictAds() {
                 }`}
               >
                 <div>
-                  {photoUrl && (
+                  {/* 🎬 வீடியோ இருந்தால் வீடியோ பிளேயர், இல்லை என்றால் புகைப்படம் காட்டும் பகுதி */}
+                  {ad.video_url || extra.video_url ? (
+                    <div className="w-full h-44 bg-black rounded-xl overflow-hidden mb-3 border border-slate-200">
+                      <video
+                        src={ad.video_url || extra.video_url}
+                        controls
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ) : photoUrl ? (
                     <img
                       src={photoUrl}
                       alt={ad.business_name}
                       className="w-full h-40 object-cover rounded-xl mb-3 border border-slate-200"
                     />
-                  )}
+                  ) : null}
 
                   <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-md">
