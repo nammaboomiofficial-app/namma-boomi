@@ -699,7 +699,7 @@ window.open(url, '_blank');
               <div className="max-w-7xl mx-auto px-4 mb-2 mt-4">
           <SimpleAdCreator />
         </div>
-              <HomeTabbedHub onOpenAstrology={() => setCurrentModule('astro')} />
+         <HomeTabbedHub onOpenAstrology={() => setCurrentModule('astro')} onOpenMediaStudio={() => setCurrentModule('media_studio')} />     
            {/* <HeroOrbitBanner
   onSelectModule={(modName) => {
     const moduleMap = {
@@ -2294,8 +2294,8 @@ window.open(url, '_blank');
 {/* 13. AI மீடியா & டிஜிட்டல் விளம்பர ஸ்டுடியோ */}
             {currentModule === 'media_studio' && (
               <div className="space-y-6">
-                <MediaPromoStudio setCurrentModule={setCurrentModule} />
-                <InstantInvoiceStudio />
+                {currentModule === 'media_studio' && <MediaPromoStudio setCurrentModule={setCurrentModule} />}
+                {/* <InstantInvoiceStudio/> */}
               </div>
             )}
        {/* 360 சொத்து முழு விவர மாடல் */}
@@ -2758,7 +2758,7 @@ window.open(getWhatsAppUrl(msg), '_blank');
 {/* <BusinessMonetizationHub/> */}
       <PwaInstallTracker/>
       <FooterTrustHub />
-      <AiStudioHub />  
+      <AiStudioHub onSelectModule={setCurrentModule} />  
     </div>
   );
 }
