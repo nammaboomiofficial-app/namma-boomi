@@ -45,7 +45,7 @@ export default function BusinessMonetizationHub() {
   const [adPhone, setAdPhone] = useState('');
   const [adWhatsapp, setAdWhatsapp] = useState('');
   const [sameAsPhone, setSameAsPhone] = useState(true);
-
+  
   // 3. மாவட்டம், தாலுகா, ஊர், Pincode
   const districtList = Object.keys(DISTRICT_TALUKS || {});
   const [adDistrict, setAdDistrict] = useState(
@@ -419,7 +419,7 @@ export default function BusinessMonetizationHub() {
       setIsPolishingAI(false);
     }
   };
-
+  
   const handlePhotoUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -606,11 +606,10 @@ export default function BusinessMonetizationHub() {
                   if (plan.id === 'franchise') {
                     window.location.href = '/partner-apply';
                   } else if (plan.id === 'ads') {
-                    setSelectedPlan('ads');
-                    setShowVoiceStudio((prev) => !prev);
-                  } else {
-                    setSelectedPlan(plan.id);
-                  }
+  setSelectedPlan('ads');
+  setShowVoiceStudio((prev) => !prev);
+}
+
                 }}
                 className={`mt-5 w-full py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${
                   plan.id === 'franchise'
