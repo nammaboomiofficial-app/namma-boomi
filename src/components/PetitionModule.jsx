@@ -131,7 +131,8 @@ export default function PetitionModule() {
         ))}
       </div>
 
-      {/* Input Section */}
+      {/* Input Section - தற்காலிகமாக மறைக்கப்பட்டுள்ளது */}
+       
       <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <label className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
@@ -178,6 +179,7 @@ export default function PetitionModule() {
           </button>
         </div>
       </div>
+      
 
       {/* Printable A4 PDF Preview */}
       {docData && (

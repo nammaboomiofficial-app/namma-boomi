@@ -32,19 +32,51 @@ export default function SimpleAdCreator() {
     }
   };
 
-  // AI படம் உருவாக்கும் ஃபங்ஷன்
+  // AI படம் உருவாக்கும் புதிய ஸ்மார்ட் ஃபங்ஷன் (Gemini + Pollinations)
   const generateAIImage = async () => {
     if (aiPrompt.trim() === "") {
       alert("தயவுசெய்து எப்படிப்பட்ட படம் வேண்டும் என்று பெட்டியில் எழுதுங்கள்!");
       return;
     }
     setIsGenerating(true); 
+    
     try {
-      const extraDetails = " traditional tamilnadu style, vibrant colors, hyper-realistic, 4k";
-      const finalPrompt = aiPrompt + extraDetails;
-      const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}`;
+      let finalEnglishPrompt = aiPrompt;
+      const geminiApiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+
+      // 1. Gemini மூலம் தமிழ்/தங்கிலீஷை ஆங்கிலமாக மாற்றுதல்
+      if (geminiApiKey) {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiApiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: `Translate the following Tamil/Tanglish/English text into a descriptive English prompt for an AI image generator. Just give the English prompt, no extra words or explanations: "${aiPrompt}"`
+              }]
+            }]
+          })
+        });
+        
+        const data = await response.json();
+        if (data.candidates && data.candidates[0].content.parts[0].text) {
+           finalEnglishPrompt = data.candidates[0].content.parts[0].text.trim();
+           console.log("Gemini Prompt:", finalEnglishPrompt); // சோதனைக்காக
+        }
+      } else {
+        console.warn("Gemini API Key கிடைக்கவில்லை. நேரடியாகப் படம் வரையப்படுகிறது.");
+      }
+
+      // 2. AI படம் உருவாக்குதல் (Pollinations - Flux Model)
+      const extraDetails = ", vibrant daytime roadside tea stall, colourful, highly detailed, 4k";
+      const finalImagePrompt = finalEnglishPrompt + extraDetails;
+      const randomSeed = Math.floor(Math.random() * 1000000); 
+      const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalImagePrompt)}?width=1024&height=768&nologo=true&seed=${randomSeed}&model=flux`;
+      
       setShopPhoto(imageUrl);
+      
     } catch (error) {
+      console.error("Image generation error:", error);
       alert("படம் உருவாக்குவதில் பிழை ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்.");
     } finally {
       setIsGenerating(false); 

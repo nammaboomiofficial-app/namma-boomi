@@ -98,10 +98,27 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
       {/* டேப் 1: முக்கிய சேவைகள் */}
       {activeTab === 'core' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* முழு அகலத்தில் A to Z மனுக்கள் மையம் */}
+                {/* புதிய A to Z மனுக்கள் பக்கத்திற்கான லிங்க் */}
       <div className="md:col-span-2 w-full mb-4">
-        <PetitionModule />
+        <Link
+          href="/petition"
+          className="group bg-slate-900 border border-slate-800 hover:border-emerald-500 rounded-2xl p-5 text-white shadow-xl flex flex-col md:flex-row items-center justify-between transition"
+        >
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-emerald-500/20 rounded-xl border border-emerald-500/30">
+              <FileText className="w-6 h-6 text-emerald-400" />
+            </div>
+            <div>
+              <h3 className="text-lg font-extrabold text-white">A to Z மனுக்கள் & NOC மையம்</h3>
+              <p className="text-sm text-slate-400 mt-1">வாடகை ஒப்பந்தம், வாரிசு NOC, பட்டா மாற்றம் போன்ற 30+ மனுக்களை உருவாக்க...</p>
+            </div>
+          </div>
+          <div className="mt-4 md:mt-0 px-5 py-2.5 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-sm font-bold flex items-center justify-center gap-2 transition">
+            உள்ளே நுழைய <ArrowRight className="w-4 h-4" />
+          </div>
+        </Link>
       </div>
+
           <Link
             href="/resume"
             className="group bg-gradient-to-br bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"

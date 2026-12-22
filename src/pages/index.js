@@ -697,7 +697,7 @@ window.open(url, '_blank');
               </div> */}
               {/* <DailyLiveTicker setCurrentModule={setCurrentModule} /> */}
               <div className="max-w-7xl mx-auto px-4 mb-2 mt-4">
-          <SimpleAdCreator />
+          {/* <SimpleAdCreator /> */}
         </div>
          <HomeTabbedHub onOpenAstrology={() => setCurrentModule('astro')} onOpenMediaStudio={() => setCurrentModule('media_studio')} />     
            {/* <HeroOrbitBanner
