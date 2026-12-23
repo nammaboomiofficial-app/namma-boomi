@@ -74,7 +74,7 @@ export default function AIHubPage() {
       tag: 'LEGAL & LAND DOCS',
       tagBg: 'bg-teal-50 text-teal-800 border-teal-200',
       icon: <FileSearch className="w-6 h-6 text-teal-600" />,
-      link: '#',
+      link: '/doc-summary',
       btnText: 'ஆவணம் அறிய'
     }
   ];
