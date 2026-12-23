@@ -54,7 +54,7 @@ export default function AIHubPage() {
       tag: 'HD POSTER & ADS',
       tagBg: 'bg-rose-50 text-rose-800 border-rose-200',
       icon: <Palette className="w-6 h-6 text-rose-600" />,
-      link: '#',
+      link: '/media-studio',
       btnText: 'போஸ்டர் உருவாக்க'
     },
     {
