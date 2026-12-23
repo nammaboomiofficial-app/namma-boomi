@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import {
   Zap, Sparkles, Landmark, Megaphone,
-  FileText, Briefcase, Building2, Store,
-  Compass, Palette, ExternalLink, ArrowRight
+  FileText, ExternalLink, ArrowRight
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 const LiveDistrictAds = dynamic(() => import('./LiveDistrictAds'), { ssr: false });
 const BusinessMonetizationHub = dynamic(() => import('./BusinessMonetizationHub'), { ssr: false });
-const PetitionModule = dynamic(() => import('./PetitionModule'), { ssr: false });
 
 const GOVT_PORTAL_GROUPS = [
   {
@@ -61,7 +59,7 @@ const GOVT_PORTAL_GROUPS = [
   }
 ];
 
-export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
+export default function HomeTabbedHub() {
   const [activeTab, setActiveTab] = useState('core');
 
   const tabs = [
@@ -97,153 +95,47 @@ export default function HomeTabbedHub({ onOpenAstrology, onOpenMediaStudio }) {
 
       {/* டேப் 1: முக்கிய சேவைகள் */}
       {activeTab === 'core' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* புதிய A to Z மனுக்கள் பக்கத்திற்கான லிங்க் */}
-      <div className="md:col-span-2 w-full mb-4">
-        <Link
-          href="/petition"
-          className="group bg-slate-900 border border-slate-800 hover:border-emerald-500 rounded-2xl p-5 text-white shadow-xl flex flex-col md:flex-row items-center justify-between transition"
-        >
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-emerald-500/20 rounded-xl border border-emerald-500/30">
-              <FileText className="w-6 h-6 text-emerald-400" />
-            </div>
-            <div>
-              <h3 className="text-lg font-extrabold text-white">A to Z மனுக்கள் & NOC மையம்</h3>
-              <p className="text-sm text-slate-400 mt-1">வாடகை ஒப்பந்தம், வாரிசு NOC, பட்டா மாற்றம் போன்ற 30+ மனுக்களை உருவாக்க...</p>
-            </div>
-          </div>
-          <div className="mt-4 md:mt-0 px-5 py-2.5 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-sm font-bold flex items-center justify-center gap-2 transition">
-            உள்ளே நுழைய <ArrowRight className="w-4 h-4" />
-          </div>
-        </Link>
-      </div>
-
+        <div className="w-full">
           <Link
-            href="/resume"
-            className="group bg-gradient-to-br bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
+            href="/petition"
+            className="group bg-slate-900 border border-slate-800 hover:border-emerald-500 rounded-2xl p-5 text-white shadow-xl flex flex-col md:flex-row items-center justify-between transition"
           >
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700">
-                  <Briefcase className="w-5 h-5" />
-                </span>
-                <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  HARVARD ATS 1-PAGE
-                </span>
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-emerald-500/20 rounded-xl border border-emerald-500/30">
+                <FileText className="w-6 h-6 text-emerald-400" />
               </div>
-              <h3 className="text-base font-extrabold">ATS Resume Studio</h3>
-              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                முன்னணி நிறுவனங்கள் ஏற்கும் வகையில் உலகத்தரம் வாய்ந்த ஒற்றைப்பக்க ரெஸ்யூம்களை உருவாக்குங்கள்.
-              </p>
+              <div>
+                <h3 className="text-lg font-extrabold text-white">A to Z மனுக்கள் & NOC மையம்</h3>
+                <p className="text-sm text-slate-400 mt-1">வாடகை ஒப்பந்தம், வாரிசு NOC, பட்டா மாற்றம் போன்ற 30+ மனுக்களை உருவாக்க...</p>
+              </div>
             </div>
-            <div className="mt-5 w-full py-2.5 rounded-xl bg-emerald-700 group-hover:bg-emerald-50 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              ரெஸ்யூம் உருவாக்குக <ArrowRight className="w-3.5 h-3.5" />
+            <div className="mt-4 md:mt-0 px-5 py-2.5 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-sm font-bold flex items-center justify-center gap-2 transition shrink-0">
+              உள்ளே நுழைய <ArrowRight className="w-4 h-4" />
             </div>
           </Link>
-
-          <Link
-            href="/dpr"
-            className="group bg-gradient-to-br bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="p-2.5 rounded-xl bg-sky-50 text-sky-700">
-                  <FileText className="w-5 h-5" />
-                </span>
-                <span className="text-[10px] font-extrabold text-sky-800 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
-                  PMEGP • UYEGP • MUDRA
-                </span>
-              </div>
-              <h3 className="text-base font-extrabold">வங்கி கடன் திட்ட அறிக்கை (DPR)</h3>
-              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                அரசு மானியக் கடன்களுக்கு வங்கிகள் ஏற்கும் விரிவான தொழில் திட்ட அறிக்கைகளைத் தயார் செய்யுங்கள்.
-              </p>
-            </div>
-            <div className="mt-5 w-full py-2.5 rounded-xl bg-sky-700 group-hover:bg-emerald-50 text-slate-900 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              அறிக்கை உருவாக்குக <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </Link>
-
         </div>
       )}
 
       {/* டேப் 2: நேரடி AI ஸ்டுடியோக்கள் */}
       {activeTab === 'studios' && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="w-full">
           <Link
-            href="/msme-project"
-            className="group bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
+            href="/ai-hub"
+            className="group bg-slate-900 border border-slate-800 hover:border-purple-500 rounded-2xl p-5 text-white shadow-xl flex flex-col md:flex-row items-center justify-between transition"
           >
-            <div>
-              <span className="inline-flex p-2.5 rounded-xl bg-emerald-50 text-emerald-700 mb-3">
-                <FileText className="w-5 h-5" />
-              </span>
-              <h3 className="text-sm font-extrabold">MSME & வங்கி திட்ட அறிக்கை (DPR Studio)</h3>
-              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                PMEGP, UYEGP, NEEDS, MUDRA கடன்களுக்கான 5-வருட நிதி கணிப்புடன் A4 PDF அறிக்கை.
-              </p>
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-purple-500/20 rounded-xl border border-purple-500/30">
+                <Sparkles className="w-6 h-6 text-purple-400" />
+              </div>
+              <div>
+                <h3 className="text-lg font-extrabold text-white">AI சூப்பர் ஸ்டுடியோ மையம் (All-in-One AI Hub)</h3>
+                <p className="text-sm text-slate-400 mt-1">ATS ரெஸ்யூம், DPR கடன் அறிக்கை, ஜோதிடம், மண்டி & AI விளம்பர போஸ்டர் அனைத்தும் ஒரே இடத்தில்...</p>
+              </div>
             </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 group-hover:translate-x-1 transition">
-              இப்போதே திறக்கவும் <ArrowRight className="w-3.5 h-3.5" />
-            </span>
+            <div className="mt-4 md:mt-0 px-5 py-2.5 rounded-xl bg-purple-600 group-hover:bg-purple-500 text-white text-sm font-bold flex items-center justify-center gap-2 transition shrink-0">
+              உள்ளே நுழைய <ArrowRight className="w-4 h-4" />
+            </div>
           </Link>
-
-          <Link
-            href="/wholesale"
-            className="group bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
-          >
-            <div>
-              <span className="inline-flex p-2.5 rounded-xl bg-sky-50 text-sky-700 mb-3">
-                <Store className="w-5 h-5" />
-              </span>
-              <h3 className="text-sm font-extrabold">A-Z தமிழ்நாடு மொத்த மண்டி & AI B2B</h3>
-              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                தமிழ்நாட்டின் 38 மாவட்ட மண்டி விலை, GST & நேரடி வாட்ஸ்அப் ஆர்டர் வசதி.
-              </p>
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-sky-700 group-hover:translate-x-1 transition">
-              இப்போதே திறக்கவும் <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => (onOpenAstrology ? onOpenAstrology() : window.scrollTo({ top: 0, behavior: 'smooth' }))}
-            className="text-left group bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
-          >
-            <div>
-              <span className="inline-flex p-2.5 rounded-xl bg-amber-50 text-amber-700 mb-3">
-                <Compass className="w-5 h-5" />
-              </span>
-              <h3 className="text-sm font-extrabold">திருக்கணித AI ஜோதிடம் & சட்ட ஆலோசனை</h3>
-              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                துல்லியமான பஞ்சாங்கம், ஜாதகப் பொருத்தம், வாரிசு NOC & சட்ட மனுக்கள் ஒரே இடத்தில்.
-              </p>
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-amber-700 group-hover:translate-x-1 transition">
-              இப்போதே திறக்கவும் <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => (onOpenMediaStudio ? onOpenMediaStudio() : setActiveTab('ads'))}
-            className="text-left group bg-white border border-slate-200 hover:border-emerald-200 rounded-2xl p-5 text-slate-900 shadow-sm hover:shadow-md flex flex-col justify-between transition"
-          >
-            <div>
-              <span className="inline-flex p-2.5 rounded-xl bg-purple-50 text-purple-700 mb-3">
-                <Palette className="w-5 h-5" />
-              </span>
-              <h3 className="text-sm font-extrabold">AI விளம்பர போஸ்டர் & மீடியா ஸ்டுடியோ</h3>
-              <p className="text-xs text-slate-600 mt-2 leading-relaxed">
-                ரியல் எஸ்டேட், கடைகள் & தொழில்களுக்கு நொடியில் HD தமிழ் போஸ்டர் & WhatsApp வாசகம்.
-              </p>
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-purple-700 group-hover:translate-x-1 transition">
-              இப்போதே திறக்கவும் <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </button>
         </div>
       )}
 
