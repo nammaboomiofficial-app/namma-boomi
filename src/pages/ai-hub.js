@@ -38,16 +38,6 @@ export default function AIHubPage() {
       btnText: 'மண்டி திறக்க'
     },
     {
-      id: 'astrology',
-      title: 'திருக்கணித AI ஜோதிடம் & சட்ட ஆலோசனை',
-      desc: 'துல்லியமான பஞ்சாங்கம், ஜாதகப் பொருத்தம், வாரிசு NOC & சட்ட மனுக்கள் ஒரே இடத்தில்.',
-      tag: 'PANCHANGAM & LEGAL',
-      tagBg: 'bg-purple-50 text-purple-800 border-purple-200',
-      icon: <Compass className="w-6 h-6 text-purple-600" />,
-      link: '#',
-      btnText: 'ஆலோசனை பெற'
-    },
-    {
       id: 'media',
       title: 'AI விளம்பர போஸ்டர் & மீடியா ஸ்டுடியோ',
       desc: 'ரியல் எஸ்டேட், கடைகள் & தொழில்களுக்கு நொடியில் HD தமிழ் போஸ்டர் & WhatsApp வாசகம்.',
