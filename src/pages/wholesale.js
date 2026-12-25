@@ -34,7 +34,7 @@ export default function WholesaleHub() {
     }
   };
 
-  // WhatsApp-ல் அறிக்கை பகிரும் செயல்பாடு
+  // WhatsApp Share Functionality with Retail & Landed Cost
   const shareToWhatsApp = () => {
     if (!report) return;
 
@@ -45,16 +45,22 @@ export default function WholesaleHub() {
 ⚖️ *அளவு:* ${quantity}
 ━━━━━━━━━━━━━━━━━━━━━━
 
-🏷️ *1. சந்தை விலை நிலவரம்:*
+🏭 *1. மண்டி மொத்த விலை (Wholesale):*
 ${report.priceRange}
 
-📍 *2. முதன்மை உற்பத்தி & விற்பனை மையங்கள்:*
+🏪 *2. ஊர் சில்லறை கடை விலை (Retail):*
+${report.retailPrice}
+
+📍 *3. முதன்மை உற்பத்தி மையங்கள்:*
 ${report.topHubs}
 
-🚚 *3. லாரி வாடகை கணிப்பு:*
+🚚 *4. போக்குவரத்து & ஏற்ற இறக்க கூலி:*
 ${report.logistics}
 
-📄 *4. GST & ஆவண வழிகாட்டுதல்:*
+🎯 *5. உத்தேச மொத்த அடக்க விலை (Per kg):*
+${report.landedCost}
+
+📄 *6. GST & ஆவண வழிகாட்டுதல்:*
 ${report.gstTip}
 
 ${report.smartTip ? `💡 *Smart Buying Tip:* ${report.smartTip}\n` : ''}
@@ -81,7 +87,7 @@ ${report.smartTip ? `💡 *Smart Buying Tip:* ${report.smartTip}\n` : ''}
             தமிழ்நாட்டின் A-Z மொத்த மண்டி & AI சந்தை வழிகாட்டி
           </h1>
           <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">
-            கூகுள் AI நேரலை இணையத் தேடல் மூலம் 100% தற்போதைய சந்தை விலைகள் & லாரி வாடகைக் கணிப்பைப் பெறுங்கள்! 🌾🚚
+            கூகுள் AI நேரலைத் தேடல் மூலம் 100% தற்போதைய மண்டி மொத்த விலை, சில்லறை விலை & லாரி அடக்க விலையைப் பெறுங்கள்! 🌾🚚
           </p>
         </header>
 
@@ -165,28 +171,42 @@ ${report.smartTip ? `💡 *Smart Buying Tip:* ${report.smartTip}\n` : ''}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
                   <h3 className="text-base font-semibold text-blue-300 flex items-center gap-2">
-                    🏷️ 1. சந்தை விலை நிலவரம்
+                    🏭 1. மண்டி மொத்த விற்பனை விலை (Wholesale)
                   </h3>
                   <p className="text-slate-300 text-sm leading-relaxed">{report.priceRange}</p>
                 </div>
 
+                <div className="bg-slate-950 p-5 rounded-2xl border border-amber-500/30 bg-amber-950/10 space-y-2">
+                  <h3 className="text-base font-semibold text-amber-400 flex items-center gap-2">
+                    🏪 2. ஊர் சில்லறை கடை விலை (Retail Price)
+                  </h3>
+                  <p className="text-amber-100 text-sm leading-relaxed font-medium">{report.retailPrice}</p>
+                </div>
+
                 <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
                   <h3 className="text-base font-semibold text-blue-300 flex items-center gap-2">
-                    📍 2. முதன்மை உற்பத்தி & விற்பனை மையங்கள்
+                    📍 3. முதன்மை உற்பத்தி & விற்பனை மையங்கள்
                   </h3>
                   <p className="text-slate-300 text-sm leading-relaxed">{report.topHubs}</p>
                 </div>
 
                 <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
                   <h3 className="text-base font-semibold text-blue-300 flex items-center gap-2">
-                    🚚 3. போக்குவரத்து & லாரி வாடகை கணிப்பு
+                    🚚 4. லாரி வாடகை & ஏற்ற இறக்க கூலி
                   </h3>
                   <p className="text-slate-300 text-sm leading-relaxed">{report.logistics}</p>
                 </div>
 
-                <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2">
+                <div className="bg-slate-950 p-5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 space-y-2 md:col-span-2">
+                  <h3 className="text-base font-semibold text-emerald-400 flex items-center gap-2">
+                    🎯 5. உத்தேச மொத்த அடக்க விலை (Final Landed Cost per kg)
+                  </h3>
+                  <p className="text-slate-200 text-sm leading-relaxed font-medium">{report.landedCost}</p>
+                </div>
+
+                <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2 md:col-span-2">
                   <h3 className="text-base font-semibold text-blue-300 flex items-center gap-2">
-                    📄 4. GST & ஆவண வழிகாட்டுதல்
+                    📄 6. GST & ஆவண வழிகாட்டுதல்
                   </h3>
                   <p className="text-slate-300 text-sm leading-relaxed">{report.gstTip}</p>
                 </div>

@@ -20,7 +20,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'GEMINI_API_KEY அமைக்கப்படவில்லை.' });
     }
 
-    // 1. Fetch all currently available models for this API Key dynamically
+    // Dynamic model list fetch
     let validModels = [];
     try {
       const modelListRes = await fetch(
@@ -36,46 +36,52 @@ export default async function handler(req, res) {
         }
       }
     } catch (e) {
-      console.error("Error fetching dynamic model list:", e);
+      console.error("Dynamic model fetch error:", e);
     }
 
-    // Fallback model list if dynamic fetch encounters network issues
     if (validModels.length === 0) {
       validModels = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-2.0-flash'];
     }
 
-    const prompt = `Search live B2B wholesale prices in Tamil Nadu right now and provide accurate real-time details in Tamil for:
+    // Strictly Formatted Prompt with Wholesale vs Retail Breakdown
+    const prompt = `You are a strict B2B Wholesale & Retail Market Analyst for Tamil Nadu.
+Analyze current live figures for:
 Product: "${cleanProduct}"
 Destination District: "${userDistrict}"
-Quantity: "${userQty}"
+Quantity requested: "${userQty}"
+
+STRICT GUIDELINES:
+1. WHOLESALE MANDI PRICE: Provide current bulk mandi price with standard unit (e.g. ₹X per 50kg bag or 1 Quintal, and base cost per kg).
+2. RETAIL PRICE: Provide estimated current local retail shop price per kg in Tamil Nadu (சில்லறை விற்பனை விலை).
+3. LOGISTICS & COOLIE: Lorry freight + loading/unloading (ஏற்ற இறக்கு கூலி).
+4. FINAL LANDED COST: Final bulk landed cost per kg (Base + Transport + Coolie).
 
 Respond strictly with ONLY a raw valid JSON object (NO markdown code blocks, NO text outside JSON):
 {
-  "priceRange": "Give exact current live wholesale market price range in Tamil for ${cleanProduct}.",
-  "topHubs": "List major mill and mandi hub towns in Tamil Nadu for ${cleanProduct}.",
-  "logistics": "Calculate lorry freight charge estimate in Tamil to move ${userQty} of ${cleanProduct} to ${userDistrict}.",
+  "priceRange": "Mandi wholesale price in Tamil (e.g., ₹2,200 - ₹2,600 per 50kg bag | Base: ₹44 - ₹52/kg).",
+  "retailPrice": "Estimated local retail shop price in Tamil per kg (e.g., சில்லறை கடை விலை: ₹85 - ₹90 / கிலோ).",
+  "topHubs": "Major mill and wholesale mandi hub towns in Tamil Nadu for ${cleanProduct}.",
+  "logistics": "Detailed freight + loading/unloading breakdown in Tamil for transporting ${userQty} to ${userDistrict}.",
+  "landedCost": "Calculated Estimated Final Wholesale Landed Cost per kg in Tamil (including base + transport + coolie).",
   "gstTip": "Actual GST % and E-Way bill rules in Tamil for ${cleanProduct}.",
   "smartTip": "1 practical smart buying advice in Tamil for ${cleanProduct}.",
   "priceComparison": [
-    { "hub": "Hub Town 1", "price": "Wholesale Price Range", "quality": "Grade Spec" },
-    { "hub": "Hub Town 2", "price": "Wholesale Price Range", "quality": "Grade Spec" }
+    { "hub": "Hub Town 1", "price": "Wholesale Price per unit", "quality": "Grade Spec" },
+    { "hub": "Hub Town 2", "price": "Wholesale Price per unit", "quality": "Grade Spec" }
   ]
 }`;
 
-    // 2. Iterate through available models with a 6-second timeout per attempt
     for (const modelName of validModels) {
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6000); // 6-second timeout per model
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
 
         const response = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
-            }),
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
             signal: controller.signal
           }
         );
@@ -94,11 +100,11 @@ Respond strictly with ONLY a raw valid JSON object (NO markdown code blocks, NO 
           }
         }
       } catch (err) {
-        console.error(`Skipping model ${modelName} due to error/timeout:`, err.message);
+        console.error(`Skipping ${modelName}:`, err.message);
       }
     }
 
-    return res.status(503).json({ error: 'நேரலை AI சேவையில் தற்காலிகத் தாமதம். தயவுசெய்து மீண்டும் ஒருமுறை முயற்சிக்கவும்.' });
+    return res.status(503).json({ error: 'AI சேவையில் தற்காலிகத் தாமதம். மீண்டும் முயற்சிக்கவும்.' });
 
   } catch (globalError) {
     console.error("Global Handler Error:", globalError);
