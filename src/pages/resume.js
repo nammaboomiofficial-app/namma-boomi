@@ -188,14 +188,14 @@ export default function ResumeBuilder() {
     }
   };
 
-  const handlePrint = () => {
+       const handlePrint = () => {
     window.print();
   };
 
   return (
     <>
       <Head>
-        <title>Universal ATS Resume Studio | நம்ம பூமி 360</title>
+        <title>{resumeData.fullName ? `${resumeData.fullName.trim().replace(/\s+/g, '_')}_Resume` : 'Universal ATS Resume Studio | நம்ம பூமி 360'}</title>
         <style dangerouslySetInnerHTML={{
           __html: `
             @media print {
