@@ -89,6 +89,13 @@ export default function BankDPR() {
     }
   };
 
+  // டைனமிக் PDF பெயர் மற்றும் பிரிண்ட் வசதி
+  const handlePrint = () => {
+    const applicantName = formData.applicantName ? formData.applicantName.trim().replace(/\s+/g, '_') : 'Bank_DPR';
+    document.title = `${applicantName}_DPR_Report`;
+    window.print();
+  };
+
   const handleWhatsAppShare = () => {
     if (!report) return;
     const avgDscrText = cmaData?.averageDscr ? `%0A*5-வருட சராசரி DSCR:* ${cmaData.averageDscr}` : '';
@@ -114,6 +121,53 @@ export default function BankDPR() {
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans pb-16 print:min-h-0 print:bg-white print:pb-0">
       <Head>
         <title>வங்கி திட்ட அறிக்கை தயாரிப்பு மையம் (Bank DPR & 5-Year CMA) | நம்ம பூமி 360</title>
+        <style dangerouslySetInnerHTML={{
+          __html: `
+            @media print {
+              * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+              }
+              
+              .max-w-6xl { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+              .grid { display: block !important; }
+              .md\\:col-span-7, .print\\:col-span-12 { width: 100% !important; max-width: 100% !important; display: block !important; }
+              
+              /* உகந்த எழுத்துரு அளவு மற்றும் தெளிவான வாசிப்புத் தன்மை */
+              body { 
+                background: white !important; 
+                color: black !important; 
+                font-size: 10.5px !important; 
+                line-height: 1.4 !important;
+              }
+              .print\\:hidden { display: none !important; }
+              
+              .bg-slate-800 { border: none !important; padding: 4px !important; margin: 0 !important; box-shadow: none !important; background: white !important; }
+              .border-emerald-500\\/40 { border: none !important; }
+              
+              /* சீரான இடைவெளிகள் */
+              .space-y-6 > * + * { margin-top: 0.4rem !important; }
+              .space-y-4 > * + * { margin-top: 0.3rem !important; }
+              
+              table, .bg-slate-900\\/80, .bg-slate-900\\/70 { 
+                page-break-inside: avoid !important; 
+                margin-bottom: 6px !important;
+              }
+              h3, h4 { page-break-after: avoid !important; }
+              
+              /* அட்டவணை அமைப்பு */
+              table { width: 100% !important; font-size: 10px !important; border-collapse: collapse !important; }
+              th, td { padding: 3px 5px !important; border: 1px solid #64748b !important; }
+              .rounded-xl, .rounded-lg { border-radius: 3px !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+
+              /* A4 பக்கம் மற்றும் துல்லியமான மார்ஜின் */
+              @page { 
+                size: A4 portrait; 
+                margin: 8mm; 
+              }
+            }
+          `
+        }} />
       </Head>
 
       {/* Header */}
@@ -311,7 +365,7 @@ export default function BankDPR() {
                     </p>
                   </div>
                   <button
-                    onClick={() => window.print()}
+                    onClick={handlePrint}
                     className="print:hidden bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold px-3 py-2 rounded-lg border border-slate-600 cursor-pointer"
                   >
                     🖨️ PDF சேவ் / Print

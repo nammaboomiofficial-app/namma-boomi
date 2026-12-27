@@ -105,6 +105,7 @@ export default async function handler(req, res) {
     const y1 = cmaData.projections[0];
     const y5 = cmaData.projections[4];
 
+    // வங்கித் தரத்திலான மிகத் துல்லியமான டைனமிக் பிராம்ப்ட்
     const prompt = `நீ "நம்ம பூமி 360" தளத்தின் மூத்த வங்கித் திட்ட அறிக்கை (MSME & Bank DPR) ஆலோசகர்.
 கீழ்க்கண்ட தொழில் திட்டத்திற்கு வங்கி மேலாளர் (Bank Manager) கடன் ஒப்புதல் அளிக்கும் வகையில், மிக நேர்த்தியான, தொழில்முறைத் தமிழில் (எந்த மார்க்டவுன் குறியீடுகளும் #, *, ** இல்லாமல்) ஒரு சுருக்கமான திட்ட அறிக்கை (Executive DPR & 5-Year CMA Note) தயாரித்துக் கொடு:
 
@@ -119,14 +120,15 @@ export default async function handler(req, res) {
 முதலாம் ஆண்டு நிகர லாபம்: ₹${y1.netProfit.toLocaleString('en-IN')} | 5-ஆம் ஆண்டு நிகர லாபம்: ₹${y5.netProfit.toLocaleString('en-IN')}
 சராசரி 5-வருட DSCR விகிதம்: ${cmaData.averageDscr} (முதலாம் ஆண்டு DSCR: ${y1.dscr})
 
-கீழ்க்கண்ட 5 தலைப்புகளில் தெளிவாக எழுது:
+கீழ்க்கண்ட 5 தலைப்புகளில் தெளிவாக, முழுமையான எளிய தமிழில் மட்டும் எழுது:
 1. திட்ட அறிமுகம் & நோக்கம்
 2. சந்தை வாய்ப்பு & வருவாய் சாத்தியக்கூறு
 3. தொழில்நுட்பம் & செயல்பாட்டுத் திட்டம்
 4. 5-வருட CMA நிதி வளர்ச்சி & லாபகரத்தன்மை மதிப்பீடு
 5. வங்கிக் கடன் திருப்பிச் செலுத்தும் தகுதி (5-Year DSCR பகுப்பாய்வு)`;
 
-    const aiSummary = await askGemini(prompt, 'pro', 'dpr project report');
+    // மின்னல் வேகம் மற்றும் துல்லியத்திற்காக flash மாடலை இணைக்கிறோம்
+    const aiSummary = await askGemini(prompt, 'flash', 'dpr project report');
 
     return res.status(200).json({ aiSummary, cmaData });
   } catch (error) {
