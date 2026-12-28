@@ -1,3 +1,12 @@
+import withPWAInit from 'next-pwa';
+
+const withPWA = withPWAInit({
+  dest: 'public',
+  register: true,
+  skipWaiting: true, // புதிய அப்டேட் வந்தவுடன் உடனே ஆப்-ல் ஏற வழிவகை செய்யும்
+  disable: process.env.NODE_ENV === 'development', // டெவலப்மென்ட் மோடில் PWA ஆஃப் செய்யப்பட்டிருக்கும்
+});
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -43,4 +52,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPWA(nextConfig);
