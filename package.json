@@ -11,6 +11,9 @@
   "dependencies": {
     "@google/genai": "^2.27.0",
     "@google/generative-ai": "^0.24.1",
+    "@remotion/bundler": "^4.0.552",
+    "@remotion/cli": "^4.0.552",
+    "@remotion/player": "^4.0.552",
     "@supabase/supabase-js": "^2.120.0",
     "@types/leaflet": "^1.9.22",
     "@vercel/analytics": "^2.0.1",
@@ -26,7 +29,8 @@
     "pg": "^8.23.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-leaflet": "^5.0.0"
+    "react-leaflet": "^5.0.0",
+    "remotion": "^4.0.552"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
