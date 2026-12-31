@@ -404,6 +404,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
           <button type="button" onClick={() => { setActiveTab('aiprompts'); if (!generatedPrompts.imagePrompt) handleGenerateMarketingKit(); }} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'aiprompts' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🎥 3. AI Image & Reels Prompts</button>
           <button type="button" onClick={() => setActiveTab('visitingcard')} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'visitingcard' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🪪 4. Digital Visiting Card + QR</button>
           <button type="button" onClick={() => setActiveTab('smartvideo')} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'smartvideo' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🎥 5. Smart AI Video Reel</button>
+          <button type="button" onClick={() => setActiveTab('remotionvideo')} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'remotionvideo' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🎬 6. Remotion Studio</button>
         </div>
 
         <div className="mt-6">
@@ -687,6 +688,18 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+          )}
+          {activeTab === 'remotionvideo' && (
+            <div className="bg-slate-50 p-6 rounded-2xl border border-emerald-200 flex flex-col items-center space-y-4 text-xs mt-6">
+              <h3 className="text-base font-black text-emerald-800">🎬 Remotion விளம்பர வீடியோ</h3>
+              <p className="text-slate-600">நீங்கள் உருவாக்கிய விளம்பர வீடியோ இங்கே:</p>
+              <div className="w-full max-w-[310px] rounded-2xl overflow-hidden border-4 border-slate-900 shadow-2xl">
+                <video controls autoPlay loop className="w-full h-auto">
+                  <source src="/tamil-promo.mp4" type="video/mp4" />
+                  உங்கள் பிரவுசர் வீடியோவை ஆதரிக்கவில்லை.
+                </video>
               </div>
             </div>
           )}
