@@ -1,0 +1,4 @@
+#Sat Jan 02 02:44:11 IST 2027
+base.0=C\:\\Users\\User\\Desktop\\namma-boomi\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
+renamed.0=classes.dex
+path.0=classes.dex
