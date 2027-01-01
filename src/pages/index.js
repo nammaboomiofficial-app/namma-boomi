@@ -380,30 +380,20 @@ window.open(url, '_blank');
                 }}>
                   நம்ம பூமி 360
                 </h1>
-                <button
-                  onClick={() => setIsSellModalOpen(true)}
-                  className="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition-all shadow-sm hover:shadow-md cursor-pointer ml-2"
-                >
-                  + நிலம் விற்க
-                </button>
-                <span className="bg-amber-50 text-amber-800 border border-amber-300 font-extrabold text-[10px] tracking-wider px-2.5 py-0.5 rounded-full">
-                  SUPER APP
-                </span>
-              </div>
-              <p className="text-[11px] sm:text-xs text-slate-600 font-semibold tracking-wide mt-0.5">நிலம் • விவசாயம் • AI ஜோதிடம் • நிதி வாழ்வியல் டிஜிட்டல் தளம்</p>
-            </div>
-          </div>
+                <div className="flex items-center gap-2 mt-1">
+  <span className="px-3 py-1 bg-gradient-to-r from-emerald-600 to-teal-700 text-white text-[11px] font-extrabold tracking-wider rounded-full shadow-sm border border-emerald-400/30">
+    🌟 தமிழ்நாட்டின் டிஜிட்டல் சூப்பர் தளம்
+  </span>
+</div>
 
-          <div className="flex items-center gap-2">
-           <a
-  href="https://tnreginet.gov.in/portal/"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 px-4 py-2 rounded-full border border-slate-200 transition-all cursor-pointer flex items-center gap-2"
->
-  <span className="text-emerald-600 font-bold">•</span> அரசு ஆவண வழிகாட்டல் & சரிபார்ப்பு மையம்
-</a>
-          </div>
+                </div>
+  <p className="text-[11px] sm:text-xs text-slate-600 font-semibold tracking-wide mt-0.5">
+    ✨ குடிமக்கள் சேவைகள், அரசு மனுக்கள், வணிகம் மற்றும் வாழ்வாதாரத்திற்கான ஒட்டுமொத்த டிஜிட்டல் தளம்
+  </p>
+</div>
+</div>
+
+          
         </div>
 
         {/* 9 பெருந்தூண்களுக்கான நேவிகேஷன் மெனு பார் */}

@@ -300,7 +300,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     }
   };
 
-       // ✨ Tanglish to Tamil AI Logic (Safe Mode - No Time Limit)
   const handleEnhanceOfferText = async () => {
     if (!posterData.offerText.trim()) return;
     setIsEnhancing(true);
@@ -321,12 +320,10 @@ export default function MediaPromoStudio({ setCurrentModule }) {
         const data = await res.json();
         if (data.polishedText) {
           let aiText = data.polishedText.trim().replace(/["']/g, "");
-          
           let safeText = aiText.split(/[\n.]/)[0].trim(); 
           if (safeText.length > 0 && !safeText.endsWith('!')) {
             safeText += '!';
           }
-
           setPosterData({ ...posterData, offerText: safeText });
         }
       } else {
@@ -340,7 +337,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
     }
   };
 
-   
   const handleGenerateMarketingKit = async () => {
     setIsGenerating(true);
     const fallbackCopy = `🔥 ${posterData.headline} 🔥\n\n🏢 ${posterData.businessName}\n✨ சிறப்பம்சம்: ${posterData.offerText}\n📍 இடம்: ${posterData.location}\n\n✅ நம்பகமான சேவை & உடனடித் தீர்வு!\n📞 தொடர்புக்கு: ${posterData.phone}\n👉 ${posterData.ctaText}\n\n#NammaBoomi360 #TamilNadu #${selectedCat.id}`;
@@ -403,8 +399,7 @@ export default function MediaPromoStudio({ setCurrentModule }) {
           <button type="button" onClick={() => { setActiveTab('adcopy'); if (!generatedAdCopy) handleGenerateMarketingKit(); }} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'adcopy' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>✍️ 2. AI WhatsApp விளம்பர உரை</button>
           <button type="button" onClick={() => { setActiveTab('aiprompts'); if (!generatedPrompts.imagePrompt) handleGenerateMarketingKit(); }} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'aiprompts' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🎥 3. AI Image & Reels Prompts</button>
           <button type="button" onClick={() => setActiveTab('visitingcard')} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'visitingcard' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🪪 4. Digital Visiting Card + QR</button>
-          <button type="button" onClick={() => setActiveTab('smartvideo')} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'smartvideo' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🎥 5. Smart AI Video Reel</button>
-          <button type="button" onClick={() => setActiveTab('remotionvideo')} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'remotionvideo' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🎬 6. Remotion Studio</button>
+          <button type="button" onClick={() => setActiveTab('smartvideo')} className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${activeTab === 'smartvideo' ? 'bg-emerald-700 text-white shadow-lg' : 'bg-white shadow-sm text-slate-700 border border-slate-200'}`}>🎬 5. Smart AI Video Reel</button>
         </div>
 
         <div className="mt-6">
@@ -418,7 +413,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                     onClick={() => { 
                       setMainCategory('business'); 
                       setSelectedCat(BUSINESS_CATEGORIES[0]); 
-                      // 🧹 Data Clear Logic Here!
                       setPosterData({ businessName: '', headline: '', offerText: '', location: '', phone: '', ctaText: '' });
                     }}
                     className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${mainCategory === 'business' ? 'bg-white shadow-sm text-emerald-800' : 'text-slate-600'}`}
@@ -430,7 +424,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                     onClick={() => { 
                       setMainCategory('personal'); 
                       setSelectedCat(PERSONAL_CATEGORIES[0]); 
-                      // 🧹 Data Clear Logic Here!
                       setPosterData({ businessName: '', headline: '', offerText: '', location: '', phone: '', ctaText: '' });
                     }}
                     className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${mainCategory === 'personal' ? 'bg-white shadow-sm text-emerald-800' : 'text-slate-600'}`}
@@ -450,7 +443,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                       const found = categoryList.find((c) => c.id === e.target.value);
                       if (found) {
                         setSelectedCat(found);
-                        // 🧹 Data Clear Logic Here!
                         setPosterData({ businessName: '', headline: '', offerText: '', location: '', phone: '', ctaText: '' });
                       }
                     }}
@@ -604,10 +596,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                   0% { opacity: 0; transform: translateY(40px) scale(0.9); }
                   100% { opacity: 1; transform: translateY(0) scale(1); }
                 }
-                @keyframes pulseGlow {
-                  0%, 100% { box-shadow: 0 0 15px ${selectedCat.accent || '#fbbf24'}80; }
-                  50% { box-shadow: 0 0 30px ${selectedCat.accent || '#fbbf24'}; }
-                }
                 .anim-step-1 { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
                 .anim-step-2 { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.0s both; }
                 .anim-step-3 { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.8s both; }
@@ -688,18 +676,6 @@ export default function MediaPromoStudio({ setCurrentModule }) {
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          )}
-          {activeTab === 'remotionvideo' && (
-            <div className="bg-slate-50 p-6 rounded-2xl border border-emerald-200 flex flex-col items-center space-y-4 text-xs mt-6">
-              <h3 className="text-base font-black text-emerald-800">🎬 Remotion விளம்பர வீடியோ</h3>
-              <p className="text-slate-600">நீங்கள் உருவாக்கிய விளம்பர வீடியோ இங்கே:</p>
-              <div className="w-full max-w-[310px] rounded-2xl overflow-hidden border-4 border-slate-900 shadow-2xl">
-                <video controls autoPlay loop className="w-full h-auto">
-                  <source src="/tamil-promo.mp4" type="video/mp4" />
-                  உங்கள் பிரவுசர் வீடியோவை ஆதரிக்கவில்லை.
-                </video>
               </div>
             </div>
           )}

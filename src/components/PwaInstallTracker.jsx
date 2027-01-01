@@ -45,6 +45,7 @@ export function AppInstallBanner() {
   };
 
   if (!showBanner) return null;
+  return null;
 
   return (
     <div className="w-full bg-gradient-to-r from-white via-emerald-50/40 to-white border-b border-emerald-200 text-slate-900 px-3 py-2 shadow-md relative z-50">
@@ -380,21 +381,7 @@ export default function PwaInstallTracker() {
               <Download className="w-4 h-4" /> இலவசமாக இன்ஸ்டால் செய்க
             </button>
           </div>
-        </div>
-
-        {/* மாவட்ட வாரியான புதிய அறிவிப்புகள் (District Alerts) */}
-        <div className="bg-white shadow-sm border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-slate-900">
-          <div className="space-y-0.5">
-            <p className="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
-              <Bell className="w-3.5 h-3.5 text-emerald-800" />
-              உங்கள் மாவட்ட புதிய நிலம், மண்டி & விளம்பர அறிவிப்புகள்
-            </p>
-            <p className="text-[11px] text-slate-500">
-              {alertsEnabled
-                ? `இயக்கத்தில் உள்ளது: ${alertDistrict} மாவட்டம்`
-                : 'உங்கள் மாவட்டத்தைத் தேர்ந்தெடுத்து உடனடி அறிவிப்புகளைப் பெறுங்கள்.'}
-            </p>
-          </div>
+        
 
           <div className="flex flex-wrap items-center gap-2">
             <select

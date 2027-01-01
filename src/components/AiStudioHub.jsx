@@ -98,15 +98,7 @@ export default function AiStudioHub({ onSelectModule }) {
 
   return (
     <>
-      {/* இடது கீழ் மூலையில் சுத்தமான ஒற்றை "AI ஸ்டூடியோ & லிங்க்ஸ்" பட்டன் */}
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-5 left-4 z-40 bg-gradient-to-r from-white via-emerald-50/40 to-slate-50 hover:scale-105 border border-emerald-200 text-slate-900 px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-extrabold transition"
-      >
-        <Sparkles className="w-4 h-4 text-emerald-800" />
-        <span>AI ஸ்டூடியோ & லிங்க்ஸ்</span>
-      </button>
+      
 
       {/* AI Studio & All Links Hub Modal */}
       {isOpen && (
